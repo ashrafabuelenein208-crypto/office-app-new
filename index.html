@@ -557,7 +557,22 @@
   .login-box h2{margin:0 0 6px;color:var(--navy);font-size:19px;font-weight:900;}
   .login-box p{margin:0 0 20px;color:var(--navy-dim);font-size:13.5px;}
   .login-box input{text-align:center;font-size:18px;letter-spacing:3px;margin-bottom:12px;}
-  .login-err{color:var(--red);font-size:13px;min-height:18px;margin-bottom:8px;}
+  .login-err{color:var(--red);font-size:13px;min-height:18px;margin-bottom:8px;line-height:1.6;}
+
+  .login-box{max-height:94vh;overflow-y:auto;}
+  .login-ok{color:#1f7a45;font-size:13px;min-height:0;margin-bottom:8px;line-height:1.6;}
+  .login-box input.auth-in{text-align:left;direction:ltr;letter-spacing:0;font-size:16px;margin-bottom:10px;width:100%;box-sizing:border-box;}
+  .login-box input.auth-in::placeholder{text-align:right;direction:rtl;}
+  .auth-tabs{display:flex;gap:6px;background:var(--bronze-soft);border-radius:12px;padding:4px;margin-bottom:14px;}
+  .auth-tab{flex:1;border:0;background:transparent;border-radius:9px;padding:9px 6px;font:inherit;font-size:14px;font-weight:800;color:var(--navy-dim);cursor:pointer;}
+  .auth-tab.on{background:var(--panel);color:var(--navy);box-shadow:0 1px 4px rgba(0,0,0,.12);}
+  .auth-pass-wrap{position:relative;}
+  .auth-eye{position:absolute;left:8px;top:6px;border:0;background:transparent;font-size:18px;cursor:pointer;padding:4px 6px;}
+  .auth-link{border:0;background:transparent;color:var(--navy-dim);font:inherit;font-size:13px;text-decoration:underline;cursor:pointer;margin:0 0 6px;width:100%;}
+  .auth-or{display:flex;align-items:center;gap:10px;color:var(--navy-dim);font-size:12.5px;margin:8px 0;}
+  .auth-or:before,.auth-or:after{content:"";flex:1;height:1px;background:var(--line);}
+  .auth-hint{font-size:11.5px !important;margin:8px 0 0 !important;line-height:1.7;color:var(--navy-dim);}
+  .login-box input.code-in{text-align:center;direction:ltr;text-transform:uppercase;letter-spacing:4px;font-size:18px;}
 
   header.top h1.office-title{font-size:clamp(22px,6vw,32px);line-height:1.3;margin:0;}
   .office-name{font-size:12.5px;color:var(--bronze);font-weight:800;letter-spacing:.3px;margin-bottom:2px;}
@@ -1262,25 +1277,42 @@ nav.tabs button.active .ic-wrap::after{opacity:1;border-color:var(--c1);animatio
 
     <div id="authForms">
       <div id="gStep">
-        <p style="font-size:13.5px;margin:0 0 14px;">سجّل الدخول للمتابعة إلى حساب مكتبك.</p>
-        <button class="act btn-primary" style="width:100%;margin-bottom:8px;" onclick="handleGoogleLogin()">الدخول بحساب Google</button>
+        <div class="auth-tabs">
+          <button type="button" id="tabLogin" class="auth-tab on" onclick="setAuthMode('login')">دخول</button>
+          <button type="button" id="tabSignup" class="auth-tab" onclick="setAuthMode('signup')">حساب جديد</button>
+        </div>
+        <input type="email" id="authEmail" class="auth-in" placeholder="الإيميل" autocomplete="email" inputmode="email" autocapitalize="off" autocorrect="off">
+        <div class="auth-pass-wrap">
+          <input type="password" id="authPass" class="auth-in" placeholder="كلمة المرور" autocomplete="current-password">
+          <button type="button" class="auth-eye" onclick="togglePassVis()" aria-label="إظهار كلمة المرور">👁</button>
+        </div>
+        <input type="password" id="authPass2" class="auth-in" placeholder="أعد كتابة كلمة المرور" autocomplete="new-password" style="display:none;">
         <div class="login-err" id="loginErr"></div>
+        <div class="login-ok" id="loginMsg"></div>
+        <button class="act btn-primary" id="authMainBtn" style="width:100%;margin-bottom:8px;" onclick="handleAuthSubmit()">دخول</button>
+        <button type="button" class="auth-link" id="authForgotBtn" onclick="handleForgotPassword()">نسيت كلمة المرور؟</button>
+        <div class="auth-or"><span>أو</span></div>
+        <button class="act btn-ghost" id="googleBtn" style="width:100%;" onclick="handleGoogleLogin()">الدخول بحساب Google</button>
+        <p class="auth-hint">لو فتحت الرابط من واتساب أو ماسنجر، افتحه من Chrome أو Safari عشان الدخول بـ Google يشتغل.</p>
       </div>
       <div id="setupStep" style="display:none;text-align:right;">
-        <h3 style="margin:0 0 4px;">إنشاء مكتب جديد</h3>
-        <p style="font-size:12.5px;margin:0 0 8px;">تبدأ بفترة تجريبية مجانية لمدة 7 أيام.</p>
-        <input type="text" id="newOfficeName" placeholder="اسم المكتب" maxlength="80" style="text-align:right;">
-        <button class="act btn-primary" style="width:100%;margin:8px 0 14px;" onclick="createOffice()">إنشاء المكتب</button>
+        <p id="setupWho" style="font-size:12.5px;margin:0 0 10px;direction:ltr;text-align:center;"></p>
         <h3 style="margin:0 0 4px;">الانضمام إلى مكتب قائم</h3>
-        <p style="font-size:12.5px;margin:0 0 8px;">أدخل الكود الذي زوّدك به مالك المكتب.</p>
-        <input type="text" id="joinCodeIn" placeholder="كود المكتب" maxlength="8" style="direction:ltr;text-transform:uppercase;">
-        <button class="act btn-ghost" style="width:100%;margin:8px 0;" onclick="joinOffice()">إرسال طلب الانضمام</button>
+        <p style="font-size:12.5px;margin:0 0 8px;">اكتب الكود (8 خانات) اللي أخدته من صاحب المكتب.</p>
+        <input type="text" id="joinCodeIn" class="code-in" placeholder="كود المكتب" maxlength="12" autocapitalize="characters" autocomplete="off">
+        <button class="act btn-primary" id="joinBtn" style="width:100%;margin:8px 0 14px;" onclick="joinOffice()">إرسال طلب الانضمام</button>
+        <h3 style="margin:0 0 4px;">أو إنشاء مكتب جديد</h3>
+        <p style="font-size:12.5px;margin:0 0 8px;">للمالك فقط — تبدأ بفترة تجريبية مجانية لمدة 7 أيام.</p>
+        <input type="text" id="newOfficeName" placeholder="اسم المكتب" maxlength="80" style="text-align:right;">
+        <button class="act btn-ghost" id="createBtn" style="width:100%;margin:8px 0;" onclick="createOffice()">إنشاء المكتب</button>
         <div class="login-err" id="setupErr"></div>
         <button class="act btn-ghost" style="width:100%;font-size:13px;" onclick="handleSwitchAccount()">تسجيل الخروج</button>
       </div>
       <div id="pendingStep" style="display:none;text-align:right;">
         <h3 style="margin:0 0 6px;">بانتظار موافقة المالك</h3>
-        <p style="font-size:13px;margin:0 0 12px;">تم إرسال طلب الانضمام. ستتمكن من الدخول فور موافقة مالك المكتب.</p>
+        <p style="font-size:13px;margin:0 0 12px;">تم إرسال طلب الانضمام. ستدخل تلقائيًا فور موافقة مالك المكتب. (المالك بيوافق من تبويب لوحة المالك)</p>
+        <div class="login-err" id="pendingErr"></div>
+        <button class="act btn-ghost" style="width:100%;font-size:13px;margin-bottom:8px;" onclick="resetJoinRequest()">كتبت كود غلط؟ غيّر الكود</button>
         <button class="act btn-ghost" style="width:100%;font-size:13px;" onclick="handleSwitchAccount()">تسجيل الخروج</button>
       </div>
     </div>
@@ -2206,87 +2238,98 @@ const auth = firebase.auth();
 const db = firebase.firestore();
 auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL).catch(()=>{});
 
-let authMode = 'login';
+let authMode = 'login', authBusy = false;
+function authEl(id){ return document.getElementById(id); }
 
-/* Each office/team gets its own join code. Add more entries here if you ever
-   manage more than one office — each code maps to its own shared client list,
-   reminders, and owner dashboard. Change these codes any time; just tell them
-   only to your real employees. Whoever types a valid code while creating an
-   account joins that office automatically (no manual approval needed) and
-   shares clients + reminders with everyone else in the same office. */
-const OFFICE_CODES = {};
-
-function toggleAuthMode(){
-  authMode = authMode === 'login' ? 'signup' : 'login';
-  document.getElementById('authMainBtn').textContent = authMode === 'login' ? 'دخول' : 'إنشاء الحساب';
-  document.getElementById('authSwitchBtn').textContent = authMode === 'login' ? 'لا يوجد حساب؟ سجّل واحد جديد' : 'لديك حساب بالفعل؟ سجّل الدخول';
-  document.getElementById('authJoinCodeField').style.display = authMode === 'signup' ? 'block' : 'none';
-  document.getElementById('authJoinCode').value = '';
-  document.getElementById('loginErr').textContent = '';
-  document.getElementById('loginMsg').textContent = '';
+function setAuthMode(m){
+  authMode = m;
+  const su = m === 'signup';
+  authEl('tabLogin').classList.toggle('on', !su);
+  authEl('tabSignup').classList.toggle('on', su);
+  authEl('authMainBtn').textContent = su ? 'إنشاء الحساب' : 'دخول';
+  authEl('authPass2').style.display = su ? 'block' : 'none';
+  authEl('authForgotBtn').style.display = su ? 'none' : 'block';
+  authEl('authPass').setAttribute('autocomplete', su ? 'new-password' : 'current-password');
+  authEl('loginErr').textContent = '';
+  authEl('loginMsg').textContent = '';
+}
+function toggleAuthMode(){ setAuthMode(authMode === 'login' ? 'signup' : 'login'); }
+function togglePassVis(){
+  const a = authEl('authPass'), b = authEl('authPass2');
+  const t = a.type === 'password' ? 'text' : 'password';
+  a.type = t; b.type = t;
+}
+function setAuthBusy(b){
+  authBusy = b;
+  const m = authEl('authMainBtn'), g = authEl('googleBtn');
+  if(m){ m.disabled = b; m.textContent = b ? 'لحظة...' : (authMode === 'signup' ? 'إنشاء الحساب' : 'دخول'); }
+  if(g) g.disabled = b;
 }
 
 function translateAuthError(err){
   const map = {
-    'auth/email-already-in-use': 'هذا الإيميل مسجل بالفعل، جرب تسجيل الدخول بدل إنشاء حساب',
+    'auth/email-already-in-use': 'الإيميل ده مسجل قبل كده. اضغط تبويب «دخول» أو «نسيت كلمة المرور».',
     'auth/invalid-email': 'صيغة الإيميل غلط',
-    'auth/weak-password': 'كلمة المرور يجب أن تكون 6 حروف/أرقام على الأقل',
-    'auth/user-not-found': 'لا يوجد حساب مسجل بالإيميل هذا',
+    'auth/missing-email': 'اكتب الإيميل',
+    'auth/missing-password': 'اكتب كلمة المرور',
+    'auth/weak-password': 'كلمة المرور لازم تكون 6 حروف/أرقام على الأقل',
+    'auth/user-not-found': 'مفيش حساب بالإيميل ده. اضغط «حساب جديد».',
     'auth/wrong-password': 'كلمة المرور غلط',
-    'auth/invalid-credential': 'الإيميل أو كلمة المرور غلط',
-    'auth/too-many-requests': 'محاولات كثير غلط، انتظر قليل وحاول مرة أخرى',
-    'auth/network-request-failed': 'لا يوجد اتصال بالإنترنت الآن',
+    'auth/invalid-credential': 'الإيميل أو كلمة المرور غلط (أو الحساب اتعمل بـ Google — جرّب زر Google)',
+    'auth/user-disabled': 'الحساب ده موقوف',
+    'auth/too-many-requests': 'محاولات كتير غلط، استنى شوية وحاول تاني',
+    'auth/network-request-failed': 'مفيش اتصال بالإنترنت دلوقتي',
+    'auth/operation-not-allowed': 'الدخول بالإيميل/كلمة المرور مش مفعّل. فعّله من Firebase Console ← Authentication ← Sign-in method.',
+    'auth/unauthorized-domain': 'الدومين ده مش مضاف في Firebase ← Authentication ← Settings ← Authorized domains.',
+    'auth/popup-blocked': 'المتصفح منع نافذة Google. اسمح بالنوافذ المنبثقة وجرّب تاني.',
+    'auth/operation-not-supported-in-this-environment': 'الدخول بـ Google مش بيشتغل في المتصفح ده. افتح الرابط من Chrome أو Safari.',
+    'auth/internal-error': 'خطأ داخلي من Firebase، جرّب تاني',
   };
-  return map[err.code] || ('حدث خطأ: ' + err.message);
+  const c = err && err.code;
+  return map[c] || ('حصل خطأ' + (c ? ' (' + c + ')' : '') + (err && err.message ? ': ' + err.message : ''));
 }
 
-function handleAuthSubmit(){
-  const email = document.getElementById('authEmail').value.trim();
-  const pass = document.getElementById('authPass').value;
-  document.getElementById('loginErr').textContent = '';
-  document.getElementById('loginMsg').textContent = '';
-  if(!email || !pass){ document.getElementById('loginErr').textContent = 'اكتب الإيميل وكلمة المرور'; return; }
-  localStorage.setItem('mishwar_last_email', email);
+function dbErrMsg(e, fallback){
+  const c = e && e.code;
+  if(c === 'permission-denied') return 'قاعدة البيانات رفضت العملية (permission-denied) — راجع Firestore Rules للمجموعات users و offices و joinCodes.';
+  if(c === 'unavailable' || c === 'network-request-failed') return 'مفيش اتصال بالإنترنت، جرّب تاني.';
+  return fallback + (c ? ' (' + c + ')' : '');
+}
+
+async function handleAuthSubmit(){
+  if(authBusy) return;
+  const email = authEl('authEmail').value.trim();
+  const pass = authEl('authPass').value;
+  const err = authEl('loginErr');
+  err.textContent = ''; authEl('loginMsg').textContent = '';
+  if(!email || !pass){ err.textContent = 'اكتب الإيميل وكلمة المرور'; return; }
   if(authMode === 'signup'){
-    const joinCode = document.getElementById('authJoinCode').value.trim().toUpperCase();
-    const office = OFFICE_CODES[joinCode];
-    if(!office){
-      document.getElementById('loginErr').textContent = 'كود المكتب غلط. اطلب الكود الصحيح من صاحب المكتب.';
-      return;
-    }
-    auth.createUserWithEmailAndPassword(email, pass).then((cred)=>{
-      localStorage.setItem('mishwar_unlocked_uid', cred.user.uid);
-      return db.collection('users').doc(cred.user.uid).set({
-        uid: cred.user.uid,
-        email: cred.user.email,
-        officeId: office.officeId,
-        officeName: office.officeName,
-        status: 'approved',
-        updatedAt: firebase.firestore.FieldValue.serverTimestamp()
-      }, { merge: true });
-    }).catch(err => {
-      document.getElementById('loginErr').textContent = translateAuthError(err);
-    });
-  } else {
-    auth.signInWithEmailAndPassword(email, pass).then((cred)=>{
-      localStorage.setItem('mishwar_unlocked_uid', cred.user.uid);
-    }).catch(err => {
-      document.getElementById('loginErr').textContent = translateAuthError(err);
-    });
+    if(pass.length < 6){ err.textContent = 'كلمة المرور لازم تكون 6 حروف/أرقام على الأقل'; return; }
+    if(pass !== authEl('authPass2').value){ err.textContent = 'كلمتا المرور مش متطابقتين'; return; }
+  }
+  try{ localStorage.setItem('mishwar_last_email', email); }catch(_){}
+  setAuthBusy(true);
+  try{
+    if(authMode === 'signup') await auth.createUserWithEmailAndPassword(email, pass);
+    else await auth.signInWithEmailAndPassword(email, pass);
+    /* onAuthStateChanged takes it from here: setup / pending / app */
+  }catch(e){
+    err.textContent = translateAuthError(e);
+  }finally{
+    setAuthBusy(false);
   }
 }
 
-function handleForgotPassword(){
-  const email = document.getElementById('authEmail').value.trim();
-  document.getElementById('loginErr').textContent = '';
-  document.getElementById('loginMsg').textContent = '';
-  if(!email){ document.getElementById('loginErr').textContent = 'اكتب إيميلك أعلاه الأول حتى نبعتلك رابط إعادة التعيين'; return; }
-  localStorage.setItem('mishwar_last_email', email);
-  auth.sendPasswordResetEmail(email).then(()=>{
-    document.getElementById('loginMsg').textContent = 'أُرسل رابط إعادة التعيين لـ: ' + email + ' — لو غير موجود في الوارد، دور في الرسائل غير المرغوب فيها (Spam)';
-  }).catch(err=>{
-    document.getElementById('loginErr').textContent = translateAuthError(err);
-  });
+async function handleForgotPassword(){
+  const email = authEl('authEmail').value.trim();
+  authEl('loginErr').textContent = ''; authEl('loginMsg').textContent = '';
+  if(!email){ authEl('loginErr').textContent = 'اكتب إيميلك فوق الأول عشان نبعتلك رابط إعادة التعيين'; return; }
+  try{
+    await auth.sendPasswordResetEmail(email);
+    authEl('loginMsg').textContent = 'اتبعت رابط إعادة التعيين على: ' + email + ' — لو مش في الوارد دوّر في Spam';
+  }catch(e){
+    authEl('loginErr').textContent = translateAuthError(e);
+  }
 }
 
 /* ---- Lock gate (shown every time the app opens, even if a Firebase session already exists) ---- */
@@ -2407,34 +2450,60 @@ function showStep(n){
   document.getElementById('lockGate').style.display='none';
   document.getElementById('authForms').style.display='block';
 }
-function handleGoogleLogin(){
-  document.getElementById('loginErr').textContent='';
-  auth.signInWithPopup(new firebase.auth.GoogleAuthProvider()).catch(e=>{
-    if(e.code!=='auth/popup-closed-by-user') document.getElementById('loginErr').textContent=translateAuthError(e);
-  });
+async function handleGoogleLogin(){
+  if(authBusy) return;
+  const err = authEl('loginErr');
+  err.textContent = ''; authEl('loginMsg').textContent = '';
+  const provider = new firebase.auth.GoogleAuthProvider();
+  provider.setCustomParameters({ prompt: 'select_account' });
+  setAuthBusy(true);
+  try{
+    await auth.signInWithPopup(provider);
+  }catch(e){
+    const c = e && e.code;
+    if(c === 'auth/popup-blocked' || c === 'auth/operation-not-supported-in-this-environment'){
+      try{ await auth.signInWithRedirect(provider); return; }
+      catch(e2){ err.textContent = translateAuthError(e2); }
+    } else if(c !== 'auth/popup-closed-by-user' && c !== 'auth/cancelled-popup-request'){
+      err.textContent = translateAuthError(e);
+    }
+  }finally{
+    setAuthBusy(false);
+  }
 }
 function newOfficeCode(){ const A='ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; return Array.from(crypto.getRandomValues(new Uint8Array(8)),b=>A[b%A.length]).join(''); }
 async function createOffice(){
-  const name=document.getElementById('newOfficeName').value.trim(), err=document.getElementById('setupErr'); err.textContent='';
-  if(name.length<2){ err.textContent='أدخل اسم المكتب (حرفان على الأقل).'; return; }
-  const u=auth.currentUser; if(!u) return;
+  const name = authEl('newOfficeName').value.trim(), err = authEl('setupErr'); err.textContent = '';
+  if(name.length < 2){ err.textContent = 'اكتب اسم المكتب (حرفين على الأقل).'; return; }
+  const u = auth.currentUser; if(!u) return;
+  const btn = authEl('createBtn'); btn.disabled = true;
   try{
-    const ref=db.collection('offices').doc(), code=newOfficeCode(), b=db.batch(), ts=firebase.firestore.FieldValue.serverTimestamp();
+    const ref = db.collection('offices').doc(), code = newOfficeCode(), b = db.batch(), ts = firebase.firestore.FieldValue.serverTimestamp();
     b.set(ref,{name,ownerUid:u.uid,plan:'trial',trialEndsAt:firebase.firestore.Timestamp.fromMillis(Date.now()+7*864e5),joinCode:code,createdAt:ts});
     b.set(db.collection('joinCodes').doc(code),{officeId:ref.id});
     b.set(db.collection('users').doc(u.uid),{uid:u.uid,email:u.email,officeId:ref.id,officeName:name,role:'owner',status:'approved',updatedAt:ts},{merge:true});
     await b.commit();
-  }catch(e){ err.textContent='تعذر إنشاء المكتب. تحقق من الاتصال ومن ضبط تاريخ الجهاز ووقته ثم أعد المحاولة.'; console.error(e); }
+  }catch(e){ err.textContent = dbErrMsg(e, 'تعذر إنشاء المكتب'); console.error(e); }
+  finally{ btn.disabled = false; }
 }
 async function joinOffice(){
-  const code=document.getElementById('joinCodeIn').value.trim().toUpperCase(), err=document.getElementById('setupErr'); err.textContent='';
-  if(code.length!==8){ err.textContent='كود المكتب مكوّن من 8 خانات.'; return; }
-  const u=auth.currentUser; if(!u) return;
+  const code = authEl('joinCodeIn').value.replace(/[^A-Za-z0-9]/g,'').toUpperCase(), err = authEl('setupErr'); err.textContent = '';
+  if(code.length !== 8){ err.textContent = 'كود المكتب 8 خانات (حروف وأرقام).'; return; }
+  const u = auth.currentUser; if(!u) return;
+  const btn = authEl('joinBtn'); btn.disabled = true;
   try{
-    const c=await db.collection('joinCodes').doc(code).get();
-    if(!c.exists){ err.textContent='الكود غير صحيح. تأكد منه مع مالك المكتب.'; return; }
+    const c = await db.collection('joinCodes').doc(code).get();
+    if(!c.exists){ err.textContent = 'الكود مش صحيح. اتأكد منه مع صاحب المكتب (ولو المكتب قديم، صاحب المكتب يفتح حسابه ويشوف الكود من تبويب الحساب).'; return; }
     await db.collection('users').doc(u.uid).set({uid:u.uid,email:u.email,officeId:c.data().officeId,officeName:'',role:'employee',status:'pending',joinCode:code,updatedAt:firebase.firestore.FieldValue.serverTimestamp()},{merge:true});
-  }catch(e){ err.textContent='تعذر إرسال الطلب. أعد المحاولة.'; console.error(e); }
+  }catch(e){ err.textContent = dbErrMsg(e, 'تعذر إرسال الطلب'); console.error(e); }
+  finally{ btn.disabled = false; }
+}
+async function resetJoinRequest(){
+  const u = auth.currentUser; if(!u) return;
+  const FV = firebase.firestore.FieldValue, el = authEl('pendingErr'); el.textContent = '';
+  try{
+    await db.collection('users').doc(u.uid).set({officeId:FV.delete(),status:FV.delete(),role:FV.delete(),joinCode:FV.delete(),updatedAt:FV.serverTimestamp()},{merge:true});
+  }catch(e){ el.textContent = dbErrMsg(e, 'تعذر إلغاء الطلب'); }
 }
 function watchTrial(oid){
   if(officeUnsub) officeUnsub();
@@ -2449,17 +2518,31 @@ function watchTrial(oid){
   },()=>{});
 }
 function bootAuth(){
+  try{ const le = localStorage.getItem('mishwar_last_email'); if(le && authEl('authEmail')) authEl('authEmail').value = le; }catch(_){}
+  ['authEmail','authPass','authPass2'].forEach(id=>{
+    const el = authEl(id); if(el) el.addEventListener('keydown', e=>{ if(e.key === 'Enter') handleAuthSubmit(); });
+  });
+  const jc = authEl('joinCodeIn'); if(jc) jc.addEventListener('keydown', e=>{ if(e.key === 'Enter') joinOffice(); });
+  auth.getRedirectResult().catch(e=>{
+    if(e && e.code && e.code !== 'auth/no-auth-event') authEl('loginErr').textContent = translateAuthError(e);
+  });
   auth.onAuthStateChanged(user=>{
     if(userUnsub){ userUnsub(); userUnsub=null; }
     if(officeUnsub){ officeUnsub(); officeUnsub=null; }
     if(!user){ booted=false; showStep('gStep'); return; }
+    authEl('setupWho').textContent = user.email || '';
     userUnsub=db.collection('users').doc(user.uid).onSnapshot(s=>{
       const d=s.exists?s.data():{};
       if(!d.officeId){ booted=false; showStep('setupStep'); return; }
       if(d.status!=='approved'){ booted=false; showStep('pendingStep'); return; }
       watchTrial(d.officeId);
       if(!booted){ booted=true; localStorage.setItem('mishwar_unlocked_uid',user.uid); unlockApp(); }
-    },()=>{ showStep('gStep'); });
+    },e=>{
+      booted=false; showStep('gStep');
+      authEl('loginErr').textContent = dbErrMsg(e, 'تعذر قراءة بيانات حسابك') + ' — اتعمل تسجيل خروج، جرّب تاني.';
+      console.error(e);
+      auth.signOut();
+    });
   });
 }
 bootAuth();
@@ -2495,6 +2578,7 @@ function renderAccountSection(){
   }
   box.innerHTML = `
     ${statusBanner}
+    ${currentUserRole === 'owner' ? '<div id="officeCodeBox"></div>' : ''}
     <div style="font-size:13.5px;color:var(--navy-dim);margin-bottom:10px;">مسجل الدخول بـ: <b style="color:var(--ink);">${escapeHtml(user.email)}</b></div>
     <div class="row-actions">
       ${notifButton}
@@ -2509,6 +2593,42 @@ function renderAccountSection(){
       <button class="act btn-danger btn-small" onclick="logout()">تسجيل الخروج</button>
     </div>
   `;
+  if(currentUserRole === 'owner') loadOfficeCode();
+}
+
+let officeCodeCache = {};
+function paintOfficeCode(code){
+  const el = document.getElementById('officeCodeBox'); if(!el) return;
+  el.innerHTML = `<div style="background:var(--bronze-soft);border-radius:12px;padding:10px 12px;margin-bottom:10px;">
+    <div style="font-size:12.5px;color:var(--navy-dim);">كود الانضمام للمكتب — ادّيه للموظفين عشان يسجلوا</div>
+    <div style="display:flex;gap:10px;align-items:center;margin-top:6px;">
+      <b style="font-size:22px;letter-spacing:4px;direction:ltr;color:var(--ink);">${escapeHtml(code)}</b>
+      <button class="act btn-ghost btn-small" onclick="copyOfficeCode('${escapeHtml(code)}')">نسخ</button>
+    </div></div>`;
+}
+function copyOfficeCode(code){
+  if(navigator.clipboard) navigator.clipboard.writeText(code).then(()=>alert('اتنسخ الكود: ' + code), ()=>prompt('انسخ الكود:', code));
+  else prompt('انسخ الكود:', code);
+}
+async function loadOfficeCode(){
+  const oid = currentOfficeId; if(!oid) return;
+  if(officeCodeCache[oid]){ paintOfficeCode(officeCodeCache[oid]); return; }
+  try{
+    const ref = db.collection('offices').doc(oid);
+    let code = ((await ref.get()).data() || {}).joinCode;
+    if(!code){
+      code = newOfficeCode();
+      const b = db.batch();
+      b.set(db.collection('joinCodes').doc(code), { officeId: oid });
+      b.set(ref, { joinCode: code }, { merge: true });
+      await b.commit();
+    }
+    officeCodeCache[oid] = code;
+    paintOfficeCode(code);
+  }catch(e){
+    const el = document.getElementById('officeCodeBox');
+    if(el) el.innerHTML = '<div style="font-size:12.5px;color:var(--red);margin-bottom:10px;">' + escapeHtml(dbErrMsg(e, 'تعذر قراءة كود المكتب')) + '</div>';
+  }
 }
 
 function requestChatNotifPermission(){
