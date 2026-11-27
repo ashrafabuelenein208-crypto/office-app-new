@@ -2478,10 +2478,12 @@ async function createOffice(){
   const u = auth.currentUser; if(!u) return;
   const btn = authEl('createBtn'); btn.disabled = true;
   try{
-    const ref = db.collection('offices').doc(), code = newOfficeCode(), b = db.batch(), ts = firebase.firestore.FieldValue.serverTimestamp();
+    const FV = firebase.firestore.FieldValue, ts = FV.serverTimestamp();
+    const ref = db.collection('offices').doc(), code = newOfficeCode(), b = db.batch();
     b.set(ref,{name,ownerUid:u.uid,plan:'trial',trialEndsAt:firebase.firestore.Timestamp.fromMillis(Date.now()+7*864e5),joinCode:code,createdAt:ts});
     b.set(db.collection('joinCodes').doc(code),{officeId:ref.id});
-    b.set(db.collection('users').doc(u.uid),{uid:u.uid,email:u.email,officeId:ref.id,officeName:name,role:'owner',status:'approved',updatedAt:ts},{merge:true});
+    b.set(ref.collection('members').doc(u.uid),{role:'owner',status:'active',email:u.email||'',joinedAt:ts});
+    b.set(db.collection('users').doc(u.uid),{officeId:ref.id,email:u.email||'',updatedAt:ts},{merge:true});
     await b.commit();
   }catch(e){ err.textContent = dbErrMsg(e, 'تعذر إنشاء المكتب'); console.error(e); }
   finally{ btn.disabled = false; }
@@ -2493,8 +2495,11 @@ async function joinOffice(){
   const btn = authEl('joinBtn'); btn.disabled = true;
   try{
     const c = await db.collection('joinCodes').doc(code).get();
-    if(!c.exists){ err.textContent = 'الكود مش صحيح. اتأكد منه مع صاحب المكتب (ولو المكتب قديم، صاحب المكتب يفتح حسابه ويشوف الكود من تبويب الحساب).'; return; }
-    await db.collection('users').doc(u.uid).set({uid:u.uid,email:u.email,officeId:c.data().officeId,officeName:'',role:'employee',status:'pending',joinCode:code,updatedAt:firebase.firestore.FieldValue.serverTimestamp()},{merge:true});
+    if(!c.exists){ err.textContent = 'الكود مش صحيح. اتأكد منه مع صاحب المكتب (هو بيلاقيه في تبويب الحساب).'; return; }
+    const oid = c.data().officeId, ts = firebase.firestore.FieldValue.serverTimestamp(), b = db.batch();
+    b.set(db.collection('offices').doc(oid).collection('members').doc(u.uid),{role:'employee',status:'pending',email:u.email||'',code:code,joinedAt:ts});
+    b.set(db.collection('users').doc(u.uid),{officeId:oid,email:u.email||'',updatedAt:ts},{merge:true});
+    await b.commit();
   }catch(e){ err.textContent = dbErrMsg(e, 'تعذر إرسال الطلب'); console.error(e); }
   finally{ btn.disabled = false; }
 }
@@ -2502,7 +2507,11 @@ async function resetJoinRequest(){
   const u = auth.currentUser; if(!u) return;
   const FV = firebase.firestore.FieldValue, el = authEl('pendingErr'); el.textContent = '';
   try{
-    await db.collection('users').doc(u.uid).set({officeId:FV.delete(),status:FV.delete(),role:FV.delete(),joinCode:FV.delete(),updatedAt:FV.serverTimestamp()},{merge:true});
+    const us = await db.collection('users').doc(u.uid).get(), oid = (us.data()||{}).officeId;
+    const b = db.batch();
+    if(oid) b.delete(db.collection('offices').doc(oid).collection('members').doc(u.uid));
+    b.set(db.collection('users').doc(u.uid),{officeId:FV.delete(),updatedAt:FV.serverTimestamp()},{merge:true});
+    await b.commit();
   }catch(e){ el.textContent = dbErrMsg(e, 'تعذر إلغاء الطلب'); }
 }
 function watchTrial(oid){
@@ -2517,6 +2526,7 @@ function watchTrial(oid){
     bar.textContent=left<=0?'انتهت الفترة التجريبية. يمكن عرض البيانات فقط حتى تفعيل الترخيص.':('فترة تجريبية: متبقٍّ '+left+' يوم');
   },()=>{});
 }
+let memUnsub = null;
 function bootAuth(){
   try{ const le = localStorage.getItem('mishwar_last_email'); if(le && authEl('authEmail')) authEl('authEmail').value = le; }catch(_){}
   ['authEmail','authPass','authPass2'].forEach(id=>{
@@ -2526,23 +2536,30 @@ function bootAuth(){
   auth.getRedirectResult().catch(e=>{
     if(e && e.code && e.code !== 'auth/no-auth-event') authEl('loginErr').textContent = translateAuthError(e);
   });
+  const fail = e=>{
+    booted=false; showStep('gStep');
+    authEl('loginErr').textContent = dbErrMsg(e, 'تعذر قراءة بيانات حسابك') + ' — اتعمل تسجيل خروج، جرّب تاني.';
+    console.error(e); auth.signOut();
+  };
   auth.onAuthStateChanged(user=>{
     if(userUnsub){ userUnsub(); userUnsub=null; }
+    if(memUnsub){ memUnsub(); memUnsub=null; }
     if(officeUnsub){ officeUnsub(); officeUnsub=null; }
     if(!user){ booted=false; showStep('gStep'); return; }
     authEl('setupWho').textContent = user.email || '';
-    userUnsub=db.collection('users').doc(user.uid).onSnapshot(s=>{
-      const d=s.exists?s.data():{};
-      if(!d.officeId){ booted=false; showStep('setupStep'); return; }
-      if(d.status!=='approved'){ booted=false; showStep('pendingStep'); return; }
-      watchTrial(d.officeId);
-      if(!booted){ booted=true; localStorage.setItem('mishwar_unlocked_uid',user.uid); unlockApp(); }
-    },e=>{
-      booted=false; showStep('gStep');
-      authEl('loginErr').textContent = dbErrMsg(e, 'تعذر قراءة بيانات حسابك') + ' — اتعمل تسجيل خروج، جرّب تاني.';
-      console.error(e);
-      auth.signOut();
-    });
+    userUnsub=db.collection('users').doc(user.uid).onSnapshot(us=>{
+      const oid=(us.exists?us.data():{}).officeId;
+      if(memUnsub){ memUnsub(); memUnsub=null; }
+      if(!oid){ booted=false; showStep('setupStep'); return; }
+      memUnsub=db.collection('offices').doc(oid).collection('members').doc(user.uid).onSnapshot(ms=>{
+        const m=ms.exists?ms.data():null;
+        if(!m){ booted=false; showStep('setupStep'); return; }
+        if(m.status==='suspended'){ booted=false; showStep('pendingStep'); authEl('pendingErr').textContent='صاحب المكتب رفض أو أوقف هذا الحساب.'; return; }
+        if(m.status!=='active'){ booted=false; authEl('pendingErr').textContent=''; showStep('pendingStep'); return; }
+        watchTrial(oid);
+        if(!booted){ booted=true; localStorage.setItem('mishwar_unlocked_uid',user.uid); unlockApp(); }
+      },fail);
+    },fail);
   });
 }
 bootAuth();
@@ -2585,10 +2602,6 @@ function renderAccountSection(){
       ${hasBiometric
         ? `<button class="act btn-ghost btn-small" onclick="disableBiometric()">إلغاء الدخول بالبصمة على هذا الجهاز</button>`
         : `<button class="act btn-ghost btn-small" onclick="enableBiometric()">🔒 فعّل الدخول بالبصمة على هذا الجهاز</button>`
-      }
-      ${currentUserRole === 'owner'
-        ? `<button class="act btn-danger btn-small" onclick="renounceOwnerRole()">تنازل عن صلاحية صاحب المكتب</button>`
-        : ''
       }
       <button class="act btn-danger btn-small" onclick="logout()">تسجيل الخروج</button>
     </div>
@@ -3008,8 +3021,7 @@ async function renderOwnerTab(){
   emptyEl.style.display = 'none';
   pendingBox.style.display = 'none';
   try{
-    const usersSnap = await db.collection('users').where('officeId','==',currentOfficeId||'-').get();
-    const allRows = usersSnap.docs.map(d=>d.data()).filter(u=>u && u.uid && u.email && u.uid !== myUid && u.officeId === currentOfficeId);
+    const allRows = (await officeMembers()).filter(u=>u.uid && u.email && u.uid !== myUid);
 
     const pendingRows = allRows.filter(u => (u.status||'pending') === 'pending');
     const rejectedRows = allRows.filter(u => u.status === 'rejected');
@@ -3091,44 +3103,48 @@ async function renderOwnerTab(){
   }
 }
 
+/* Office members (offices/{id}/members) normalised to the old user-row shape */
+async function officeMembers(){
+  const snap = await db.collection('offices').doc(currentOfficeId).collection('members').get();
+  return snap.docs.map(d=>{
+    const m = d.data();
+    return { uid:d.id, email:m.email||'', role:m.role, officeId:currentOfficeId,
+             status: m.status==='active' ? 'approved' : (m.status==='suspended' ? 'rejected' : 'pending') };
+  });
+}
+function setMemberStatus(uid, st){
+  return db.collection('offices').doc(currentOfficeId).collection('members').doc(uid).update({ status: st });
+}
+
 function approveEmployee(uid){
-  db.collection('users').doc(uid).set({ status: 'approved' }, { merge: true })
+  setMemberStatus(uid, 'active')
     .then(()=> renderOwnerTab())
     .catch(err=> alert('حدث خطأ: ' + (err && err.message ? err.message : 'غير معروف')));
 }
 
 function rejectEmployee(uid){
   if(!confirm('متأكد أنك تريد أن ترفض طلب هذا الانضمام؟')) return;
-  db.collection('users').doc(uid).set({ status: 'rejected' }, { merge: true })
+  setMemberStatus(uid, 'suspended')
     .then(()=> renderOwnerTab())
     .catch(err=> alert('حدث خطأ: ' + (err && err.message ? err.message : 'غير معروف')));
 }
 
 async function rejectAllPending(){
   const myUid = auth.currentUser ? auth.currentUser.uid : null;
-  const usersSnap = await db.collection('users').where('officeId','==',currentOfficeId||'-').get();
-  const pendingUids = usersSnap.docs
-    .map(d=>d.data())
-    .filter(u=> u && u.uid && u.uid !== myUid && u.officeId === currentOfficeId && (u.status||'pending') === 'pending')
+  const pendingUids = (await officeMembers())
+    .filter(u=> u.uid !== myUid && u.status === 'pending')
     .map(u=>u.uid);
   if(!pendingUids.length) return;
   if(!confirm(`متأكد أنك تريد أن ترفض كل الـ ${pendingUids.length} طلب انضمام المعلّقين الآن؟`)) return;
   try{
-    await Promise.all(pendingUids.map(uid => db.collection('users').doc(uid).set({ status: 'rejected' }, { merge: true })));
+    await Promise.all(pendingUids.map(uid => setMemberStatus(uid, 'suspended')));
     renderOwnerTab();
   }catch(err){
     alert('حدث خطأ: ' + (err && err.message ? err.message : 'غير معروف'));
   }
 }
 
-function renounceOwnerRole(){
-  const user = auth.currentUser;
-  if(!user) return;
-  if(!confirm('متأكد أنك تريد أن تتنازل عن صلاحية "صاحب المكتب" من حسابك؟ ستعود موظف عادي، ولن تقدر تشوف لوحة صاحب المكتب آخر (إلا لو فعّلتها آخر بالكود).')) return;
-  db.collection('users').doc(user.uid).set({ role: 'employee' }, { merge: true })
-    .then(()=>{ alert('تم — رجعت حساب عادي.'); })
-    .catch(err=> alert('حدث خطأ: ' + (err && err.message ? err.message : 'غير معروف')));
-}
+function renounceOwnerRole(){ alert('التنازل عن صلاحية المالك غير متاح.'); }
 
 /* ---- إيصالات مشاوير الموظف (تظهر لصاحب المكتب) ---- */
 let ownerTripRcFiles = {};
@@ -6303,14 +6319,15 @@ function watchOwnRole(){
   const user = auth.currentUser;
   if(!user) return;
   if(chatUnsubOwnRole) chatUnsubOwnRole();
-  chatUnsubOwnRole = db.collection('users').doc(user.uid).onSnapshot(docSnap=>{
-    const data = docSnap.data() || {};
-    currentUserRole = data.role || 'employee';
-    currentUserStatus = data.status || 'pending';
-    const newOfficeId = data.officeId || null;
-    const officeChanged = newOfficeId !== currentOfficeId;
-    currentOfficeId = newOfficeId;
-    currentOfficeName = data.officeName || '';
+  if(window._roleMemUnsub){ window._roleMemUnsub(); window._roleMemUnsub = null; }
+  const apply = (oid, m)=>{
+    currentUserRole = m.role || 'employee';
+    currentUserStatus = m.status === 'active' ? 'approved' : (m.status === 'suspended' ? 'rejected' : 'pending');
+    const officeChanged = oid !== currentOfficeId;
+    currentOfficeId = oid;
+    if(oid && officeChanged){
+      db.collection('offices').doc(oid).get().then(o=>{ currentOfficeName = (o.data()||{}).name || ''; }).catch(()=>{});
+    }
     const btn = document.getElementById('ownerTabBtn');
     if(btn) btn.style.display = (currentUserRole === 'owner') ? 'inline-block' : 'none';
     const btn2 = document.getElementById('ownerClientsTabBtn');
@@ -6320,6 +6337,13 @@ function watchOwnRole(){
       watchOfficeClients();
       watchOfficePoas();
     }
+  };
+  chatUnsubOwnRole = db.collection('users').doc(user.uid).onSnapshot(us=>{
+    const oid = (us.data()||{}).officeId || null;
+    if(window._roleMemUnsub){ window._roleMemUnsub(); window._roleMemUnsub = null; }
+    if(!oid){ apply(null, {}); return; }
+    window._roleMemUnsub = db.collection('offices').doc(oid).collection('members').doc(user.uid)
+      .onSnapshot(ms=> apply(oid, ms.data() || {}), ()=>{});
   }, ()=>{});
 }
 
@@ -6443,13 +6467,13 @@ function renderChatUserList(){
   if(!currentOfficeId) return;
 
   if(chatUnsubUsersList) chatUnsubUsersList();
-  chatUnsubUsersList = db.collection('users').where('officeId','==', currentOfficeId)
+  chatUnsubUsersList = db.collection('offices').doc(currentOfficeId).collection('members')
     .onSnapshot(snap=>{
       const rows = [];
       snap.forEach(doc=>{
         const d = doc.data();
         if(doc.id === user.uid) return;
-        if((d.status||'pending') !== 'approved') return;
+        if(d.status !== 'active') return;
         if(q && !(d.email||'').toLowerCase().includes(q)) return;
         rows.push({ uid: doc.id, email: d.email || doc.id });
       });
@@ -6476,7 +6500,7 @@ function renderChatUserList(){
 
 function removeOfficeMember(uid, name){
   if(!confirm(`متأكد أنك تريد أن تزيل "${name}" من قائمة زملاء المكتب؟ الحساب سيُحذف نهائيًا ولن يقدر يستخدم التطبيق آخر بنفس الإيميل.`)) return;
-  db.collection('users').doc(uid).delete()
+  db.collection('offices').doc(currentOfficeId).collection('members').doc(uid).delete()
     .then(()=>{})
     .catch(err=> alert('حدث خطأ: ' + (err && err.message ? err.message : 'غير معروف')));
 }
