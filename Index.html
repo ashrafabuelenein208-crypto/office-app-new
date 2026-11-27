@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>نظام إدارة المكاتب</title>
+<style>
+:root{--bg:#eef2f0;--card:#fff;--ink:#12302a;--dim:#5d6f69;--line:#d5deda;--accent:#0f5c4d;--brass:#9a7421;--ok:#1b7f4b;--warn:#a85d00;--bad:#b3261e}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",Tahoma,Arial,sans-serif;line-height:1.75}
+.wrap{max-width:720px;margin:0 auto;padding:20px 16px 40px}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+header b{font-size:18px}
+h2{margin:0 0 4px;font-size:22px}
+h3{margin:0 0 10px;font-size:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px;margin-bottom:14px}
+.dim{color:var(--dim);font-size:14px;margin:4px 0}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+input{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:8px;font:inherit;margin:8px 0}
+input:focus,button:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+button{font:inherit;cursor:pointer;border:0;border-radius:8px;padding:10px 18px;background:var(--accent);color:#fff}
+button.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+button.danger{background:transparent;color:var(--bad);border:1px solid var(--bad)}
+button.small{padding:5px 12px;font-size:14px}
+button:disabled{opacity:.5;cursor:default}
+.code{font-family:Consolas,monospace;font-size:28px;letter-spacing:4px;color:var(--brass);direction:ltr;text-align:center;padding:10px;background:#f7f4ea;border-radius:8px;margin:8px 0;user-select:all}
+.pill{font-size:13px;padding:3px 12px;border-radius:99px;background:#e1f0ea;color:var(--accent)}
+.pill.warn{background:#fbecd5;color:var(--warn)}
+.banner{margin-top:12px;padding:10px 12px;border-radius:8px;background:#fbecd5;color:var(--warn);font-size:14px}
+.mrow{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 0;border-top:1px solid var(--line)}
+.mrow:first-child{border-top:0}
+#err{color:var(--bad);font-size:14px;min-height:22px;margin:6px 0}
+.center{text-align:center;padding-top:60px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header><b>نظام إدارة المكاتب</b><span id="who"></span></header>
+  <div id="view"><p class="dim center">جارٍ التحميل…</p></div>
+  <div id="err" role="alert"></div>
+</div>
+
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import {getAuth,GoogleAuthProvider,signInWithPopup,onAuthStateChanged,signOut} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import {getFirestore,doc,getDoc,collection,onSnapshot,updateDoc,writeBatch,serverTimestamp,Timestamp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyAGmTJAscRHfJ3CW0A74VOJ73rEFePRHPU",
+  authDomain: "mishwar-app-ce729.firebaseapp.com",
+  projectId: "mishwar-app-ce729",
+  storageBucket: "mishwar-app-ce729.firebasestorage.app",
+  messagingSenderId: "830500779348",
+  appId: "1:830500779348:web:e690e3466f7ad4021ec4c1"
+};
+const app = initializeApp(firebaseConfig), auth = getAuth(app), db = getFirestore(app);
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const show = h => { $('view').innerHTML = h; };
+const fail = e => {
+  const c = e && e.code || '';
+  $('err').textContent = c === 'permission-denied' ? 'غير مصرح بتنفيذ هذه العملية.'
+    : c === 'auth/popup-closed-by-user' ? ''
+    : 'تعذر تنفيذ العملية. تحقق من الاتصال بالإنترنت ومن ضبط تاريخ الجهاز ووقته، ثم أعد المحاولة.';
+  console.error(e);
+};
+const ok = () => { $('err').textContent = ''; };
+
+let memUnsub = null, dashUnsubs = [], current = null;
+const stopDash = () => { dashUnsubs.forEach(u => u()); dashUnsubs = []; };
+const stopAll = () => { stopDash(); if (memUnsub) memUnsub(); memUnsub = null; current = null; };
+
+const ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+const newCode = () => Array.from(crypto.getRandomValues(new Uint8Array(8)), b => ALPHABET[b % ALPHABET.length]).join('');
+
+/* ---------- الشاشات ---------- */
+function loginScreen(){
+  $('who').innerHTML = '';
+  show(`<div class="card"><h2>تسجيل الدخول</h2>
+    <p class="dim">سجّل الدخول بحساب Google للوصول إلى مكتبك أو لإنشاء مكتب جديد.</p>
+    <button id="login">الدخول بحساب Google</button></div>`);
+  $('login').onclick = () => signInWithPopup(auth, new GoogleAuthProvider()).then(ok).catch(fail);
+}
+
+function setupScreen(u){
+  show(`<div class="card"><h3>إنشاء مكتب جديد</h3>
+      <p class="dim">تبدأ بفترة تجريبية مجانية لمدة 7 أيام، وستكون مالك المكتب.</p>
+      <input id="oname" placeholder="اسم المكتب" maxlength="80">
+      <button id="create">إنشاء المكتب</button></div>
+    <div class="card"><h3>الانضمام إلى مكتب قائم</h3>
+      <p class="dim">أدخل كود المكتب الذي زوّدك به المالك. سيتم تفعيل حسابك بعد موافقته.</p>
+      <input id="jcode" placeholder="كود المكتب" maxlength="8" style="direction:ltr;text-transform:uppercase">
+      <button id="join" class="ghost">إرسال طلب الانضمام</button></div>`);
+
+  $('create').onclick = async () => {
+    const name = $('oname').value.trim();
+    if (name.length < 2) return void ($('err').textContent = 'أدخل اسم المكتب (حرفان على الأقل).');
+    $('create').disabled = true;
+    try{
+      const oid = doc(collection(db,'offices')).id, code = newCode(), b = writeBatch(db);
+      b.set(doc(db,'offices',oid), {name, ownerUid:u.uid, plan:'trial', trialEndsAt:Timestamp.fromMillis(Date.now()+7*864e5), joinCode:code, createdAt:serverTimestamp()});
+      b.set(doc(db,'joinCodes',code), {officeId:oid});
+      b.set(doc(db,'offices',oid,'members',u.uid), {role:'owner', status:'active', name:u.displayName||'', email:u.email||'', joinedAt:serverTimestamp()});
+      b.set(doc(db,'users',u.uid), {officeId:oid, name:u.displayName||'', email:u.email||'', updatedAt:serverTimestamp()});
+      await b.commit(); ok(); startSession(u);
+    }catch(e){ fail(e); $('create').disabled = false; }
+  };
+
+  $('join').onclick = async () => {
+    const code = $('jcode').value.trim().toUpperCase();
+    if (code.length !== 8) return void ($('err').textContent = 'كود المكتب مكوّن من 8 خانات.');
+    $('join').disabled = true;
+    try{
+      const c = await getDoc(doc(db,'joinCodes',code));
+      if (!c.exists()) { $('err').textContent = 'الكود غير صحيح. تأكد منه مع مالك المكتب.'; $('join').disabled = false; return; }
+      const oid = c.data().officeId, b = writeBatch(db);
+      b.set(doc(db,'offices',oid,'members',u.uid), {role:'employee', status:'pending', name:u.displayName||'', email:u.email||'', code, joinedAt:serverTimestamp()});
+      b.set(doc(db,'users',u.uid), {officeId:oid, name:u.displayName||'', email:u.email||'', updatedAt:serverTimestamp()});
+      await b.commit(); ok(); startSession(u);
+    }catch(e){ fail(e); $('join').disabled = false; }
+  };
+}
+
+const waitScreen = (t, d) => show(`<div class="card"><h2>${t}</h2><p class="dim">${d}</p></div>`);
+
+function dashboard(u, oid, m){
+  const owner = m.role === 'owner';
+  show(`<div class="card"><div class="row"><div><div class="dim">المكتب</div><h2 id="oname">…</h2></div><span id="plan" class="pill"></span></div><div id="banner"></div></div>
+    ${owner ? `<div class="card"><h3>كود انضمام الموظفين</h3><div class="code" id="code">…</div>
+      <p class="dim">زوّد الموظفين بهذا الكود. تظهر طلبات الانضمام أدناه للموافقة عليها.</p>
+      <button id="regen" class="ghost small">إنشاء كود جديد</button></div>
+      <div class="card"><h3>الموظفون</h3><div id="members"></div></div>` : ''}
+    <div class="card"><h3>الوحدات</h3><p class="dim">ستُضاف وحدات العملاء والمستندات والتوكيلات والتنبيهات في الخطوات القادمة.</p></div>`);
+
+  dashUnsubs.push(onSnapshot(doc(db,'offices',oid), s => {
+    if (!s.exists()) return;
+    const o = s.data(), left = Math.ceil((o.trialEndsAt.toMillis() - Date.now()) / 864e5);
+    $('oname').textContent = o.name;
+    const trial = o.plan === 'trial', expired = trial && left <= 0;
+    $('plan').textContent = !trial ? 'ترخيص دائم' : expired ? 'انتهت الفترة التجريبية' : `فترة تجريبية: متبقي ${left} يوم`;
+    $('plan').className = 'pill' + (expired || (trial && left <= 2) ? ' warn' : '');
+    $('banner').innerHTML = expired ? '<div class="banner">انتهت الفترة التجريبية. يمكن عرض البيانات فقط حتى تفعيل الترخيص.</div>' : '';
+    if (owner && $('code')) { $('code').textContent = o.joinCode; window._oldCode = o.joinCode; }
+  }, fail));
+
+  if (!owner) return;
+  $('regen').onclick = async () => {
+    if (!confirm('سيتوقف الكود الحالي عن العمل. هل تريد إنشاء كود جديد؟')) return;
+    try{
+      const c = newCode(), b = writeBatch(db);
+      b.update(doc(db,'offices',oid), {joinCode:c});
+      b.set(doc(db,'joinCodes',c), {officeId:oid});
+      b.delete(doc(db,'joinCodes',window._oldCode));
+      await b.commit(); ok();
+    }catch(e){ fail(e); }
+  };
+  dashUnsubs.push(onSnapshot(collection(db,'offices',oid,'members'), snap => {
+    const label = {active:'مفعّل', pending:'بانتظار الموافقة', suspended:'موقوف'};
+    $('members').innerHTML = snap.docs.map(d => {
+      const x = d.data(), self = d.id === u.uid;
+      const btns = self ? '<span class="pill">المالك</span>'
+        : x.status === 'pending' ? `<button class="small" data-id="${d.id}" data-s="active">قبول</button><button class="small danger" data-id="${d.id}" data-s="suspended">رفض</button>`
+        : x.status === 'active' ? `<button class="small danger" data-id="${d.id}" data-s="suspended">إيقاف</button>`
+        : `<button class="small ghost" data-id="${d.id}" data-s="active">إعادة التفعيل</button>`;
+      return `<div class="mrow"><div><b>${esc(x.name || x.email)}</b><div class="dim">${esc(x.email)} — ${label[x.status] || ''}</div></div><div class="row">${btns}</div></div>`;
+    }).join('') || '<p class="dim">لا يوجد موظفون بعد.</p>';
+  }, fail));
+  $('members').onclick = async e => {
+    const b = e.target.closest('button[data-id]'); if (!b) return;
+    try{ await updateDoc(doc(db,'offices',oid,'members',b.dataset.id), {status:b.dataset.s}); ok(); }catch(x){ fail(x); }
+  };
+}
+
+/* ---------- تتبع الجلسة ---------- */
+async function startSession(u){
+  stopAll();
+  try{
+    const us = await getDoc(doc(db,'users',u.uid)), oid = us.exists() ? us.data().officeId : null;
+    if (!oid) return setupScreen(u);
+    memUnsub = onSnapshot(doc(db,'offices',oid,'members',u.uid), s => {
+      if (!s.exists()) { stopDash(); current = null; return setupScreen(u); }
+      const m = s.data(); if (m.status === current) return;
+      current = m.status; stopDash();
+      if (m.status === 'active') dashboard(u, oid, m);
+      else if (m.status === 'pending') waitScreen('بانتظار موافقة المالك', 'تم إرسال طلب الانضمام. ستتمكن من الدخول بعد موافقة مالك المكتب.');
+      else waitScreen('الحساب موقوف', 'تم إيقاف حسابك في هذا المكتب. يرجى التواصل مع مالك المكتب.');
+    }, fail);
+  }catch(e){ fail(e); }
+}
+
+onAuthStateChanged(auth, u => {
+  stopAll();
+  if (!u) return loginScreen();
+  $('who').innerHTML = `<span class="dim">${esc(u.displayName || u.email)}</span> <button id="out" class="ghost small">تسجيل الخروج</button>`;
+  $('out').onclick = () => signOut(auth);
+  startSession(u);
+});
+</script>
+</body>
+</html>
