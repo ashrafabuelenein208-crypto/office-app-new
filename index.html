@@ -38,6 +38,13 @@
 @keyframes spBarGo{to{transform:scaleX(1)}}
 #splash .sp-msg{font-size:12px;color:rgba(255,255,255,.6)}
 @media (prefers-reduced-motion:reduce){#splash *{animation-duration:.01s!important;animation-delay:0s!important}}
+
+#subLock,#adminPanel{position:fixed;inset:0;z-index:99999;background:rgba(13,27,42,.96);display:flex;align-items:center;justify-content:center;padding:16px;font-family:inherit}
+#adminPanel{z-index:100000;background:rgba(13,27,42,.8)}
+.sl-card{background:var(--card,#fff);color:var(--ink,#0D1B2A);border-radius:18px;padding:26px 22px;max-width:420px;width:100%;text-align:center;display:flex;flex-direction:column;gap:12px}
+.sl-card h2{margin:0;font-size:21px}.sl-card p{margin:0;font-size:14.5px;line-height:1.8;color:var(--navy-dim,#475569)}
+.sl-ic{font-size:40px}.sl-row{display:flex;justify-content:space-between;align-items:center;background:var(--bronze-soft,#f3efe6);border-radius:10px;padding:10px 12px;font-size:14px}
+.sl-note{font-size:13px;color:var(--navy-dim,#475569);line-height:1.7}
 </style>
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
@@ -2492,18 +2499,91 @@ async function resetJoinRequest(){
     await b.commit();
   }catch(e){ el.textContent = dbErrMsg(e, 'تعذّر إلغاء الطلب'); }
 }
+/* ================= الاشتراك والتجربة المجانية ================= */
+/* اضبط هذه البيانات قبل الرفع */
+const SUB = {
+  admins: ['ashrafabuelenein208@gmail.com'],            /* إيميلاتك أنت كمدير للمنصة، مثال: ['you@gmail.com'] */
+  price: '200 جنيه شهريًا — أو 2000 جنيه سنويًا',             /* مثال: '300 جنيه / شهر' */
+  instapay: '01114142725',          /* رقم أو عنوان إنستا باي / فودافون كاش */
+  whatsapp: '201114142725',          /* رقمك بصيغة دولية بدون +، مثال: 201001234567 */
+  days: 30               /* مدة الاشتراك عند التفعيل */
+};
+let _subTimer = null, _subOffice = null;
+function isPlatformAdmin(){ const u=auth.currentUser; return !!(u && u.email && SUB.admins.map(s=>s.toLowerCase()).indexOf(u.email.toLowerCase())>-1); }
+function subState(o){
+  if(!o) return {locked:false};
+  const ms = t=> (t && t.toMillis) ? t.toMillis() : 0;
+  let until=0, kind='';
+  if(o.plan==='trial'){ until=ms(o.trialEndsAt); kind='trial'; }
+  else if(o.plan==='active'){ until=ms(o.paidUntil); kind='paid'; }
+  else return {locked:false};            /* مكاتب قديمة أو plan مفتوح */
+  const left = Math.ceil((until-Date.now())/864e5);
+  return {locked: until<=Date.now(), left, kind};
+}
+function paintSubscription(){
+  const o=_subOffice; const st=subState(o);
+  let bar=document.getElementById('trialBar');
+  if(!bar){ bar=document.createElement('div'); bar.id='trialBar'; const h=document.querySelector('header.top'); if(h) h.after(bar); }
+  let ov=document.getElementById('subLock');
+  if(!o || (!st.locked && !(st.left<=3))){ bar.style.display='none'; }
+  if(!o){ if(ov) ov.remove(); return; }
+  if(!st.locked && st.left<=3){
+    bar.style.cssText='display:block;text-align:center;padding:8px 12px;font-size:13.5px;font-weight:700;background:var(--bronze-soft);color:var(--navy);';
+    bar.textContent=(st.kind==='trial'?'التجربة المجانية':'اشتراكك')+' ينتهي بعد '+st.left+' يوم';
+  }
+  if(!st.locked){ if(ov) ov.remove(); return; }
+  bar.style.display='none';
+  const owner = currentUserRole==='owner';
+  const wa = SUB.whatsapp ? 'https://wa.me/'+SUB.whatsapp+'?text='+encodeURIComponent('أريد تفعيل اشتراك ميزان لمكتب: '+(o.name||'')) : '';
+  const title = st.kind==='trial' ? 'انتهت تجربتك المجانية' : 'انتهى اشتراكك';
+  const body = owner
+    ? 'بياناتك كلها محفوظة وآمنة، وسيعود التطبيق للعمل فور تفعيل الاشتراك.'
+    : 'اشتراك المكتب منتهي. يُرجى التواصل مع مالك المكتب لتجديده.';
+  const pay = owner ? ((SUB.price?'<div class="sl-row"><span>السعر</span><b>'+escapeHtml(SUB.price)+'</b></div>':'')
+    +(SUB.instapay?'<div class="sl-row"><span>حوّل على</span><b dir="ltr">'+escapeHtml(SUB.instapay)+'</b></div>':'')
+    +'<div class="sl-note">بعد التحويل أرسل صورة الإيصال واسم المكتب «'+escapeHtml(o.name||'')+'» وسيتم التفعيل خلال دقائق.</div>'
+    +(wa?'<a class="act btn-primary" href="'+wa+'" target="_blank" rel="noopener">إرسال الإيصال على واتساب</a>':'')) : '';
+  if(!ov){ ov=document.createElement('div'); ov.id='subLock'; document.body.appendChild(ov); }
+  ov.innerHTML='<div class="sl-card"><div class="sl-ic">🔒</div><h2>'+title+'</h2><p>'+body+'</p>'+pay
+    +'<button class="act btn-ghost" onclick="logout()">تسجيل الخروج</button></div>';
+}
 function watchTrial(oid){
   if(officeUnsub) officeUnsub();
-  officeUnsub=db.collection('offices').doc(oid).onSnapshot(s=>{
-    let bar=document.getElementById('trialBar');
-    if(!bar){ bar=document.createElement('div'); bar.id='trialBar'; const h=document.querySelector('header.top'); if(h) h.after(bar); }
-    const o=s.data();
-    if(!o||o.plan!=='trial'){ bar.style.display='none'; return; }
-    const left=Math.ceil((o.trialEndsAt.toMillis()-Date.now())/864e5);
-    bar.style.cssText='display:block;text-align:center;padding:8px 12px;font-size:13.5px;font-weight:700;'+(left<=0?'background:var(--red-soft);color:var(--red);':'background:var(--bronze-soft);color:var(--navy);');
-    bar.textContent=left<=0?'انتهت الفترة التجريبية. يمكن عرض البيانات فقط حتى تفعيل الترخيص.':('فترة تجريبية: متبقٍّ '+left+' يوم');
-  },()=>{});
+  if(_subTimer) clearInterval(_subTimer);
+  _subTimer=setInterval(paintSubscription,60000);
+  officeUnsub=db.collection('offices').doc(oid).onSnapshot(s=>{ _subOffice=s.exists?s.data():null; paintSubscription(); },()=>{});
 }
+async function openAdminPanel(){
+  if(!isPlatformAdmin()) return;
+  let w=document.getElementById('adminPanel'); if(w) w.remove();
+  w=document.createElement('div'); w.id='adminPanel';
+  w.innerHTML='<div class="sl-card" style="max-width:560px;width:94%;max-height:85vh;overflow:auto;text-align:right"><h2>لوحة الاشتراكات</h2><div id="adminList">جارٍ التحميل…</div><button class="act btn-ghost" onclick="document.getElementById(\'adminPanel\').remove()">إغلاق</button></div>';
+  document.body.appendChild(w);
+  const list=document.getElementById('adminList');
+  try{
+    const qs=await db.collection('offices').get(); const rows=[];
+    qs.forEach(d=>{
+      const o=d.data(), st=subState(o);
+      const until=(o.plan==='active'?o.paidUntil:o.trialEndsAt);
+      const txt = o.plan==='active' ? 'مشترك' : (o.plan==='trial'?'تجربة':'مفتوح');
+      rows.push('<div class="sl-row" style="flex-wrap:wrap;gap:6px"><span><b>'+escapeHtml(o.name||d.id)+'</b><br><small>'+txt+(until&&until.toDate?' — حتى '+until.toDate().toLocaleDateString('ar-EG'):'')+(st.locked?' — منتهي':'')+'</small></span>'
+        +'<span><button class="act btn-primary btn-small" onclick="adminActivate(\''+d.id+'\','+SUB.days+')">+ '+SUB.days+' يوم</button> '
+        +'<button class="act btn-ghost btn-small" onclick="adminActivate(\''+d.id+'\',365)">+ سنة</button></span></div>');
+    });
+    list.innerHTML=rows.join('')||'لا توجد مكاتب.';
+  }catch(e){ console.error(e); list.textContent='تعذّر تحميل القائمة.'; }
+}
+async function adminActivate(oid,days){
+  if(!isPlatformAdmin()) return;
+  try{
+    const ref=db.collection('offices').doc(oid), s=await ref.get(), o=s.data()||{};
+    const cur=(o.plan==='active'&&o.paidUntil&&o.paidUntil.toMillis)?o.paidUntil.toMillis():0;
+    const from=Math.max(Date.now(),cur);
+    await ref.update({plan:'active',paidUntil:firebase.firestore.Timestamp.fromMillis(from+days*864e5)});
+    openAdminPanel();
+  }catch(e){ console.error(e); alert('تعذّر التفعيل.'); }
+}
+
 let memUnsub = null;
 function bootAuth(){
   try{ const le = localStorage.getItem('mishwar_last_email'); if(le && authEl('authEmail')) authEl('authEmail').value = le; }catch(_){}
@@ -2523,7 +2603,7 @@ function bootAuth(){
     if(userUnsub){ userUnsub(); userUnsub=null; }
     if(memUnsub){ memUnsub(); memUnsub=null; }
     if(officeUnsub){ officeUnsub(); officeUnsub=null; }
-    if(!user){ booted=false; showStep('gStep'); return; }
+    if(!user){ booted=false; _subOffice=null; if(_subTimer){clearInterval(_subTimer);_subTimer=null;} ['subLock','adminPanel'].forEach(i=>{const e=document.getElementById(i); if(e) e.remove();}); showStep('gStep'); return; }
     authEl('setupWho').textContent = user.email || '';
     userUnsub=db.collection('users').doc(user.uid).onSnapshot(us=>{
       const oid=(us.exists?us.data():{}).officeId;
@@ -2581,6 +2661,7 @@ function renderAccountSection(){
         ? `<button class="act btn-ghost btn-small" onclick="disableBiometric()">إلغاء الدخول بالبصمة على هذا الجهاز</button>`
         : `<button class="act btn-ghost btn-small" onclick="enableBiometric()">🔒 فعّل الدخول بالبصمة على هذا الجهاز</button>`
       }
+      ${isPlatformAdmin()?`<button class="act btn-primary btn-small" onclick="openAdminPanel()">لوحة الاشتراكات</button>`:''}
       <button class="act btn-danger btn-small" onclick="logout()">تسجيل الخروج</button>
     </div>
   `;
