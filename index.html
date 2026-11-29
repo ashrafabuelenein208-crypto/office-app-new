@@ -1085,6 +1085,11 @@ a.sx-wa svg{width:26px;height:26px;flex:0 0 26px}a.sx-wa:active{transform:scale(
 .sx-pay{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 14px;margin-bottom:8px;border-radius:14px;background:rgba(100,116,139,.1);font-size:13.5px}
 .sx-pk{font-size:12px;font-weight:800;background:rgba(14,165,164,.15);color:#0EA5A4;padding:2px 10px;border-radius:999px}.sx-pd{flex:1;opacity:.8}
 #subLock .sl-card{max-width:440px;max-height:92vh;overflow:auto;text-align:right}#subLock .sl-card h2,#subLock .sl-card p,#subLock .sl-ic{text-align:center}
+.sx-incl{margin:2px 0 12px;padding:9px 12px;border-radius:12px;background:rgba(14,165,164,.1);font-size:13.5px;font-weight:700;text-align:center}
+.sx-seats{display:flex;align-items:center;gap:10px;margin-top:12px;padding:11px 14px;border-radius:14px;background:rgba(100,116,139,.1);font-size:13.5px}
+.sx-sl{flex:1;font-weight:700}.sx-dots{display:flex;gap:6px}.sx-dots i{width:14px;height:14px;border-radius:50%;background:rgba(100,116,139,.3)}.sx-dots i.on{background:#0EA5A4}
+.sx-more{font-size:12px;font-weight:800;color:#fff!important;background:#25D366;padding:5px 11px;border-radius:999px;text-decoration:none!important}
+.adm-emp{font-size:12px;font-weight:800;background:rgba(100,116,139,.15);padding:2px 8px;border-radius:999px}
 </style>
 <script>
   (function(){
@@ -2573,9 +2578,10 @@ const SUB = {
   admins: ['ashrafabuelenein208@gmail.com'],
   instapay: '01114142725',
   whatsapp: '201114142725',
+  maxEmployees: 3,
   plans: [
-    {id:'m', label:'شهري', price:200,  days:30,  note:''},
-    {id:'y', label:'سنوي', price:2000, days:365, note:'وفّر 400 جنيه'}
+    {id:'m', label:'شهري', price:500,  days:30,  note:''},
+    {id:'y', label:'سنوي', price:5000, days:365, note:'وفّر 1000 جنيه'}
   ]
 };
 let _subTimer=null, _subOffice=null, _subOid=null, _subPlan='y', _payKey='';
@@ -2610,7 +2616,7 @@ const WA_SVG='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentCol
 function payHtml(o){
   const p=SUB.plans.find(x=>x.id===_subPlan)||SUB.plans[0];
   const wa='https://wa.me/'+SUB.whatsapp+'?text='+encodeURIComponent('أريد تفعيل اشتراك ميزان ('+p.label+' - '+p.price+' جنيه) لمكتب: '+((o&&o.name)||''));
-  return planCards()
+  return '<div class="sx-incl">👥 يشمل: صاحب المكتب + حتى '+SUB.maxEmployees+' موظفين</div>'+planCards()
     +'<div class="sx-steps">'
     +'<div class="sx-step"><i>1</i><div class="sx-sb"><b>حوّل <u>'+p.price+' جنيه</u></b><small>عن طريق إنستا باي أو فودافون كاش</small>'
       +'<div class="sx-num"><span dir="ltr">'+escapeHtml(SUB.instapay)+'</span><span role="button" tabindex="0" class="sx-copy" onclick="copySubNum()">نسخ الرقم</span></div></div></div>'
@@ -2638,8 +2644,21 @@ function paintSubSection(){
   const ring='<div class="sx-ring"><svg viewBox="0 0 120 120"><circle class="sx-trk" cx="60" cy="60" r="52"/><circle class="sx-prg" cx="60" cy="60" r="52" transform="rotate(-90 60 60)" stroke-dasharray="'+C.toFixed(1)+'" stroke-dashoffset="'+(C*(1-pct/100)).toFixed(1)+'"/></svg><div class="sx-rt"><b>'+num+'</b><span>'+lbl+'</span></div></div>';
   const hero='<div class="sx-hero '+cls+'">'+ring+'<div class="sx-info"><span class="sx-pill"><i></i>'+pill+'</span><h3>'+title+'</h3><p>'+sub+'</p></div></div>';
   const renew=st.open?'':'<div class="sx-h">'+((st.kind==='paid'&&!st.locked)?'جدّد اشتراكك':'اختر باقتك')+'</div>'+payHtml(o);
-  box.innerHTML=hero+renew+'<div id="subPayList"></div>';
-  loadPayments();
+  box.innerHTML=hero+'<div id="subSeats" class="sx-seats"></div>'+renew+'<div id="subPayList"></div>';
+  loadSeats(); loadPayments();
+}
+
+async function activeEmployeeCount(oid){
+  const qs=await db.collection('offices').doc(oid).collection('members').get(); let n=0;
+  qs.forEach(d=>{ const m=d.data(); if(m.role!=='owner'&&m.status==='active') n++; }); return n;
+}
+async function loadSeats(){
+  const el=document.getElementById('subSeats'); if(!el||!_subOid) return;
+  try{
+    const n=await activeEmployeeCount(_subOid), max=SUB.maxEmployees; let dots='';
+    for(let i=0;i<max;i++) dots+='<i class="'+(i<n?'on':'')+'"></i>';
+    el.innerHTML='<span class="sx-sl">👥 الموظفين</span><span class="sx-dots">'+dots+'</span><b>'+n+' من '+max+'</b>'+(n>=max?'<a class="sx-more" target="_blank" rel="noopener" href="https://wa.me/'+SUB.whatsapp+'?text='+encodeURIComponent('أريد زيادة عدد الموظفين في ميزان')+'">زيادة العدد</a>':'');
+  }catch(e){ el.style.display='none'; }
 }
 async function loadPayments(){
   const el=document.getElementById('subPayList'); if(!el||!_subOid) return;
@@ -2685,7 +2704,8 @@ async function openAdminPanel(){
   document.body.appendChild(w);
   try{
     const qs=await db.collection('offices').get(); _adm=[];
-    qs.forEach(d=>{ const o=d.data(); _adm.push({id:d.id,o:o,st:subState(o)}); });
+    qs.forEach(d=>{ const o=d.data(); _adm.push({id:d.id,o:o,st:subState(o),emp:null}); });
+    await Promise.all(_adm.map(async r=>{ try{ r.emp=await activeEmployeeCount(r.id); }catch(e){} }));
     _adm.sort((a,b)=>(a.st.until||9e15)-(b.st.until||9e15));
     admRender();
   }catch(e){ console.error(e); document.getElementById('adminList').textContent='تعذّر تحميل القائمة.'; }
@@ -2705,7 +2725,7 @@ function admRender(){
   }).map(r=>{
     const s=r.st, tag=s.locked?'<span class="sb-badge bad">منتهي</span>':(s.kind==='trial'?'<span class="sb-badge warn">تجربة</span>':(s.kind==='paid'?'<span class="sb-badge ok">مشترك</span>':'<span class="sb-badge ok">مفتوح</span>'));
     const d=s.until?(s.locked?'انتهى '+fmtDate(s.until):'متبقي '+s.left+' يوم — '+fmtDate(s.until)):'';
-    return '<div class="adm-row"><div><b>'+escapeHtml(r.o.name||r.id)+'</b> '+tag+'<br><small>'+d+'</small></div><div class="adm-btns">'
+    return '<div class="adm-row"><div><b>'+escapeHtml(r.o.name||r.id)+'</b> '+tag+(r.emp!==null?' <span class="adm-emp">👥 '+r.emp+'/'+SUB.maxEmployees+'</span>':'')+'<br><small>'+d+'</small></div><div class="adm-btns">'
       +SUB.plans.map(p=>'<button type="button" class="act btn-primary btn-small" onclick="adminActivate(\''+r.id+'\',\''+p.id+'\')">+ '+p.label+' ('+p.price+')</button>').join('')
       +'<button type="button" class="act btn-ghost btn-small" onclick="adminStop(\''+r.id+'\')">إيقاف</button></div></div>';
   });
@@ -3321,17 +3341,23 @@ function setMemberStatus(uid, st){
   return db.collection('offices').doc(currentOfficeId).collection('members').doc(uid).update({ status: st });
 }
 
-function approveEmployee(uid){
-  setMemberStatus(uid, 'active')
-    .then(()=> renderOwnerTab())
-    .catch(err=> alert('حدث خطأ: ' + (err && err.message ? err.message : 'غير معروف')));
+async function approveEmployee(uid){
+  try{
+    const n=await activeEmployeeCount(currentOfficeId);
+    if(n>=SUB.maxEmployees){
+      if(confirm('وصل مكتبك للحد الأقصى ('+SUB.maxEmployees+' موظفين). تحب تتواصل معنا لزيادة العدد؟'))
+        window.open('https://wa.me/'+SUB.whatsapp+'?text='+encodeURIComponent('أريد زيادة عدد الموظفين في ميزان'),'_blank');
+      return;
+    }
+    await setMemberStatus(uid,'active'); renderOwnerTab();
+  }catch(err){ console.error(err); alert('تعذّر تنفيذ العملية، حاول مرة أخرى.'); }
 }
 
 function rejectEmployee(uid){
   if(!confirm('متأكد أنك تريد أن ترفض طلب هذا الانضمام؟')) return;
   setMemberStatus(uid, 'suspended')
     .then(()=> renderOwnerTab())
-    .catch(err=> alert('حدث خطأ: ' + (err && err.message ? err.message : 'غير معروف')));
+    .catch(err=>{ console.error(err); alert('تعذّر تنفيذ العملية، حاول مرة أخرى.'); });
 }
 
 async function rejectAllPending(){
