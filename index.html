@@ -45,6 +45,26 @@
 .sl-card h2{margin:0;font-size:21px}.sl-card p{margin:0;font-size:14.5px;line-height:1.8;color:var(--navy-dim,#475569)}
 .sl-ic{font-size:40px}.sl-row{display:flex;justify-content:space-between;align-items:center;background:var(--bronze-soft,#f3efe6);border-radius:10px;padding:10px 12px;font-size:14px}
 .sl-note{font-size:13px;color:var(--navy-dim,#475569);line-height:1.7}
+nav.tabs button[data-tab=settings]{--c1:#94a3b8;--c2:#64748b}
+.sb-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.sb-title{font-size:19px}
+.sb-badge{font-size:12px;font-weight:800;padding:3px 10px;border-radius:999px;background:#e2e8f0;color:#334155}
+.sb-badge.ok{background:#d1fae5;color:#065f46}.sb-badge.warn{background:#fef3c7;color:#92400e}.sb-badge.bad{background:#fee2e2;color:#991b1b}
+.sb-sub{font-size:13px;color:var(--navy-dim,#475569);margin-top:4px}
+.sb-bar{height:8px;border-radius:99px;background:rgba(100,116,139,.2);margin:12px 0;overflow:hidden}
+.sb-bar i{display:block;height:100%;border-radius:99px;background:#0EA5A4}.sb-bar i.warn{background:#f59e0b}.sb-bar i.bad{background:#ef4444}
+.sb-h3{margin:16px 0 8px;font-size:14px;color:var(--navy,#0D1B2A)}
+.sp-plans{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:6px 0 12px}
+.sp-plan{border:2px solid rgba(100,116,139,.3);background:transparent;color:inherit;border-radius:14px;padding:12px 8px;display:flex;flex-direction:column;align-items:center;gap:2px;font:inherit;cursor:pointer}
+.sp-plan.on{border-color:#0EA5A4;background:rgba(14,165,164,.1)}
+.sp-price{font-size:24px;font-weight:900}.sp-price small{font-size:12px;font-weight:600}.sp-plan em{font-style:normal;font-size:12px;color:#0EA5A4;font-weight:700}
+.sp-steps{text-align:right;margin:0 0 12px;padding:0 20px 0 0;font-size:14px;line-height:1.9}
+.sp-num{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:4px 0;background:var(--bronze-soft,#f3efe6);border-radius:10px;padding:6px 10px;font-size:17px}
+.sp-wa{display:block;text-align:center;text-decoration:none}
+.adm-card{max-width:600px!important;width:96%;max-height:88vh;overflow:auto;text-align:right}
+.adm-q{width:100%;padding:10px;border-radius:10px;border:1px solid rgba(100,116,139,.4);font:inherit;background:transparent;color:inherit}
+.adm-chips{display:flex;gap:6px;flex-wrap:wrap}.adm-chip{border:1px solid rgba(100,116,139,.4);background:transparent;color:inherit;border-radius:999px;padding:5px 12px;font:inherit;font-size:13px;cursor:pointer}.adm-chip.on{background:#0EA5A4;color:#fff;border-color:#0EA5A4}
+.adm-row{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding:10px 0;border-bottom:1px solid rgba(100,116,139,.2)}
+.adm-btns{display:flex;gap:6px;flex-wrap:wrap}
 </style>
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
@@ -1363,6 +1383,7 @@ nav.tabs button.active .ic-wrap::after{opacity:1;border-color:var(--c1);animatio
     <button data-tab="chat"><span class="ic-wrap"><svg class="ic" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.4A8 8 0 1 1 21 12z"/></svg></span><span class="lbl">الشات <span id="chatUnreadDot" style="display:none;"></span></span></button>
     <button data-tab="owner" id="ownerTabBtn" style="display:none;"><span class="ic-wrap"><svg class="ic" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg></span><span class="lbl">لوحة صاحب المكتب</span></button>
     <button data-tab="ownerclients" id="ownerClientsTabBtn" style="display:none;"><span class="ic-wrap"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M3 13h18"/></svg></span><span class="lbl">حساب عميل</span></button>
+    <button data-tab="settings"><span class="ic-wrap"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></span><span class="lbl">الإعدادات</span></button>
   </nav>
 </header>
 
@@ -1384,6 +1405,14 @@ nav.tabs button.active .ic-wrap::after{opacity:1;border-color:var(--c1);animatio
     <section>
       <h2>أكثر العملاء تكلفة (الشهر الحالي)</h2>
       <div id="clientBars"></div>
+    </section>
+  </div>
+
+  <!-- SETTINGS -->
+  <div class="panel" id="panel-settings">
+    <section id="subSection" style="display:none;">
+      <h2>الاشتراك</h2>
+      <div id="subSectionBox"></div>
     </section>
     <section>
       <h2>الحساب</h2>
@@ -2501,88 +2530,145 @@ async function resetJoinRequest(){
   }catch(e){ el.textContent = dbErrMsg(e, 'تعذّر إلغاء الطلب'); }
 }
 /* ================= الاشتراك والتجربة المجانية ================= */
-/* اضبط هذه البيانات قبل الرفع */
 const SUB = {
-  admins: ['ashrafabuelenein208@gmail.com'],            /* إيميلاتك أنت كمدير للمنصة، مثال: ['you@gmail.com'] */
-  price: '200 جنيه شهريًا — أو 2000 جنيه سنويًا',             /* مثال: '300 جنيه / شهر' */
-  instapay: '01114142725',          /* رقم أو عنوان إنستا باي / فودافون كاش */
-  whatsapp: '201114142725',          /* رقمك بصيغة دولية بدون +، مثال: 201001234567 */
-  days: 30               /* مدة الاشتراك عند التفعيل */
+  admins: ['ashrafabuelenein208@gmail.com'],
+  instapay: '01114142725',
+  whatsapp: '201114142725',
+  plans: [
+    {id:'m', label:'شهري', price:200,  days:30,  note:''},
+    {id:'y', label:'سنوي', price:2000, days:365, note:'وفّر 400 جنيه'}
+  ]
 };
-let _subTimer = null, _subOffice = null;
-function isPlatformAdmin(){ const u=auth.currentUser; return !!(u && u.email && SUB.admins.map(s=>s.toLowerCase()).indexOf(u.email.toLowerCase())>-1); }
+let _subTimer=null, _subOffice=null, _subOid=null, _subPlan='y', _payKey='';
+function isPlatformAdmin(){ const u=auth.currentUser; return !!(u&&u.email&&SUB.admins.map(s=>s.toLowerCase()).indexOf(u.email.toLowerCase())>-1); }
 function subState(o){
-  if(!o) return {locked:false};
-  const ms = t=> (t && t.toMillis) ? t.toMillis() : 0;
-  let until=0, kind='';
+  if(!o) return {locked:false,open:true};
+  const ms=t=>(t&&t.toMillis)?t.toMillis():0;
+  let until=0,kind='';
   if(o.plan==='trial'){ until=ms(o.trialEndsAt); kind='trial'; }
   else if(o.plan==='active'){ until=ms(o.paidUntil); kind='paid'; }
-  else return {locked:false};            /* مكاتب قديمة أو plan مفتوح */
-  const left = Math.ceil((until-Date.now())/864e5);
-  return {locked: until<=Date.now(), left, kind};
+  else return {locked:false,open:true,kind:'open'};
+  const left=Math.max(0,Math.ceil((until-Date.now())/864e5));
+  return {locked:until<=Date.now(), left, kind, until};
+}
+function fmtDate(ms){ return new Date(ms).toLocaleDateString('ar-EG',{year:'numeric',month:'long',day:'numeric'}); }
+function selPlan(id){ _subPlan=id; paintSubscription(); }
+function copySubNum(){ const n=SUB.instapay; if(navigator.clipboard) navigator.clipboard.writeText(n).then(()=>alert('تم نسخ الرقم: '+n),()=>prompt('انسخ الرقم:',n)); else prompt('انسخ الرقم:',n); }
+function planCards(){
+  return '<div class="sp-plans">'+SUB.plans.map(p=>'<button type="button" class="sp-plan'+(p.id===_subPlan?' on':'')+'" onclick="selPlan(\''+p.id+'\')"><b>'+p.label+'</b><span class="sp-price">'+p.price+' <small>جنيه</small></span>'+(p.note?'<em>'+p.note+'</em>':'<em>&nbsp;</em>')+'</button>').join('')+'</div>';
+}
+function payHtml(o){
+  const p=SUB.plans.find(x=>x.id===_subPlan)||SUB.plans[0];
+  const wa='https://wa.me/'+SUB.whatsapp+'?text='+encodeURIComponent('أريد تفعيل اشتراك ميزان ('+p.label+' - '+p.price+' جنيه) لمكتب: '+((o&&o.name)||''));
+  return planCards()+'<ol class="sp-steps"><li>حوّل <b>'+p.price+' جنيه</b> على إنستا باي أو فودافون كاش:<div class="sp-num"><b dir="ltr">'+escapeHtml(SUB.instapay)+'</b><button type="button" class="act btn-ghost btn-small" onclick="copySubNum()">نسخ</button></div></li>'
+    +'<li>أرسل صورة التحويل على واتساب مع اسم مكتبك.</li><li>تُضاف مدة الاشتراك لحسابك خلال دقائق، وبياناتك كما هي.</li></ol>'
+    +'<a class="act btn-primary sp-wa" href="'+wa+'" target="_blank" rel="noopener">إرسال إيصال التحويل على واتساب</a>';
+}
+function paintSubSection(){
+  const box=document.getElementById('subSectionBox'), sec=document.getElementById('subSection'); if(!box||!sec) return;
+  const owner=currentUserRole==='owner';
+  if(!owner||!_subOffice){ sec.style.display='none'; return; }
+  sec.style.display='';
+  const o=_subOffice, st=subState(o);
+  let badge,cls,title,sub='';
+  if(st.open){ badge='مفتوح'; cls='ok'; title='اشتراكك مفعّل'; }
+  else if(st.locked){ badge='منتهي'; cls='bad'; title=st.kind==='trial'?'انتهت تجربتك المجانية':'انتهى اشتراكك'; }
+  else { badge=st.kind==='trial'?'تجربة مجانية':'مشترك'; cls=st.left<=3?'warn':'ok'; title='متبقي '+st.left+' يوم'; sub=(st.kind==='trial'?'تنتهي التجربة ':'ينتهي الاشتراك ')+'في '+fmtDate(st.until); }
+  const total=st.kind==='trial'?7:30, pct=st.open?100:Math.max(0,Math.min(100,Math.round(st.left/total*100)));
+  box.innerHTML='<div class="sb-head"><span class="sb-badge '+cls+'">'+badge+'</span><b class="sb-title">'+title+'</b></div>'
+    +(sub?'<div class="sb-sub">'+sub+'</div>':'')
+    +(st.open?'':'<div class="sb-bar"><i class="'+cls+'" style="width:'+pct+'%"></i></div>')
+    +(st.open?'':'<h3 class="sb-h3">'+(st.kind==='paid'&&!st.locked?'تجديد الاشتراك':'اختر الباقة')+'</h3>'+payHtml(o))
+    +'<div id="subPayList"></div>';
+  loadPayments();
+}
+async function loadPayments(){
+  const el=document.getElementById('subPayList'); if(!el||!_subOid) return;
+  try{
+    const qs=await db.collection('offices').doc(_subOid).collection('payments').orderBy('at','desc').limit(6).get();
+    if(qs.empty){ el.innerHTML=''; return; }
+    el.innerHTML='<h3 class="sb-h3">آخر المدفوعات</h3>'+qs.docs.map(d=>{const p=d.data();
+      return '<div class="sl-row"><span>'+(p.at&&p.at.toDate?fmtDate(p.at.toMillis()):'')+'</span><span>'+(p.plan==='y'?'سنوي':'شهري')+'</span><b>'+(p.amount||0)+' جنيه</b></div>';}).join('');
+  }catch(e){ el.innerHTML=''; }
 }
 function paintSubscription(){
-  const o=_subOffice; const st=subState(o);
+  const o=_subOffice, st=subState(o);
   let bar=document.getElementById('trialBar');
   if(!bar){ bar=document.createElement('div'); bar.id='trialBar'; const h=document.querySelector('header.top'); if(h) h.after(bar); }
   let ov=document.getElementById('subLock');
-  if(!o || (!st.locked && !(st.left<=3))){ bar.style.display='none'; }
-  if(!o){ if(ov) ov.remove(); return; }
-  if(!st.locked && st.left<=3){
-    bar.style.cssText='display:block;text-align:center;padding:8px 12px;font-size:13.5px;font-weight:700;background:var(--bronze-soft);color:var(--navy);';
-    bar.textContent=(st.kind==='trial'?'التجربة المجانية':'اشتراكك')+' ينتهي بعد '+st.left+' يوم';
-  }
+  paintSubSection();
+  if(!o){ bar.style.display='none'; if(ov) ov.remove(); return; }
+  if(!st.locked && !st.open && st.left<=3){
+    bar.style.cssText='display:block;text-align:center;padding:8px 12px;font-size:13.5px;font-weight:700;background:var(--bronze-soft);color:var(--navy);cursor:pointer;';
+    bar.onclick=()=>{ if(currentUserRole==='owner') activateTab('settings'); };
+    bar.textContent=(st.kind==='trial'?'التجربة المجانية':'اشتراكك')+' ينتهي بعد '+st.left+' يوم'+(currentUserRole==='owner'?' — اضغط للتجديد':'');
+  } else bar.style.display='none';
   if(!st.locked){ if(ov) ov.remove(); return; }
-  bar.style.display='none';
-  const owner = currentUserRole==='owner';
-  const wa = SUB.whatsapp ? 'https://wa.me/'+SUB.whatsapp+'?text='+encodeURIComponent('أريد تفعيل اشتراك ميزان لمكتب: '+(o.name||'')) : '';
-  const title = st.kind==='trial' ? 'انتهت تجربتك المجانية' : 'انتهى اشتراكك';
-  const body = owner
-    ? 'بياناتك كلها محفوظة وآمنة، وسيعود التطبيق للعمل فور تفعيل الاشتراك.'
-    : 'اشتراك المكتب منتهي. يُرجى التواصل مع مالك المكتب لتجديده.';
-  const pay = owner ? ((SUB.price?'<div class="sl-row"><span>السعر</span><b>'+escapeHtml(SUB.price)+'</b></div>':'')
-    +(SUB.instapay?'<div class="sl-row"><span>حوّل على</span><b dir="ltr">'+escapeHtml(SUB.instapay)+'</b></div>':'')
-    +'<div class="sl-note">بعد التحويل أرسل صورة الإيصال واسم المكتب «'+escapeHtml(o.name||'')+'» وسيتم التفعيل خلال دقائق.</div>'
-    +(wa?'<a class="act btn-primary" href="'+wa+'" target="_blank" rel="noopener">إرسال الإيصال على واتساب</a>':'')) : '';
+  const owner=currentUserRole==='owner';
+  const title=st.kind==='trial'?'انتهت تجربتك المجانية':'انتهى اشتراكك';
+  const body=owner?'بياناتك كلها محفوظة وآمنة، وسيعود التطبيق للعمل فور التفعيل.':'اشتراك المكتب منتهي. يُرجى التواصل مع مالك المكتب لتجديده.';
   if(!ov){ ov=document.createElement('div'); ov.id='subLock'; document.body.appendChild(ov); }
-  ov.innerHTML='<div class="sl-card"><div class="sl-ic">🔒</div><h2>'+title+'</h2><p>'+body+'</p>'+pay
-    +'<button class="act btn-ghost" onclick="logout()">تسجيل الخروج</button></div>';
+  ov.innerHTML='<div class="sl-card"><div class="sl-ic">🔒</div><h2>'+title+'</h2><p>'+body+'</p>'+(owner?payHtml(o):'')+'<button type="button" class="act btn-ghost" onclick="logout()">تسجيل الخروج</button></div>';
 }
 function watchTrial(oid){
   if(officeUnsub) officeUnsub();
   if(_subTimer) clearInterval(_subTimer);
-  _subTimer=setInterval(paintSubscription,60000);
+  _subOid=oid; _subTimer=setInterval(paintSubscription,60000);
   officeUnsub=db.collection('offices').doc(oid).onSnapshot(s=>{ _subOffice=s.exists?s.data():null; paintSubscription(); },()=>{});
 }
+/* ---------- لوحة المدير ---------- */
+let _adm=[], _admFilter='all', _admQ='';
 async function openAdminPanel(){
   if(!isPlatformAdmin()) return;
   let w=document.getElementById('adminPanel'); if(w) w.remove();
   w=document.createElement('div'); w.id='adminPanel';
-  w.innerHTML='<div class="sl-card" style="max-width:560px;width:94%;max-height:85vh;overflow:auto;text-align:right"><h2>لوحة الاشتراكات</h2><div id="adminList">جارٍ التحميل…</div><button class="act btn-ghost" onclick="document.getElementById(\'adminPanel\').remove()">إغلاق</button></div>';
+  w.innerHTML='<div class="sl-card adm-card"><h2>لوحة الاشتراكات</h2><input id="admQ" class="adm-q" placeholder="ابحث باسم المكتب" oninput="_admQ=this.value;admRender()"><div class="adm-chips" id="admChips"></div><div id="adminList">جارٍ التحميل…</div><button type="button" class="act btn-ghost" onclick="document.getElementById(\'adminPanel\').remove()">إغلاق</button></div>';
   document.body.appendChild(w);
-  const list=document.getElementById('adminList');
   try{
-    const qs=await db.collection('offices').get(); const rows=[];
-    qs.forEach(d=>{
-      const o=d.data(), st=subState(o);
-      const until=(o.plan==='active'?o.paidUntil:o.trialEndsAt);
-      const txt = o.plan==='active' ? 'مشترك' : (o.plan==='trial'?'تجربة':'مفتوح');
-      rows.push('<div class="sl-row" style="flex-wrap:wrap;gap:6px"><span><b>'+escapeHtml(o.name||d.id)+'</b><br><small>'+txt+(until&&until.toDate?' — حتى '+until.toDate().toLocaleDateString('ar-EG'):'')+(st.locked?' — منتهي':'')+'</small></span>'
-        +'<span><button class="act btn-primary btn-small" onclick="adminActivate(\''+d.id+'\','+SUB.days+')">+ '+SUB.days+' يوم</button> '
-        +'<button class="act btn-ghost btn-small" onclick="adminActivate(\''+d.id+'\',365)">+ سنة</button></span></div>');
-    });
-    list.innerHTML=rows.join('')||'لا توجد مكاتب.';
-  }catch(e){ console.error(e); list.textContent='تعذّر تحميل القائمة.'; }
+    const qs=await db.collection('offices').get(); _adm=[];
+    qs.forEach(d=>{ const o=d.data(); _adm.push({id:d.id,o:o,st:subState(o)}); });
+    _adm.sort((a,b)=>(a.st.until||9e15)-(b.st.until||9e15));
+    admRender();
+  }catch(e){ console.error(e); document.getElementById('adminList').textContent='تعذّر تحميل القائمة.'; }
 }
-async function adminActivate(oid,days){
+function admSet(f){ _admFilter=f; admRender(); }
+function admRender(){
+  const cnt={all:_adm.length,trial:0,paid:0,exp:0};
+  _adm.forEach(r=>{ if(r.st.locked) cnt.exp++; else if(r.st.kind==='trial') cnt.trial++; else if(r.st.kind==='paid') cnt.paid++; });
+  const chips=[['all','الكل'],['trial','تجربة'],['paid','مشترك'],['exp','منتهي']];
+  document.getElementById('admChips').innerHTML=chips.map(c=>'<button type="button" class="adm-chip'+(_admFilter===c[0]?' on':'')+'" onclick="admSet(\''+c[0]+'\')">'+c[1]+' ('+cnt[c[0]]+')</button>').join('');
+  const q=_admQ.trim().toLowerCase();
+  const rows=_adm.filter(r=>{
+    if(_admFilter==='exp'&&!r.st.locked) return false;
+    if(_admFilter==='trial'&&!(r.st.kind==='trial'&&!r.st.locked)) return false;
+    if(_admFilter==='paid'&&!(r.st.kind==='paid'&&!r.st.locked)) return false;
+    return !q||String(r.o.name||'').toLowerCase().indexOf(q)>-1;
+  }).map(r=>{
+    const s=r.st, tag=s.locked?'<span class="sb-badge bad">منتهي</span>':(s.kind==='trial'?'<span class="sb-badge warn">تجربة</span>':(s.kind==='paid'?'<span class="sb-badge ok">مشترك</span>':'<span class="sb-badge ok">مفتوح</span>'));
+    const d=s.until?(s.locked?'انتهى '+fmtDate(s.until):'متبقي '+s.left+' يوم — '+fmtDate(s.until)):'';
+    return '<div class="adm-row"><div><b>'+escapeHtml(r.o.name||r.id)+'</b> '+tag+'<br><small>'+d+'</small></div><div class="adm-btns">'
+      +SUB.plans.map(p=>'<button type="button" class="act btn-primary btn-small" onclick="adminActivate(\''+r.id+'\',\''+p.id+'\')">+ '+p.label+' ('+p.price+')</button>').join('')
+      +'<button type="button" class="act btn-ghost btn-small" onclick="adminStop(\''+r.id+'\')">إيقاف</button></div></div>';
+  });
+  document.getElementById('adminList').innerHTML=rows.join('')||'<div class="sb-sub">لا توجد نتائج.</div>';
+}
+async function adminActivate(oid,planId){
   if(!isPlatformAdmin()) return;
+  const p=SUB.plans.find(x=>x.id===planId); if(!p) return;
+  if(!confirm('تفعيل اشتراك '+p.label+' ('+p.price+' جنيه) لهذا المكتب؟')) return;
   try{
     const ref=db.collection('offices').doc(oid), s=await ref.get(), o=s.data()||{};
     const cur=(o.plan==='active'&&o.paidUntil&&o.paidUntil.toMillis)?o.paidUntil.toMillis():0;
-    const from=Math.max(Date.now(),cur);
-    await ref.update({plan:'active',paidUntil:firebase.firestore.Timestamp.fromMillis(from+days*864e5)});
-    openAdminPanel();
+    const b=db.batch();
+    b.update(ref,{plan:'active',paidUntil:firebase.firestore.Timestamp.fromMillis(Math.max(Date.now(),cur)+p.days*864e5)});
+    b.set(ref.collection('payments').doc(),{amount:p.price,days:p.days,plan:p.id,at:firebase.firestore.FieldValue.serverTimestamp(),by:auth.currentUser.email||''});
+    await b.commit(); openAdminPanel();
   }catch(e){ console.error(e); alert('تعذّر التفعيل.'); }
+}
+async function adminStop(oid){
+  if(!isPlatformAdmin()||!confirm('إيقاف اشتراك هذا المكتب الآن؟')) return;
+  try{ await db.collection('offices').doc(oid).update({plan:'active',paidUntil:firebase.firestore.Timestamp.fromMillis(Date.now()-1000)}); openAdminPanel(); }
+  catch(e){ console.error(e); alert('تعذّر الإيقاف.'); }
 }
 
 let memUnsub = null;
@@ -4058,6 +4144,7 @@ function activateTab(tabName){
   if(tabName === 'chat') renderChatTab();
   if(tabName === 'owner') renderOwnerTab();
   if(tabName === 'ownerclients') renderOwnerClientsTab();
+  if(tabName === 'settings'){ renderAccountSection(); paintSubSection(); }
 }
 document.getElementById('tabsNav').addEventListener('click', (e)=>{
   const btn = e.target.closest('button[data-tab]');
