@@ -2628,7 +2628,7 @@ function payHtml(o){
 function paintSubSection(){
   const box=document.getElementById('subSectionBox'), sec=document.getElementById('subSection'); if(!box||!sec) return;
   const owner=currentUserRole==='owner';
-  if(!owner||!_subOffice){ sec.style.display='none'; return; }
+  if(!owner||!_subOffice||isPlatformAdmin()){ sec.style.display='none'; return; }
   sec.style.display='';
   const o=_subOffice, st=subState(o);
   let cls,pill,title,sub,num,lbl,pct;
@@ -2675,7 +2675,7 @@ function paintSubscription(){
   if(!bar){ bar=document.createElement('div'); bar.id='trialBar'; const h=document.querySelector('header.top'); if(h) h.after(bar); }
   let ov=document.getElementById('subLock');
   paintSubSection();
-  if(!o){ bar.style.display='none'; if(ov) ov.remove(); return; }
+  if(!o||isPlatformAdmin()){ bar.style.display='none'; if(ov) ov.remove(); return; }
   if(!st.locked && !st.open && st.left<=3){
     bar.style.cssText='display:block;text-align:center;padding:8px 12px;font-size:13.5px;font-weight:700;background:var(--bronze-soft);color:var(--navy);cursor:pointer;';
     bar.onclick=()=>{ if(currentUserRole==='owner') activateTab('settings'); };
