@@ -1090,6 +1090,69 @@ a.sx-wa svg{width:26px;height:26px;flex:0 0 26px}a.sx-wa:active{transform:scale(
 .sx-sl{flex:1;font-weight:700}.sx-dots{display:flex;gap:6px}.sx-dots i{width:14px;height:14px;border-radius:50%;background:rgba(100,116,139,.3)}.sx-dots i.on{background:#0EA5A4}
 .sx-more{font-size:12px;font-weight:800;color:#fff!important;background:#25D366;padding:5px 11px;border-radius:999px;text-decoration:none!important}
 .adm-emp{font-size:12px;font-weight:800;background:rgba(100,116,139,.15);padding:2px 8px;border-radius:999px}
+#panel-chat{max-width:720px;margin-inline:auto}
+.wa-wrap{margin-bottom:22px}
+.wa-title{display:flex;align-items:baseline;gap:10px;margin:4px 4px 12px}.wa-title h2{margin:0;font-size:22px;font-weight:900;border:0;padding:0}.wa-title h2:after{display:none}
+.wa-sub{font-size:12.5px;opacity:.6}
+.wa-list{display:flex;flex-direction:column;background:var(--panel,#fff);border-radius:20px;box-shadow:0 2px 14px rgba(13,27,42,.07);overflow:hidden}
+.wa-list:empty{display:none}
+.wa-row{display:flex;align-items:center;gap:13px;padding:13px 16px;cursor:pointer;position:relative;transition:background .15s;-webkit-tap-highlight-color:transparent}
+.wa-row+.wa-row:before{content:"";position:absolute;top:0;inset-inline:84px 16px;height:1px;background:var(--line,rgba(100,116,139,.18))}
+.wa-row:active,.wa-row:hover{background:rgba(14,165,164,.07)}
+.wa-av{flex:0 0 52px;width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:900;font-size:21px;box-shadow:inset 0 -6px 12px rgba(0,0,0,.12)}
+.wa-av.av0{background:linear-gradient(135deg,#0EA5A4,#0b6e6d)}.wa-av.av1{background:linear-gradient(135deg,#6366f1,#4338ca)}
+.wa-av.av2{background:linear-gradient(135deg,#f59e0b,#d97706)}.wa-av.av3{background:linear-gradient(135deg,#ec4899,#be185d)}
+.wa-av.av4{background:linear-gradient(135deg,#10b981,#047857)}.wa-av.av5{background:linear-gradient(135deg,#3b82f6,#1d4ed8)}
+.wa-av.av6{background:linear-gradient(135deg,#ef4444,#b91c1c)}.wa-av.av7{background:linear-gradient(135deg,#8b5cf6,#6d28d9)}
+.wa-mid{flex:1;min-width:0}.wa-line{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.wa-line b{font-size:16px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wa-line time{flex:0 0 auto;font-size:12px;opacity:.6}.wa-row.unread .wa-line time{color:#0EA5A4;opacity:1;font-weight:800}
+.wa-prev{margin-top:3px;font-size:13.5px;opacity:.65;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:flex;align-items:center;gap:5px}
+.wa-prev svg{width:15px;height:15px;flex:0 0 15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.wa-row.unread .wa-prev{opacity:1;font-weight:800}
+.wa-badge{flex:0 0 auto;min-width:12px;height:12px;border-radius:50%;background:#0EA5A4;box-shadow:0 0 0 4px rgba(14,165,164,.2)}
+.wa-sm{font-size:12.5px;opacity:.6;direction:ltr;text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wa-acts{display:flex;gap:8px;flex:0 0 auto}
+#panel-chat button.wa-act{appearance:none;-webkit-appearance:none;border:0;width:38px;height:38px;border-radius:50%;padding:0;display:flex;align-items:center;justify-content:center;cursor:pointer;background:rgba(14,165,164,.13);color:#0b8f8e;box-shadow:none}
+#panel-chat button.wa-act.del{background:rgba(239,68,68,.12);color:#dc2626}
+#panel-chat button.wa-act svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.wa-search{display:flex;align-items:center;gap:10px;margin:0 0 12px;padding:0 16px;height:46px;border-radius:999px;background:var(--panel,#fff);box-shadow:0 2px 12px rgba(13,27,42,.07)}
+.wa-search svg{width:19px;height:19px;flex:0 0 19px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;opacity:.55}
+#panel-chat .wa-search input{flex:1;min-width:0;border:0!important;background:transparent!important;box-shadow:none!important;outline:none;font:inherit;font-size:15px;padding:0!important;height:100%;color:inherit}
+.wa-empty{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;padding:30px 20px;background:var(--panel,#fff);border-radius:20px;box-shadow:0 2px 14px rgba(13,27,42,.07)}
+.wa-empty svg{width:68px;height:68px;color:#0EA5A4;opacity:.85;margin-bottom:6px}.wa-empty b{font-size:16px}.wa-empty span{font-size:13px;opacity:.65}
+.wa-thread{display:flex;flex-direction:column;overflow:hidden;border-radius:22px;background:var(--panel,#fff);box-shadow:0 8px 28px rgba(13,27,42,.16)}
+.wa-head{display:flex;align-items:center;gap:12px;padding:12px 14px;color:#fff;background:linear-gradient(135deg,#0D1B2A,#123a52)}
+.wa-head .wa-av{flex-basis:44px;width:44px;height:44px;font-size:18px}
+.wa-ht{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.35}.wa-ht b{font-size:16.5px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#fff}.wa-ht small{font-size:12px;opacity:.7}
+#panel-chat button.wa-back{appearance:none;-webkit-appearance:none;border:0;width:40px;height:40px;border-radius:50%;padding:0;background:rgba(255,255,255,.12);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:none}
+.wa-back svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.wa-msgs{height:clamp(320px,56dvh,620px);overflow-y:auto;padding:14px 12px;display:flex;flex-direction:column;gap:2px;background-color:var(--paper,#F1F5F9);background-image:radial-gradient(rgba(14,165,164,.13) 1.3px,transparent 1.4px),radial-gradient(rgba(99,102,241,.07) 1.3px,transparent 1.4px);background-size:26px 26px,26px 26px;background-position:0 0,13px 13px}
+.wa-day{align-self:center;margin:10px 0 8px;font-size:12px;font-weight:700;padding:4px 14px;border-radius:999px;background:rgba(13,27,42,.55);color:#fff;backdrop-filter:blur(4px)}
+.wa-none{margin:auto;text-align:center;font-size:13.5px;opacity:.65;padding:10px 16px;border-radius:14px;background:rgba(255,255,255,.55)}
+.wa-r{display:flex;max-width:82%;margin-top:2px}.wa-r.me{align-self:flex-end}.wa-r.them{align-self:flex-start}.wa-r.first{margin-top:9px}
+.wa-b{position:relative;display:flex;flex-wrap:wrap;align-items:flex-end;gap:1px 10px;padding:7px 12px 6px;border-radius:18px;font-size:15px;line-height:1.55;word-break:break-word;box-shadow:0 1px 2px rgba(13,27,42,.12)}
+.wa-r.me .wa-b{background:linear-gradient(135deg,#0f8f8d,#0b6e6d);color:#fff}.wa-r.them .wa-b{background:var(--panel,#fff);color:var(--ink,#0D1B2A)}
+.wa-r.me.last .wa-b{border-bottom-left-radius:5px}.wa-r.them.last .wa-b{border-bottom-right-radius:5px}
+.wa-t{flex:1 1 auto;white-space:pre-wrap}
+.wa-m{flex:0 0 auto;margin-inline-start:auto;display:inline-flex;align-items:center;gap:4px;font-size:11px;opacity:.75;padding-top:4px;direction:ltr}
+.wa-r.me .msg-ticks{color:rgba(255,255,255,.7)}.wa-r.me .msg-ticks.read{color:#8fe3ff}.wa-r.me .msg-ticks.sending{opacity:.6}
+.wa-b.media{padding:3px;display:block}.wa-b.media img{display:block;max-width:min(240px,60vw);max-height:300px;border-radius:15px;cursor:pointer}
+.wa-b.media .wa-m{position:absolute;bottom:8px;left:9px;padding:2px 8px;border-radius:999px;background:rgba(0,0,0,.45);color:#fff;opacity:1}
+.wa-b.voice{padding:8px 10px 6px;display:block}.wa-b.voice audio{display:block;width:min(240px,62vw);height:38px}.wa-b.voice .wa-m{justify-content:flex-end;padding-top:2px}
+.wa-up{padding:8px 16px;font-size:12.5px;background:rgba(14,165,164,.12);color:#0b8f8e;font-weight:700;text-align:center}
+.wa-comp{display:flex;align-items:center;gap:8px;padding:10px 10px 12px;background:var(--panel,#fff)}
+.wa-pill{flex:1;min-width:0;display:flex;align-items:center;gap:4px;height:48px;padding:0 6px 0 14px;border-radius:999px;background:var(--paper,#F1F5F9)}
+#panel-chat .wa-pill input{flex:1;min-width:0;border:0!important;background:transparent!important;box-shadow:none!important;outline:none;font:inherit;font-size:15.5px;padding:0!important;height:100%;color:inherit}
+#panel-chat button.wa-ic{appearance:none;-webkit-appearance:none;border:0;width:38px;height:38px;border-radius:50%;padding:0;background:transparent;color:inherit;opacity:.65;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:none}
+.wa-ic svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+#panel-chat button.wa-fab{appearance:none;-webkit-appearance:none;border:0;flex:0 0 48px;width:48px;height:48px;border-radius:50%;padding:0;display:flex;align-items:center;justify-content:center;cursor:pointer;color:#fff;background:linear-gradient(135deg,#12b3b1,#0b7f7e);box-shadow:0 4px 12px rgba(14,165,164,.45);transition:transform .12s}
+#panel-chat button.wa-fab:active{transform:scale(.92)}
+.wa-fab svg{width:23px;height:23px;fill:currentColor}.wa-fab svg.st{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.wa-plane{transform:scaleX(-1)}
+#panel-chat button.wa-fab.recording{background:linear-gradient(135deg,#ef4444,#b91c1c);animation:recPulse 1.1s infinite}
+#chatToast{top:10px!important;left:50%;border-radius:18px!important;padding:11px 16px!important;background:rgba(13,27,42,.96)!important;box-shadow:0 10px 30px rgba(0,0,0,.35)!important;border:1px solid rgba(255,255,255,.1)}
+#chatToast .toast-avatar{background:linear-gradient(135deg,#12b3b1,#0b6e6d)!important;color:#fff!important;width:36px!important;height:36px!important;font-size:16px!important}
 </style>
 <script>
   (function(){
@@ -1977,39 +2040,48 @@ a.sx-wa svg{width:26px;height:26px;flex:0 0 26px}a.sx-wa:active{transform:scale(
 
   <!-- CHAT -->
   <div class="panel" id="panel-chat">
-    <section id="chatInboxSection">
-      <h2>محادثاتك</h2>
-      <div id="chatThreadsList"></div>
-      <div class="empty" id="chatThreadsEmpty" style="display:none;">لا يوجد بعد أي محادثات</div>
-    </section>
-
-    <section id="chatNewSection">
-      <h2>زملاء المكتب</h2>
-      <div class="search-box" style="display:flex; gap:8px; align-items:center;">
-        <input type="text" id="chatUserSearch" placeholder="دور بإيميل حد... (اختياري)" oninput="renderChatUserList()" onkeydown="if(event.key==='Enter'){renderChatUserList();}" style="flex:1;">
-        <button class="act btn-primary btn-small" onclick="renderChatUserList()" style="white-space:nowrap;">بحث</button>
+    <div id="chatInboxSection" class="wa-wrap">
+      <div class="wa-title"><h2>المحادثات</h2><span class="wa-sub">رسائل زملائك في المكتب</span></div>
+      <div id="chatThreadsList" class="wa-list"></div>
+      <div class="wa-empty" id="chatThreadsEmpty" style="display:none;">
+        <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M10 14a6 6 0 0 1 6-6h32a6 6 0 0 1 6 6v22a6 6 0 0 1-6 6H28l-10 9v-9h-2a6 6 0 0 1-6-6z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><circle cx="23" cy="25" r="2.6" fill="currentColor"/><circle cx="32" cy="25" r="2.6" fill="currentColor"/><circle cx="41" cy="25" r="2.6" fill="currentColor"/></svg>
+        <b>لا توجد محادثات بعد</b>
+        <span>اختر زميلًا من القائمة تحت وابدأ أول رسالة</span>
       </div>
-      <div id="chatUserList"></div>
-      <div class="empty" id="chatUserEmpty" style="display:none;">لا يوجد زملاء آخرين مسجلين في نفس المكتب بعد</div>
-    </section>
+    </div>
 
-    <section id="chatThreadSection" style="display:none; padding:0; overflow:hidden;">
-      <div id="chatThreadHeader" style="display:flex; align-items:center; gap:10px; padding:16px 18px; border-bottom:2px solid var(--bronze-soft);">
-        <button class="act btn-ghost btn-small" onclick="closeChatThread()">‹ رجوع</button>
-        <div>
-          <div style="font-weight:900;color:var(--navy);font-size:15px;" id="chatThreadTitle"></div>
-        </div>
+    <div id="chatNewSection" class="wa-wrap">
+      <div class="wa-title"><h2>زملاء المكتب</h2></div>
+      <label class="wa-search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg>
+        <input type="text" id="chatUserSearch" placeholder="ابحث عن زميل" oninput="renderChatUserList()" autocomplete="off">
+      </label>
+      <div id="chatUserList" class="wa-list"></div>
+      <div class="wa-empty" id="chatUserEmpty" style="display:none;">
+        <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="24" r="10" fill="none" stroke="currentColor" stroke-width="3"/><path d="M12 54c2-11 10-16 20-16s18 5 20 16" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>
+        <b>لا يوجد زملاء بعد</b>
+        <span>لما يتضم موظفين للمكتب هيظهروا هنا</span>
       </div>
-      <div id="chatMessages" style="padding:16px 18px; max-height:52vh; overflow-y:auto; display:flex; flex-direction:column; gap:8px; background:var(--paper);"></div>
-      <div id="chatUploadStatus" style="display:none; padding:6px 16px; font-size:12.5px; color:var(--navy-dim);"></div>
-      <div style="display:flex; gap:8px; padding:14px 16px; border-top:1px solid var(--line); background:var(--panel);align-items:center;">
+    </div>
+
+    <div id="chatThreadSection" class="wa-thread" style="display:none;">
+      <div class="wa-head">
+        <button type="button" class="wa-back" onclick="closeChatThread()" aria-label="رجوع"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+        <div class="wa-av" id="chatThreadAvatar"></div>
+        <div class="wa-ht"><b id="chatThreadTitle"></b><small>زميل في المكتب</small></div>
+      </div>
+      <div id="chatMessages" class="wa-msgs"></div>
+      <div id="chatUploadStatus" class="wa-up" style="display:none;"></div>
+      <div class="wa-comp">
         <input type="file" id="chatImageInput" accept="image/*" style="display:none;" onchange="sendChatImage(this)">
-        <button class="act btn-ghost btn-small" title="ابعت صورة" onclick="document.getElementById('chatImageInput').click()">📷</button>
-        <button class="act btn-ghost btn-small" id="chatVoiceBtn" title="سجل رسالة صوتية" onclick="toggleVoiceRecording()">🎤</button>
-        <input type="text" id="chatMessageInput" placeholder="اكتب رسالة..." onkeydown="if(event.key==='Enter'){sendChatMessage();}" style="flex:1;">
-        <button class="act btn-primary" onclick="sendChatMessage()">إرسال</button>
+        <div class="wa-pill">
+          <input type="text" id="chatMessageInput" placeholder="اكتب رسالة" autocomplete="off" oninput="chatComposerSync()" onkeydown="if(event.key==='Enter'){sendChatMessage();}">
+          <button type="button" class="wa-ic" aria-label="إرسال صورة" onclick="document.getElementById('chatImageInput').click()"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="14" rx="3"/><circle cx="12" cy="13" r="3.6"/><path d="M8.5 6l1.2-2h4.6l1.2 2"/></svg></button>
+        </div>
+        <button type="button" class="wa-fab" id="chatVoiceBtn" aria-label="تسجيل رسالة صوتية" onclick="toggleVoiceRecording()"></button>
+        <button type="button" class="wa-fab" id="chatSendBtn" aria-label="إرسال" style="display:none;" onclick="sendChatMessage()"><svg viewBox="0 0 24 24" class="wa-plane"><path d="M3.4 11.2L20.6 3.6c.9-.4 1.8.5 1.4 1.4l-7.6 17.2c-.4.9-1.7.8-2-.1l-2.1-6.6-6.6-2.1c-.9-.3-1-1.6-.1-2z"/></svg></button>
       </div>
-    </section>
+    </div>
   </div>
 
   <!-- OWNER DASHBOARD -->
@@ -6657,6 +6729,36 @@ function renderChatTab(){
   }
 }
 
+const CHAT_ICON_MIC='<svg viewBox="0 0 24 24"><path d="M12 15.2a3.4 3.4 0 0 0 3.4-3.4V6.4a3.4 3.4 0 0 0-6.8 0v5.4a3.4 3.4 0 0 0 3.4 3.4zm6-3.4a1 1 0 0 0-2 0 4 4 0 0 1-8 0 1 1 0 0 0-2 0 6 6 0 0 0 5 5.9V20H9.5a1 1 0 0 0 0 2h5a1 1 0 0 0 0-2H13v-2.3a6 6 0 0 0 5-5.9z"/></svg>';
+const CHAT_ICON_STOP='<svg viewBox="0 0 24 24"><rect x="6.5" y="6.5" width="11" height="11" rx="2.5"/></svg>';
+const CHAT_IC_IMG='<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="9" cy="10.5" r="1.8"/><path d="M21 16l-5-5-8 8"/></svg>';
+const CHAT_IC_MIC='<svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg>';
+function chatAvCls(email){ let s=0; String(email||'').split('').forEach(c=>{s+=c.charCodeAt(0);}); return 'av'+(s%8); }
+function chatSameDay(a,b){ return a.toDateString()===b.toDateString(); }
+function chatTimeLabel(ms){
+  if(!ms) return ''; const d=new Date(ms), n=new Date(), y=new Date(n.getFullYear(),n.getMonth(),n.getDate()-1);
+  if(chatSameDay(d,n)) return d.toLocaleTimeString('ar-EG',{hour:'numeric',minute:'2-digit'});
+  if(chatSameDay(d,y)) return 'أمس';
+  return d.toLocaleDateString('ar-EG',{day:'numeric',month:'short'});
+}
+function chatDayLabel(ms){
+  const d=new Date(ms), n=new Date(), y=new Date(n.getFullYear(),n.getMonth(),n.getDate()-1);
+  if(chatSameDay(d,n)) return 'اليوم'; if(chatSameDay(d,y)) return 'أمس';
+  return d.toLocaleDateString('ar-EG',{weekday:'long',day:'numeric',month:'long'});
+}
+function chatPreview(s){
+  s=String(s||'');
+  if(s.indexOf('📷')===0) return CHAT_IC_IMG+'<span>صورة</span>';
+  if(s.indexOf('🎤')===0) return CHAT_IC_MIC+'<span>رسالة صوتية</span>';
+  return '<span>'+escapeHtml(s)+'</span>';
+}
+function chatComposerSync(){
+  const i=document.getElementById('chatMessageInput'), s=document.getElementById('chatSendBtn'), v=document.getElementById('chatVoiceBtn');
+  if(!i||!s||!v) return;
+  const has=i.value.trim().length>0;
+  s.style.display=has?'flex':'none'; v.style.display=has?'none':'flex';
+  if(!isRecordingVoice) v.innerHTML=CHAT_ICON_MIC;
+}
 function renderChatThreadsList(){
   const user = auth.currentUser;
   if(chatUnsubThreadsList) chatUnsubThreadsList();
@@ -6670,20 +6772,18 @@ function renderChatThreadsList(){
         if(!otherUid) return;
         const otherEmail = (d.participantEmails && d.participantEmails[otherUid]) || otherUid;
         const unread = Array.isArray(d.unreadFor) && d.unreadFor.includes(user.uid);
-        rows.push({ chatId: doc.id, uid: otherUid, email: otherEmail, last: d.lastMessage || '', unread });
+        const ms = (d.lastTimestamp && d.lastTimestamp.toMillis) ? d.lastTimestamp.toMillis() : 0;
+        rows.push({ chatId: doc.id, uid: otherUid, email: otherEmail, last: d.lastMessage || '', unread, ms });
       });
       const list = document.getElementById('chatThreadsList');
-      document.getElementById('chatThreadsEmpty').style.display = rows.length ? 'none' : 'block';
+      document.getElementById('chatThreadsEmpty').style.display = rows.length ? 'none' : 'flex';
       list.innerHTML = rows.map(r => `
-        <div class="chat-emp-row" onclick="openChatThread('${r.uid}', '${escapeHtml(r.email)}')">
-          <div class="left">
-            <div class="chat-emp-avatar">${initialFromEmail(r.email)}</div>
-            <div class="info">
-              <div class="name">${escapeHtml(displayNameFromEmail(r.email))}</div>
-              <div class="last">${escapeHtml(r.last)}</div>
-            </div>
+        <div class="wa-row${r.unread?' unread':''}" onclick="openChatThread('${r.uid}', '${escapeHtml(r.email)}')">
+          <div class="wa-av ${chatAvCls(r.email)}">${escapeHtml(initialFromEmail(r.email))}</div>
+          <div class="wa-mid">
+            <div class="wa-line"><b>${escapeHtml(displayNameFromEmail(r.email))}</b><time>${chatTimeLabel(r.ms)}</time></div>
+            <div class="wa-line"><div class="wa-prev">${chatPreview(r.last)}</div>${r.unread ? '<span class="wa-badge"></span>' : ''}</div>
           </div>
-          ${r.unread ? '<div class="dot"></div>' : ''}
         </div>
       `).join('');
       const dot = document.getElementById('chatUnreadDot');
@@ -6710,23 +6810,25 @@ function renderChatUserList(){
         rows.push({ uid: doc.id, email: d.email || doc.id });
       });
       rows.sort((a,b)=> displayNameFromEmail(a.email).localeCompare(displayNameFromEmail(b.email),'ar'));
-      emptyEl.style.display = rows.length ? 'none' : 'block';
+      emptyEl.style.display = rows.length ? 'none' : 'flex';
       list.innerHTML = rows.map(r => `
-        <div class="chat-emp-row" onclick="openChatThread('${r.uid}', '${escapeHtml(r.email)}')">
-          <div class="left">
-            <div class="chat-emp-avatar">${initialFromEmail(r.email)}</div>
-            <div class="info"><div class="name">${escapeHtml(displayNameFromEmail(r.email))}</div></div>
+        <div class="wa-row" onclick="openChatThread('${r.uid}', '${escapeHtml(r.email)}')">
+          <div class="wa-av ${chatAvCls(r.email)}">${escapeHtml(initialFromEmail(r.email))}</div>
+          <div class="wa-mid">
+            <div class="wa-line"><b>${escapeHtml(displayNameFromEmail(r.email))}</b></div>
+            <div class="wa-sm">${escapeHtml(r.email)}</div>
           </div>
-          <div style="display:flex;align-items:center;gap:8px;">
-            ${currentUserRole === 'owner' ? `<button class="act btn-danger btn-small" onclick="event.stopPropagation();removeOfficeMember('${r.uid}','${escapeHtml(displayNameFromEmail(r.email))}')">حذف</button>` : ''}
-            <button class="act btn-ghost btn-small">راسله</button>
+          <div class="wa-acts">
+            ${currentUserRole === 'owner' ? `<button type="button" class="wa-act del" aria-label="إزالة من المكتب" onclick="event.stopPropagation();removeOfficeMember('${r.uid}','${escapeHtml(displayNameFromEmail(r.email))}')"><svg viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></svg></button>` : ''}
+            <button type="button" class="wa-act" aria-label="مراسلة" onclick="event.stopPropagation();openChatThread('${r.uid}', '${escapeHtml(r.email)}')"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 0 1-11.6 7.1L4 20l1-4.2A8 8 0 1 1 20 12z"/></svg></button>
           </div>
         </div>
       `).join('');
     }, ()=>{
       list.innerHTML = '';
-      emptyEl.textContent = 'حدث خطأ أثناء عرض الزملاء، حاول مرة أخرى';
-      emptyEl.style.display = 'block';
+      emptyEl.querySelector('b').textContent = 'تعذّر عرض الزملاء';
+      emptyEl.querySelector('span').textContent = 'حاول مرة أخرى بعد قليل';
+      emptyEl.style.display = 'flex';
     });
 }
 
@@ -6734,7 +6836,7 @@ function removeOfficeMember(uid, name){
   if(!confirm(`متأكد أنك تريد أن تزيل "${name}" من قائمة زملاء المكتب؟ الحساب سيُحذف نهائيًا ولن يقدر يستخدم التطبيق آخر بنفس الإيميل.`)) return;
   db.collection('offices').doc(currentOfficeId).collection('members').doc(uid).delete()
     .then(()=>{})
-    .catch(err=> alert('حدث خطأ: ' + (err && err.message ? err.message : 'غير معروف')));
+    .catch(err=>{ console.error(err); alert('تعذّر تنفيذ العملية، حاول مرة أخرى.'); });
 }
 
 function openChatThread(partnerUid, label){
@@ -6747,6 +6849,8 @@ function openChatThread(partnerUid, label){
   document.getElementById('chatNewSection').style.display = 'none';
   document.getElementById('chatThreadSection').style.display = 'block';
   document.getElementById('chatThreadTitle').textContent = displayNameFromEmail(label);
+  const av = document.getElementById('chatThreadAvatar'); av.className = 'wa-av ' + chatAvCls(label); av.textContent = initialFromEmail(label);
+  chatComposerSync();
 
   chatDocRef(currentChatId).set({
     unreadFor: firebase.firestore.FieldValue.arrayRemove(user.uid),
@@ -6780,38 +6884,45 @@ function renderChatMessagesBox(){
   const user = auth.currentUser;
   if(!user) return;
   const myUid = user.uid;
-  box.innerHTML = latestChatMessageDocs.map(doc=>{
+  const docs = latestChatMessageDocs;
+  if(!docs.length){ box.innerHTML = '<div class="wa-none">ابدأ المحادثة بأول رسالة 👋</div>'; return; }
+  let html = '', prevDay = '', prevSender = null, prevMs = 0;
+  docs.forEach((doc, i)=>{
     const m = doc.data();
     const mine = m.senderUid === myUid;
     const hasServerTime = !!(m.timestamp && m.timestamp.toDate);
-    const t = hasServerTime ? m.timestamp.toDate().toLocaleTimeString('ar-EG',{hour:'2-digit',minute:'2-digit'}) : '';
-    let bubbleInner;
-    if(m.type === 'image'){
-      bubbleInner = `<img src="${m.dataUrl}" alt="صورة" onclick="openImgLightbox(this.src)" style="max-width:220px;max-height:220px;border-radius:12px;display:block;cursor:pointer;">`;
-    } else if(m.type === 'audio'){
-      bubbleInner = `<audio controls src="${m.dataUrl}" style="max-width:220px;"></audio>`;
-    } else {
-      bubbleInner = escapeHtml(m.text);
-    }
+    const ms = hasServerTime ? m.timestamp.toDate().getTime() : Date.now();
+    const t = hasServerTime ? m.timestamp.toDate().toLocaleTimeString('ar-EG',{hour:'numeric',minute:'2-digit'}) : '';
+    const dayKey = new Date(ms).toDateString();
+    if(dayKey !== prevDay){ html += '<div class="wa-day">'+chatDayLabel(ms)+'</div>'; prevDay = dayKey; prevSender = null; }
+    const first = prevSender !== m.senderUid || (ms - prevMs) > 5*60*1000;
+    const next = docs[i+1] ? docs[i+1].data() : null;
+    let nextMs = 0; if(next && next.timestamp && next.timestamp.toDate) nextMs = next.timestamp.toDate().getTime();
+    const last = !next || next.senderUid !== m.senderUid || (nextMs - ms) > 5*60*1000 || new Date(nextMs).toDateString() !== dayKey;
+    prevSender = m.senderUid; prevMs = ms;
     let ticksHtml = '';
     if(mine){
       if(!hasServerTime){
         ticksHtml = `<span class="msg-ticks sending" title="جارٍ الإرسال">${chatTickIcon(1)}</span>`;
       } else {
-        const msgMs = m.timestamp.toDate().getTime();
-        const isRead = currentPartnerLastReadMs > 0 && msgMs <= currentPartnerLastReadMs;
+        const isRead = currentPartnerLastReadMs > 0 && ms <= currentPartnerLastReadMs;
         ticksHtml = `<span class="msg-ticks ${isRead?'read':'sent'}" title="${isRead?'تمت القراءة':'تم الإرسال'}">${chatTickIcon(2)}</span>`;
       }
     }
-    return `
-      <div class="msg-row ${mine?'me':'them'}">
-        <div>
-          <div class="msg-bubble">${bubbleInner}</div>
-          <div class="msg-time">${mine ? t + ticksHtml : t}</div>
-        </div>
-      </div>
-    `;
-  }).join('');
+    const meta = `<span class="wa-m"><span>${t}</span>${ticksHtml}</span>`;
+    let inner, cls = 'wa-b';
+    if(m.type === 'image'){
+      cls += ' media';
+      inner = `<img src="${m.dataUrl}" alt="صورة" onclick="openImgLightbox(this.src)">${meta}`;
+    } else if(m.type === 'audio'){
+      cls += ' voice';
+      inner = `<audio controls src="${m.dataUrl}"></audio>${meta}`;
+    } else {
+      inner = `<span class="wa-t">${escapeHtml(m.text)}</span>${meta}`;
+    }
+    html += `<div class="wa-r ${mine?'me':'them'}${first?' first':''}${last?' last':''}"><div class="${cls}">${inner}</div></div>`;
+  });
+  box.innerHTML = html;
   box.scrollTop = box.scrollHeight;
 }
 
@@ -6851,7 +6962,7 @@ async function sendChatMessage(){
   const text = input.value.trim();
   if(!text || !currentChatId) return;
   const user = auth.currentUser;
-  input.value = '';
+  input.value = ''; chatComposerSync();
 
   try{
     await ensureChatParticipants();
@@ -6865,7 +6976,7 @@ async function sendChatMessage(){
     touchChatMeta(text);
   }catch(err){
     console.error(err);
-    alert('حدث خطأ في إرسال الرسالة: ' + (err && err.message ? err.message : 'غير معروف'));
+    alert('تعذّر إرسال الرسالة، حاول مرة أخرى.');
   }
 }
 
@@ -7041,7 +7152,7 @@ async function sendChatImage(inputEl){
     touchChatMeta('📷 صورة');
   }catch(err){
     console.error(err);
-    alert('حدث خطأ في إرسال الصورة: ' + (err && err.message ? err.message : 'غير معروف'));
+    alert('تعذّر إرسال الصورة، حاول مرة أخرى.');
   }finally{
     statusEl.style.display = 'none';
   }
@@ -7068,7 +7179,7 @@ async function toggleVoiceRecording(){
       };
       mediaRecorder.start();
       isRecordingVoice = true;
-      btn.textContent = '⏹️';
+      btn.innerHTML = CHAT_ICON_STOP;
       btn.classList.add('recording');
       voiceRecordTimeout = setTimeout(()=>{ if(isRecordingVoice) toggleVoiceRecording(); }, MAX_VOICE_SECONDS * 1000);
     }catch(err){
@@ -7078,7 +7189,7 @@ async function toggleVoiceRecording(){
     clearTimeout(voiceRecordTimeout);
     mediaRecorder.stop();
     isRecordingVoice = false;
-    btn.textContent = '🎤';
+    btn.innerHTML = CHAT_ICON_MIC;
     btn.classList.remove('recording');
   }
 }
@@ -7105,7 +7216,7 @@ async function uploadVoiceNote(blob){
     touchChatMeta('🎤 رسالة صوتية');
   }catch(err){
     console.error(err);
-    alert('حدث خطأ في إرسال الرسالة الصوتية: ' + (err && err.message ? err.message : 'غير معروف'));
+    alert('تعذّر إرسال الرسالة الصوتية، حاول مرة أخرى.');
   }finally{
     statusEl.style.display = 'none';
   }
