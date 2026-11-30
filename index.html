@@ -1153,6 +1153,8 @@ a.sx-wa svg{width:26px;height:26px;flex:0 0 26px}a.sx-wa:active{transform:scale(
 #panel-chat button.wa-fab.recording{background:linear-gradient(135deg,#ef4444,#b91c1c);animation:recPulse 1.1s infinite}
 #chatToast{top:10px!important;left:50%;border-radius:18px!important;padding:11px 16px!important;background:rgba(13,27,42,.96)!important;box-shadow:0 10px 30px rgba(0,0,0,.35)!important;border:1px solid rgba(255,255,255,.1)}
 #chatToast .toast-avatar{background:linear-gradient(135deg,#12b3b1,#0b6e6d)!important;color:#fff!important;width:36px!important;height:36px!important;font-size:16px!important}
+#pwModal{position:fixed;inset:0;z-index:100001;background:rgba(13,27,42,.8);display:flex;align-items:center;justify-content:center;padding:16px}
+#pwModal .auth-in{width:100%;box-sizing:border-box}
 </style>
 <script>
   (function(){
@@ -1431,6 +1433,7 @@ a.sx-wa svg{width:26px;height:26px;flex:0 0 26px}a.sx-wa:active{transform:scale(
         <div class="login-ok" id="loginMsg"></div>
         <button class="act btn-primary" id="authMainBtn" style="width:100%;margin-bottom:8px;" onclick="handleAuthSubmit()">دخول</button>
         <button type="button" class="auth-link" id="authForgotBtn" onclick="handleForgotPassword()">هل نسيت كلمة المرور؟</button>
+        <button type="button" class="auth-link" id="authSupportBtn" onclick="contactSupport()">لا تستطيع الدخول؟ تواصل معنا على واتساب</button>
         <div class="auth-or"><span>أو</span></div>
         <button class="act btn-ghost" id="googleBtn" style="width:100%;" onclick="handleGoogleLogin()">الدخول بحساب Google</button>
         <p class="auth-hint">عند فتح الرابط من تطبيق واتساب أو ماسنجر، يُرجى فتحه عبر متصفح Chrome أو Safari لضمان عمل الدخول بحساب Google.</p>
@@ -1447,6 +1450,18 @@ a.sx-wa svg{width:26px;height:26px;flex:0 0 26px}a.sx-wa:active{transform:scale(
         <button class="act btn-ghost" id="createBtn" style="width:100%;margin:8px 0;" onclick="createOffice()">إنشاء المكتب</button>
         <div class="login-err" id="setupErr"></div>
         <button class="act btn-ghost" style="width:100%;font-size:13px;" onclick="handleSwitchAccount()">تسجيل الخروج</button>
+      </div>
+      <div id="verifyStep" style="display:none;text-align:center;">
+        <div style="font-size:42px;margin-bottom:6px;">✉️</div>
+        <h3 style="margin:0 0 6px;">فعّل بريدك الإلكتروني</h3>
+        <p style="font-size:13px;margin:0 0 4px;">أرسلنا رابط تأكيد إلى:</p>
+        <p id="verifyEmailTxt" style="font-size:14px;font-weight:800;margin:0 0 10px;direction:ltr;word-break:break-all;"></p>
+        <p style="font-size:12.5px;margin:0 0 12px;opacity:.8;">افتح الرابط من بريدك (راجع البريد غير الهام لو ما لقيته)، وهيتم إدخالك تلقائيًا.</p>
+        <div class="login-err" id="verifyErr"></div>
+        <div class="login-ok" id="verifyMsg"></div>
+        <button class="act btn-primary" style="width:100%;margin-bottom:8px;" onclick="checkVerified(true)">تحقّقت، متابعة</button>
+        <button class="act btn-ghost" id="verifyResendBtn" style="width:100%;font-size:13px;margin-bottom:8px;" onclick="resendVerification()">إعادة إرسال رابط التأكيد</button>
+        <button class="act btn-ghost" style="width:100%;font-size:13px;" onclick="handleSwitchAccount()">تسجيل الخروج / استخدام بريد آخر</button>
       </div>
       <div id="pendingStep" style="display:none;text-align:right;">
         <h3 style="margin:0 0 6px;">بانتظار موافقة المالك</h3>
@@ -2380,6 +2395,7 @@ function setAuthMode(m){
   authEl('authMainBtn').textContent = su ? 'إنشاء الحساب' : 'دخول';
   authEl('authPass2').style.display = su ? 'block' : 'none';
   authEl('authForgotBtn').style.display = su ? 'none' : 'block';
+  authEl('authSupportBtn').style.display = su ? 'none' : 'block';
   authEl('authPass').setAttribute('autocomplete', su ? 'new-password' : 'current-password');
   authEl('loginErr').textContent = '';
   authEl('loginMsg').textContent = '';
@@ -2441,7 +2457,7 @@ async function handleAuthSubmit(){
   try{ localStorage.setItem('mishwar_last_email', email); }catch(_){}
   setAuthBusy(true);
   try{
-    if(authMode === 'signup') await auth.createUserWithEmailAndPassword(email, pass);
+    if(authMode === 'signup'){ const cred = await auth.createUserWithEmailAndPassword(email, pass); try{ await cred.user.sendEmailVerification(); }catch(_){} }
     else await auth.signInWithEmailAndPassword(email, pass);
     /* onAuthStateChanged takes it from here: setup / pending / app */
   }catch(e){
@@ -2576,7 +2592,7 @@ async function tryBiometricUnlock(){
 /* ---- Google sign-in + office setup ---- */
 let userUnsub=null, officeUnsub=null, booted=false;
 function showStep(n){
-  ['gStep','setupStep','pendingStep'].forEach(x=>{ const e=document.getElementById(x); if(e) e.style.display=(x===n)?'block':'none'; });
+  ['gStep','setupStep','pendingStep','verifyStep'].forEach(x=>{ const e=document.getElementById(x); if(e) e.style.display=(x===n)?'block':'none'; });
   document.getElementById('loginOverlay').style.display='flex';
   document.getElementById('lockGate').style.display='none';
   document.getElementById('authForms').style.display='block';
@@ -2843,6 +2859,8 @@ function bootAuth(){
     if(officeUnsub){ officeUnsub(); officeUnsub=null; }
     if(!user){ booted=false; _subOffice=null; if(_subTimer){clearInterval(_subTimer);_subTimer=null;} ['subLock','adminPanel'].forEach(i=>{const e=document.getElementById(i); if(e) e.remove();}); showStep('gStep'); return; }
     authEl('setupWho').textContent = user.email || '';
+    if(needsEmailVerify(user)){ booted=false; showVerifyStep(user); return; }
+    stopVerifyPoll();
     userUnsub=db.collection('users').doc(user.uid).onSnapshot(us=>{
       const oid=(us.exists?us.data():{}).officeId;
       if(memUnsub){ memUnsub(); memUnsub=null; }
@@ -2859,6 +2877,78 @@ function bootAuth(){
   });
 }
 bootAuth();
+
+
+/* ---- توثيق البريد للحسابات الجديدة فقط ---- */
+const VERIFY_FROM_MS = Date.UTC(2026,10,30);
+let _verifyPoll=null, _verifyCool=0;
+function needsEmailVerify(user){
+  if(!user||user.emailVerified) return false;
+  const ids=(user.providerData||[]).map(p=>p.providerId);
+  if(ids.indexOf('password')<0||ids.indexOf('google.com')>-1) return false;
+  const c=user.metadata&&user.metadata.creationTime?new Date(user.metadata.creationTime).getTime():0;
+  return c>=VERIFY_FROM_MS;
+}
+function stopVerifyPoll(){ if(_verifyPoll){ clearInterval(_verifyPoll); _verifyPoll=null; } }
+function showVerifyStep(user){
+  showStep('verifyStep');
+  authEl('verifyEmailTxt').textContent=user.email||'';
+  authEl('verifyErr').textContent=''; authEl('verifyMsg').textContent='';
+  stopVerifyPoll();
+  _verifyPoll=setInterval(()=>checkVerified(false),4000);
+}
+async function checkVerified(manual){
+  const u=auth.currentUser; if(!u) return;
+  try{
+    await u.reload();
+    if(auth.currentUser&&auth.currentUser.emailVerified){ stopVerifyPoll(); try{ await auth.currentUser.getIdToken(true); }catch(_){} location.reload(); return; }
+    if(manual){ authEl('verifyErr').textContent='لم يتم التأكيد بعد. افتح الرابط من بريدك ثم اضغط مرة أخرى.'; authEl('verifyMsg').textContent=''; }
+  }catch(e){ if(manual) authEl('verifyErr').textContent='تعذّر التحقق الآن، حاول مرة أخرى.'; }
+}
+async function resendVerification(){
+  const u=auth.currentUser; if(!u) return;
+  if(Date.now()<_verifyCool){ authEl('verifyErr').textContent='انتظر قليلًا قبل إعادة الإرسال.'; return; }
+  authEl('verifyErr').textContent=''; authEl('verifyMsg').textContent='';
+  try{ await u.sendEmailVerification(); _verifyCool=Date.now()+60000; authEl('verifyMsg').textContent='تم إرسال رابط جديد إلى بريدك.'; }
+  catch(e){ console.error(e); authEl('verifyErr').textContent='تعذّر الإرسال الآن، حاول بعد قليل.'; }
+}
+function contactSupport(){
+  const n=(typeof SUB!=='undefined'&&SUB.whatsapp)?SUB.whatsapp:'';
+  if(!n) return;
+  window.open('https://wa.me/'+n+'?text='+encodeURIComponent('مرحبًا، لا أستطيع الدخول إلى حسابي في ميزان. بريدي: '+(authEl('authEmail').value||'')),'_blank');
+}
+/* ---- تغيير كلمة المرور ---- */
+function canChangePassword(){ const u=auth.currentUser; return !!(u&&(u.providerData||[]).some(p=>p.providerId==='password')); }
+function openChangePassword(){
+  let w=document.getElementById('pwModal'); if(w) w.remove();
+  w=document.createElement('div'); w.id='pwModal';
+  w.innerHTML='<div class="sl-card" style="max-width:380px;text-align:right"><h2 style="text-align:center">تغيير كلمة المرور</h2>'
+   +'<input type="password" id="pwOld" class="auth-in" placeholder="كلمة المرور الحالية" autocomplete="current-password">'
+   +'<input type="password" id="pwNew" class="auth-in" placeholder="كلمة المرور الجديدة" autocomplete="new-password">'
+   +'<input type="password" id="pwNew2" class="auth-in" placeholder="تأكيد كلمة المرور الجديدة" autocomplete="new-password">'
+   +'<div class="login-err" id="pwErr"></div><div class="login-ok" id="pwOk"></div>'
+   +'<button type="button" class="act btn-primary" onclick="submitChangePassword()">حفظ</button>'
+   +'<button type="button" class="act btn-ghost" onclick="document.getElementById(\'pwModal\').remove()">إلغاء</button></div>';
+  document.body.appendChild(w);
+}
+async function submitChangePassword(){
+  const u=auth.currentUser, err=document.getElementById('pwErr'), ok=document.getElementById('pwOk');
+  const o=document.getElementById('pwOld').value, n=document.getElementById('pwNew').value, n2=document.getElementById('pwNew2').value;
+  err.textContent=''; ok.textContent='';
+  if(!o||!n){ err.textContent='يُرجى ملء كل الخانات'; return; }
+  if(n.length<6){ err.textContent='يجب ألا تقل كلمة المرور الجديدة عن 6 خانات'; return; }
+  if(n!==n2){ err.textContent='كلمتا المرور غير متطابقتين'; return; }
+  try{
+    await u.reauthenticateWithCredential(firebase.auth.EmailAuthProvider.credential(u.email,o));
+    await u.updatePassword(n);
+    ok.textContent='تم تغيير كلمة المرور بنجاح.';
+    setTimeout(()=>{ const w=document.getElementById('pwModal'); if(w) w.remove(); },1400);
+  }catch(e){
+    console.error(e);
+    const c=e&&e.code||'';
+    err.textContent=(c==='auth/wrong-password'||c==='auth/invalid-credential'||c==='auth/invalid-login-credentials')?'كلمة المرور الحالية غير صحيحة':(c==='auth/too-many-requests'?'محاولات كثيرة، حاول لاحقًا':'تعذّر تغيير كلمة المرور، حاول مرة أخرى.');
+  }
+}
 
 function logout(){
   if(!confirm('تسجيل الخروج من الحساب؟')) return;
@@ -2895,6 +2985,7 @@ function renderAccountSection(){
     <div style="font-size:13.5px;color:var(--navy-dim);margin-bottom:10px;">مسجل الدخول بـ: <b style="color:var(--ink);">${escapeHtml(user.email)}</b></div>
     <div class="row-actions">
       ${notifButton}
+      ${canChangePassword() ? `<button class="act btn-ghost btn-small" onclick="openChangePassword()">🔑 تغيير كلمة المرور</button>` : ''}
       ${hasBiometric
         ? `<button class="act btn-ghost btn-small" onclick="disableBiometric()">إلغاء الدخول بالبصمة على هذا الجهاز</button>`
         : `<button class="act btn-ghost btn-small" onclick="enableBiometric()">🔒 فعّل الدخول بالبصمة على هذا الجهاز</button>`
