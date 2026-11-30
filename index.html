@@ -4240,6 +4240,118 @@ function xlTotalRow(ws, rowIndex, colCount, labelSpan, moneyCol, total){
   valCell.alignment = { horizontal: 'center', vertical: 'middle' };
   row.height = 24;
 }
+/* ================= قالب ميزان الموحّد لكل ملفات الإكسيل ================= */
+const MXF='Segoe UI';
+const MX_TABS=['FF0EA5A4','FF6366F1','FFF59E0B','FFEC4899','FF10B981','FF3B82F6'];
+const MX_STRONG={red:'FFDC2626',amber:'FFB45309',green:'FF047857',teal:'FF0F766E',blue:'FF1D4ED8',purple:'FF6D28D9'};
+const MX_MID={red:'FFF87171',amber:'FFFBBF24',green:'FF34D399',teal:'FF2DD4BF',blue:'FF60A5FA',purple:'FFA78BFA'};
+const MX_TINT={red:'FFFECACA',amber:'FFFDE68A',green:'FFA7F3D0',teal:'FF99F6E4',blue:'FFBFDBFE',purple:'FFDDD6FE'};
+const MX_PALE={red:'FFFEF2F2',amber:'FFFFFBEB',green:'FFECFDF5',teal:'FFF0FDFA',blue:'FFEFF6FF',purple:'FFF5F3FF'};
+function mxHsl(hex){
+  const r=parseInt(hex.substr(0,2),16)/255,g=parseInt(hex.substr(2,2),16)/255,b=parseInt(hex.substr(4,2),16)/255;
+  const mx=Math.max(r,g,b),mn=Math.min(r,g,b),l=(mx+mn)/2,d=mx-mn; let h=0,s=0;
+  if(d>0){ s=d/(1-Math.abs(2*l-1)); if(mx===r) h=((g-b)/d)%6; else if(mx===g) h=(b-r)/d+2; else h=(r-g)/d+4; h=(h*60+360)%360; }
+  return [h,s,l];
+}
+function mxFamily(h){ if(h>=345||h<15) return 'red'; if(h<70) return 'amber'; if(h<165) return 'green'; if(h<200) return 'teal'; if(h<255) return 'blue'; return 'purple'; }
+function mxMap(argb,role){
+  if(!argb||typeof argb!=='string') return argb;
+  const hex=argb.slice(-6).toUpperCase(); if(!/^[0-9A-F]{6}$/.test(hex)) return argb;
+  if(hex==='FFFFFF') return 'FFFFFFFF';
+  if(role==='border') return 'FFE2E8F0';
+  const hsl=mxHsl(hex), H=hsl[0], S=hsl[1], L=hsl[2];
+  if(S<0.12){
+    if(role==='font') return L>0.8?'FFF1F5F9':(L>0.55?'FF64748B':(L>0.3?'FF475569':'FF1E293B'));
+    return L>0.965?'FFF8FAFC':(L>0.9?'FFF1F5F9':(L>0.72?'FFE2E8F0':(L>0.4?'FF94A3B8':'FF0D1B2A')));
+  }
+  const fam=mxFamily(H);
+  if((fam==='blue'||fam==='teal')&&L<0.3) return role==='font'?'FF0D1B2A':'FF0D1B2A';
+  if(fam==='amber'&&S>=0.3&&S<=0.7&&L<0.45) return role==='font'?'FF0F766E':'FF0F766E';
+  if(role==='font') return L>0.8?'FFF1F5F9':MX_STRONG[fam];
+  if(L<0.42) return MX_STRONG[fam];
+  if(L<0.72) return MX_MID[fam];
+  if(L<0.9) return MX_TINT[fam];
+  return MX_PALE[fam];
+}
+function mxHeaderRow(ws){
+  let best=0; const lim=Math.min(ws.rowCount,15);
+  for(let r=1;r<=lim;r++){
+    let n=0; ws.getRow(r).eachCell({includeEmpty:false},c=>{ const f=c.fill; if(f&&f.fgColor&&f.fgColor.argb&&c.font&&c.font.bold&&c.value!=null&&c.value!=='') n++; });
+    if(n>=3) best=r; else if(best) break;
+  }
+  return best;
+}
+function mxStyleSheet(ws,idx){
+  const cols=ws.columnCount, rows=ws.rowCount;
+  if(rows*Math.max(cols,1)>250000) return;
+  const v=(ws.views&&ws.views[0])?ws.views[0]:null; if(v) v.showGridLines=false;
+  ws.properties=ws.properties||{}; ws.properties.tabColor={argb:MX_TABS[idx%MX_TABS.length]};
+  const mergedMasters={}; const merges=(ws.model&&ws.model.merges)||[];
+  merges.forEach(m=>{ const a=String(m).split(':')[0]; mergedMasters[a]=1; });
+  const hdr=mxHeaderRow(ws);
+  let minC=1,maxC=cols;
+  if(hdr){ let a=99999,b=0; ws.getRow(hdr).eachCell({includeEmpty:false},(c,cn)=>{ if(cn<a)a=cn; if(cn>b)b=cn; }); if(b){minC=a;maxC=b;} }
+  let bodyIdx=0;
+  ws.eachRow({includeEmpty:false},(row,rn)=>{
+    let hasVal=false, hasFill=false, hasMerge=false;
+    row.eachCell({includeEmpty:true},(cell,cn)=>{
+      try{
+        const val=cell.value, f=cell.font||{}, fl=cell.fill;
+        if(val!=null&&val!=='') hasVal=true;
+        if(mergedMasters[cell.address]||cell.isMerged) hasMerge=true;
+        const nf={}; for(const k in f) nf[k]=f[k];
+        nf.name=MXF; nf.size=f.size?(f.size<10?10:f.size):11;
+        if(f.color&&f.color.argb) nf.color={argb:mxMap(f.color.argb,'font')};
+        else if(!f.color) nf.color={argb:'FF1E293B'};
+        cell.font=nf;
+        let filled=false;
+        if(fl&&fl.type==='pattern'&&fl.pattern==='solid'&&fl.fgColor&&fl.fgColor.argb){
+          const mapped=mxMap(fl.fgColor.argb,'fill'); filled=true; hasFill=true;
+          if(mapped==='FF0D1B2A'&&mergedMasters[cell.address]&&nf.size>=14){
+            cell.fill={type:'gradient',gradient:'angle',degree:0,stops:[{position:0,color:{argb:'FF0D1B2A'}},{position:1,color:{argb:'FF0F766E'}}]};
+            const bd=cell.border||{}; cell.border=Object.assign({},bd,{bottom:{style:'medium',color:{argb:'FF0EA5A4'}}});
+          } else cell.fill={type:'pattern',pattern:'solid',fgColor:{argb:mapped}};
+        }
+        const b=cell.border;
+        if(b){ const nb={}; ['top','left','bottom','right'].forEach(s=>{ const x=b[s]; if(x&&x.style){ const white=x.color&&x.color.argb&&x.color.argb.slice(-6).toUpperCase()==='FFFFFF'; nb[s]={style:(x.style==='medium'||x.style==='thick')?'thin':x.style,color:{argb:white?'FFFFFFFF':mxMap((x.color&&x.color.argb)||'FFCBD5E1','border')}}; } else if(x) nb[s]=x; }); if(!(cell.fill&&cell.fill.type==='gradient')) cell.border=nb; }
+        if(val!=null&&val!==''||filled){ const al=cell.alignment||{}; if(!al.vertical){ const na={}; for(const k in al) na[k]=al[k]; na.vertical='middle'; cell.alignment=na; } }
+      }catch(e){}
+    });
+    if(!row.height){ if(hasVal) row.height=22; } else if(row.height<20&&hasVal) row.height=20;
+    if(hdr&&rn>hdr&&hasVal&&!hasFill&&!hasMerge){
+      bodyIdx++;
+      if(bodyIdx%2===0){ for(let c=minC;c<=maxC;c++){ try{ const cc=row.getCell(c); cc.fill={type:'pattern',pattern:'solid',fgColor:{argb:'FFF8FAFC'}}; }catch(e){} } }
+    }
+  });
+  /* عرض الأعمدة التلقائي لو مش محدد */
+  for(let c=1;c<=cols;c++){
+    const col=ws.getColumn(c); if(col.width) continue;
+    let mx=0; const lim=Math.min(rows,200);
+    for(let r=1;r<=lim;r++){ const cell=ws.getRow(r).getCell(c); if(cell.isMerged||mergedMasters[cell.address]) continue; const val=cell.value; if(val==null) continue; const s=(typeof val==='object')?(val.result!=null?String(val.result):(val.text||'')):String(val); if(s.length>mx) mx=s.length; }
+    col.width=Math.min(48,Math.max(11,Math.round(mx*1.25+3)));
+  }
+  if(v&&!v.state&&hdr&&hdr<=12){ v.state='frozen'; v.ySplit=hdr; }
+  try{
+    ws.pageSetup=Object.assign({},ws.pageSetup||{},{paperSize:9,orientation:cols>9?'landscape':'portrait',fitToPage:true,fitToWidth:1,fitToHeight:0,horizontalCentered:true,margins:{left:.4,right:.4,top:.6,bottom:.6,header:.3,footer:.3}});
+    ws.headerFooter={oddFooter:'&C&"Segoe UI,Regular"&9ميزان  ·  صفحة &P من &N'};
+  }catch(e){}
+}
+function mxThemeWorkbook(wb){
+  if(!wb||wb.__mx) return; wb.__mx=1;
+  wb.creator='Mizan'; wb.company='Mizan';
+  (wb.worksheets||[]).forEach((ws,i)=>{ try{ mxStyleSheet(ws,i); }catch(e){ console.error('mx sheet',e); } });
+}
+function mxPatchExcel(){
+  try{
+    if(window.__mxPatched||!window.ExcelJS) return;
+    const proto=Object.getPrototypeOf(new ExcelJS.Workbook().xlsx);
+    const orig=proto.writeBuffer;
+    proto.writeBuffer=function(){ try{ mxThemeWorkbook(this.workbook); }catch(e){ console.error('mx theme',e); } return orig.apply(this,arguments); };
+    window.__mxPatched=true;
+  }catch(e){ console.error(e); }
+}
+window.addEventListener('load',mxPatchExcel);
+
 function xlDownload(wb, filename){
   return wb.xlsx.writeBuffer().then(buffer=>{
     const blob = new Blob([buffer], { type: 'application/octet-stream' });
