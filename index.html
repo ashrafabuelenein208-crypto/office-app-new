@@ -11039,5 +11039,114 @@ document.addEventListener('keydown',e=>{const v=$('clientsItemCardView');if(e.ke
   setInterval(() => { refresh(false); }, 5000);
 })();
 </script>
+<script>
+/* ===== Office Operations & Government Procedures (module) ===== */
+(function(){
+const $=id=>document.getElementById(id), E=s=>escapeHtml(String(s==null?'':s));
+const ST=['جديدة','لم تبدأ','جاري التنفيذ','في انتظار مستندات','في انتظار جهة حكومية','مكتملة','متوقفة','ملغاة'];
+const TYPES=['مأمورية ضرائب','سجل تجاري','غرفة تجارية','تأمينات اجتماعية','مكتب عمل','هيئة الاستثمار','شهر عقاري','بنك','أخرى'];
+const PR=['عادية','مهمة','عاجلة'];
+let S={tab:'dash',d:{proc:[],loc:[],cases:[],miss:[]},owner:false,q:'',ft:'',open:null,loaded:false};
+const oid=()=>officeIdNow(), col=n=>db.collection('offices').doc(oid()).collection(n);
+const me=()=>(auth.currentUser||{}).email||'';
+const today=()=>new Date().toISOString().slice(0,10);
+async function audit(a,r){try{await col('opsAudit').add({ts:Date.now(),by:me(),action:a,ref:r||''});}catch(e){}}
+async function load(){
+  if(!oid()){$('opsRoot').innerHTML='<p class="empty">جاري تحميل بيانات المكتب… أعد المحاولة بعد لحظات</p>';return;}
+  try{const m=await col('members').doc(auth.currentUser.uid).get();S.owner=!!(m.exists&&m.data().role==='owner');}catch(e){}
+  const map={proc:'opsProcedures',loc:'opsLocations',cases:'opsCases',miss:'opsMissions'};
+  await Promise.all(Object.keys(map).map(async k=>{const sn=await col(map[k]).get();S.d[k]=sn.docs.map(d=>({id:d.id,...d.data()}));}));
+  S.loaded=true;draw();
+}
+window.opsOpen=()=>{S.open=null;$('opsRoot').innerHTML='<p class="empty">جاري التحميل…</p>';load().catch(e=>$('opsRoot').innerHTML='<p class="empty">تعذّر التحميل: '+E(e.message)+'</p>');};
+const C={proc:'opsProcedures',loc:'opsLocations',cases:'opsCases',miss:'opsMissions'};
+async function save(k,obj,id){obj.updatedAt=Date.now();obj.updatedBy=me();
+  if(id){await col(C[k]).doc(id).set(obj,{merge:true});}else{obj.createdAt=Date.now();obj.createdBy=me();await col(C[k]).add(obj);}
+  audit((id?'تعديل ':'إضافة ')+C[k],obj.name||obj.title||obj.client||'');await load();}
+async function del(k,id,nm){if(!S.owner||!confirm('تأكيد الحذف؟'))return;await col(C[k]).doc(id).delete();audit('حذف '+C[k],nm);S.open=null;await load();}
+function modal(title,fields,vals,onSave){
+  const o=document.createElement('div');o.className='ops-ov';
+  o.innerHTML='<div class="ops-md"><h3>'+E(title)+'</h3>'+fields.map(f=>{const v=vals[f.k]==null?'':vals[f.k];let i;
+    if(f.t==='area')i='<textarea id="of_'+f.k+'" rows="'+(f.r||4)+'">'+E(v)+'</textarea>';
+    else if(f.t==='sel')i='<select id="of_'+f.k+'">'+f.o.map(x=>'<option'+(x===v?' selected':'')+'>'+E(x)+'</option>').join('')+'</select>';
+    else i='<input id="of_'+f.k+'" type="'+(f.t||'text')+'" value="'+E(v)+'">';
+    return '<label>'+E(f.l)+i+(f.h?'<small>'+E(f.h)+'</small>':'')+'</label>';}).join('')+
+    '<div class="row-actions"><button class="act btn-primary" id="ofSave">حفظ</button><button class="act btn-ghost" id="ofX">إلغاء</button></div></div>';
+  document.body.appendChild(o);$('ofX').onclick=()=>o.remove();
+  $('ofSave').onclick=async()=>{const r={};fields.forEach(f=>r[f.k]=$('of_'+f.k).value.trim());
+    if(fields[0].req&&!r[fields[0].k]){alert('الحقل الأول مطلوب');return;}
+    try{await onSave(r);o.remove();}catch(e){alert('تعذّر الحفظ: '+e.message);}};
+}
+/* steps text format: title | doc:copies, doc:copies | fee | duration | 1=mandatory */
+const stepsToText=s=>(s||[]).map(x=>[x.title,(x.docs||[]).map(d=>d.name+(d.copies?':'+d.copies:'')).join(', '),x.fee||'',x.duration||'',x.mandatory===false?0:1].join(' | ')).join('\n');
+const textToSteps=t=>t.split('\n').map(l=>l.trim()).filter(Boolean).map(l=>{const p=l.split('|').map(x=>x.trim());
+  return{title:p[0],docs:(p[1]||'').split(',').map(x=>x.trim()).filter(Boolean).map(x=>{const q=x.split(':');return{name:q[0].trim(),copies:q[1]?q[1].trim():''};}),fee:p[2]||'',duration:p[3]||'',mandatory:p[4]!=='0'};});
+const mapUrl=l=>l.mapUrl||(l.lat&&l.lng?'https://www.google.com/maps/dir/?api=1&destination='+l.lat+','+l.lng:'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent((l.name||'')+' '+(l.address||'')));
+const prog=c=>{const st=c.steps||[],dn=st.filter(s=>s.done).length;return{n:st.length,d:dn,p:st.length?Math.round(dn/st.length*100):0,ok:st.filter(s=>s.mandatory!==false).every(s=>s.done)&&st.length>0};};
+
+function draw(){
+  const tabs=[['dash','📊 اللوحة'],['cases','🧭 المتابعة'],['miss','🚶 المشاوير'],['proc','📚 الإجراءات'],['loc','📍 الجهات']];
+  let h='<div class="ops-tabs">'+tabs.map(t=>'<button class="'+(S.tab===t[0]?'on':'')+'" data-ot="'+t[0]+'">'+t[1]+'</button>').join('')+'</div>';
+  h+=({dash:vDash,cases:vCases,miss:vMiss,proc:vProc,loc:vLoc})[S.tab]();
+  $('opsRoot').innerHTML=h;
+  $('opsRoot').querySelectorAll('[data-ot]').forEach(b=>b.onclick=()=>{S.tab=b.dataset.ot;S.open=null;S.q='';S.ft='';draw();});
+}
+function vDash(){const c=S.d.cases,m=S.d.miss,pg=c.map(prog),run=c.filter((x,i)=>!pg[i].ok).length,tm=m.filter(x=>x.date===today()).length,
+  late=m.filter(x=>x.date&&x.date<today()&&!['مكتملة','ملغاة'].includes(x.status)).length,cnt={};
+  m.forEach(x=>{if(x.locName)cnt[x.locName]=(cnt[x.locName]||0)+1;});
+  const top=Object.entries(cnt).sort((a,b)=>b[1]-a[1]).slice(0,5);
+  return '<div class="ops-cards"><div><b>'+run+'</b>إجراءات جارية</div><div><b>'+(c.length-run)+'</b>إجراءات مكتملة</div><div><b>'+tm+'</b>مشاوير اليوم</div><div class="'+(late?'red':'')+'"><b>'+late+'</b>مهام متأخرة</div></div>'+
+  '<section><h2>أكثر الجهات تعاملاً</h2>'+(top.map(t=>'<div class="ops-row"><span>'+E(t[0])+'</span><b>'+t[1]+'</b></div>').join('')||'<p class="empty">لا توجد بيانات بعد</p>')+'</section>';}
+function vCases(){
+  if(S.open){const c=S.d.cases.find(x=>x.id===S.open);if(c)return caseDetail(c);}
+  return '<div class="row-actions"><button class="act btn-primary" onclick="opsNewCase()">➕ فتح إجراء لشركة</button></div>'+
+  (S.d.cases.map(c=>{const p=prog(c);return '<div class="ops-item" onclick="opsOpenCase(\''+c.id+'\')"><div><b>'+E(c.client)+'</b> — '+E(c.procName)+'</div><div class="ops-bar"><i style="width:'+p.p+'%"></i></div><small>'+p.d+' من '+p.n+' • '+p.p+'%'+(p.ok?' • ✅ مكتمل':'')+'</small></div>';}).join('')||'<p class="empty">لا توجد إجراءات جارية</p>');}
+function caseDetail(c){const p=prog(c);
+  return '<button class="act btn-ghost btn-small" onclick="opsBack()">← رجوع</button><h2>'+E(c.client)+' — '+E(c.procName)+'</h2><div class="ops-bar"><i style="width:'+p.p+'%"></i></div><small>'+p.d+' من '+p.n+' خطوات • '+p.p+'%'+(p.ok?' • ✅ كل الخطوات الإلزامية تمت':'')+'</small>'+
+  '<div class="ops-tl">'+(c.steps||[]).map((s,i)=>'<div class="ops-st'+(s.done?' done':'')+'"><label><input type="checkbox" '+(s.done?'checked':'')+' onchange="opsTick(\''+c.id+'\','+i+',this.checked)"> <b>'+(i+1)+'. '+E(s.title)+'</b>'+(s.mandatory===false?' <em>(اختيارية)</em>':'')+'</label>'+
+  ((s.docs||[]).length?'<ul>'+s.docs.map((d,j)=>'<li><label><input type="checkbox" '+(d.ready?'checked':'')+' onchange="opsTickDoc(\''+c.id+'\','+i+','+j+',this.checked)"> '+E(d.name)+(d.copies?' ('+E(d.copies)+' نسخ)':'')+'</label></li>').join('')+'</ul>':'')+
+  '<small>'+(s.fee?'💰 '+E(s.fee)+' ':'')+(s.duration?'⏱ '+E(s.duration):'')+'</small></div>').join('')+'</div>'+(S.owner?'<button class="act btn-ghost btn-small" onclick="opsDel(\'cases\',\''+c.id+'\')">🗑 حذف</button>':'');}
+function vProc(){const q=S.q;let l=S.d.proc.filter(p=>!q||(p.name+p.authority+p.category).includes(q));
+  return '<div class="row-actions"><input class="ops-q" placeholder="بحث…" value="'+E(q)+'" oninput="opsQ(this.value)">'+(S.owner?'<button class="act btn-primary" onclick="opsEditProc()">➕ إجراء جديد</button>'+(S.d.proc.length?'':'<button class="act btn-ghost" onclick="opsSeed()">تحميل إجراءات مبدئية</button>'):'')+'</div>'+
+  (l.map(p=>'<details class="ops-item"><summary><b>'+E(p.name)+'</b> <small>'+E(p.authority)+'</small></summary><p>'+E(p.desc)+'</p><ol>'+(p.steps||[]).map(s=>'<li>'+E(s.title)+((s.docs||[]).length?'<br><small>📄 '+s.docs.map(d=>E(d.name)+(d.copies?' ×'+E(d.copies):'')).join('، ')+'</small>':'')+(s.fee?'<br><small>💰 '+E(s.fee)+'</small>':'')+(s.duration?' <small>⏱ '+E(s.duration)+'</small>':'')+'</li>').join('')+'</ol>'+
+  (p.notes?'<p><small>📝 '+E(p.notes)+'</small></p>':'')+(S.owner?'<div class="row-actions"><button class="act btn-ghost btn-small" onclick="opsEditProc(\''+p.id+'\')">✏️ تعديل</button><button class="act btn-ghost btn-small" onclick="opsDel(\'proc\',\''+p.id+'\',\''+E(p.name)+'\')">🗑</button></div>':'')+'</details>').join('')||'<p class="empty">لا توجد إجراءات</p>');}
+function vLoc(){const q=S.q,ft=S.ft;let l=S.d.loc.filter(x=>(!q||(x.name+x.area+x.governorate+x.address).includes(q))&&(!ft||x.type===ft));
+  return '<div class="row-actions"><input class="ops-q" placeholder="بحث باسم الجهة/المنطقة…" value="'+E(q)+'" oninput="opsQ(this.value)"><select onchange="opsFt(this.value)"><option value="">كل الأنواع</option>'+TYPES.map(t=>'<option'+(t===ft?' selected':'')+'>'+t+'</option>').join('')+'</select>'+(S.owner?'<button class="act btn-primary" onclick="opsEditLoc()">➕ جهة جديدة</button>':'')+'</div>'+
+  (l.map(x=>'<div class="ops-item"><b>'+E(x.name)+'</b> <em>'+E(x.type)+'</em><br><small>'+E(x.governorate)+' • '+E(x.area)+' • '+E(x.address)+'</small><br><small>'+(x.phone?'📞 '+E(x.phone)+' ':'')+(x.hours?'🕘 '+E(x.hours):'')+'</small>'+(x.notes?'<br><small>📝 '+E(x.notes)+'</small>':'')+
+  '<div class="row-actions"><a class="act btn-primary btn-small" target="_blank" rel="noopener" href="'+E(mapUrl(x))+'">🧭 الاتجاهات</a>'+(S.owner?'<button class="act btn-ghost btn-small" onclick="opsEditLoc(\''+x.id+'\')">✏️</button><button class="act btn-ghost btn-small" onclick="opsDel(\'loc\',\''+x.id+'\',\''+E(x.name)+'\')">🗑</button>':'')+'</div></div>').join('')||'<p class="empty">لا توجد جهات</p>');}
+function vMiss(){const l=S.d.miss.filter(m=>S.owner||m.employee===me()).sort((a,b)=>(a.date||'').localeCompare(b.date||''));
+  return '<div class="row-actions">'+(S.owner?'<button class="act btn-primary" onclick="opsEditMiss()">➕ مشوار جديد</button>':'')+'</div>'+
+  (l.map(m=>{const late=m.date&&m.date<today()&&!['مكتملة','ملغاة'].includes(m.status);return '<div class="ops-item'+(late?' late':'')+'"><b>'+E(m.title)+'</b> — '+E(m.client)+'<br><small>📅 '+E(m.date)+' '+E(m.time)+' • 👤 '+E(m.employee)+' • 📍 '+E(m.locName)+' • ⚡ '+E(m.priority)+'</small>'+(m.docs?'<br><small>📄 '+E(m.docs)+'</small>':'')+(m.notes?'<br><small>📝 '+E(m.notes)+'</small>':'')+
+  '<div class="row-actions"><select onchange="opsMissSt(\''+m.id+'\',this.value)">'+ST.map(s=>'<option'+(s===m.status?' selected':'')+'>'+s+'</option>').join('')+'</select>'+(S.owner?'<button class="act btn-ghost btn-small" onclick="opsEditMiss(\''+m.id+'\')">✏️</button><button class="act btn-ghost btn-small" onclick="opsDel(\'miss\',\''+m.id+'\',\''+E(m.title)+'\')">🗑</button>':'')+'</div></div>';}).join('')||'<p class="empty">لا توجد مشاوير</p>');}
+
+Object.assign(window,{
+  opsQ:v=>{S.q=v;draw();const i=document.querySelector('.ops-q');if(i){i.focus();i.setSelectionRange(v.length,v.length);}},
+  opsFt:v=>{S.ft=v;draw();}, opsBack:()=>{S.open=null;draw();}, opsOpenCase:id=>{S.open=id;draw();},
+  opsDel:(k,id,n)=>del(k,id,n),
+  opsTick:async(id,i,v)=>{const c=S.d.cases.find(x=>x.id===id);c.steps[i].done=v;await save('cases',{steps:c.steps},id);S.open=id;draw();},
+  opsTickDoc:async(id,i,j,v)=>{const c=S.d.cases.find(x=>x.id===id);c.steps[i].docs[j].ready=v;await save('cases',{steps:c.steps},id);S.open=id;draw();},
+  opsMissSt:async(id,v)=>{await save('miss',{status:v},id);},
+  opsNewCase:()=>{if(!S.d.proc.length){alert('أضف إجراءً أولاً من تاب الإجراءات');return;}
+    modal('فتح إجراء لشركة',[{k:'client',l:'اسم الشركة/العميل',req:1},{k:'procName',l:'الإجراء',t:'sel',o:S.d.proc.map(p=>p.name)}],{},async r=>{
+      const p=S.d.proc.find(x=>x.name===r.procName);await save('cases',{client:r.client,procName:p.name,procId:p.id,steps:(p.steps||[]).map(s=>({...s,done:false,docs:(s.docs||[]).map(d=>({...d,ready:false}))}))});});},
+  opsEditProc:id=>{const p=S.d.proc.find(x=>x.id===id)||{};modal(id?'تعديل إجراء':'إجراء جديد',[{k:'name',l:'اسم الإجراء',req:1},{k:'category',l:'التصنيف'},{k:'authority',l:'الجهة المسؤولة'},{k:'desc',l:'الوصف',t:'area',r:2},
+    {k:'stepsTxt',l:'الخطوات (سطر لكل خطوة)',t:'area',r:7,h:'الصيغة: العنوان | مستند:عدد نسخ، مستند:عدد | الرسوم | المدة | 1 إلزامي أو 0 اختياري'},{k:'notes',l:'ملاحظات عملية',t:'area',r:2}],
+    {...p,stepsTxt:stepsToText(p.steps)},async r=>{const steps=textToSteps(r.stepsTxt);delete r.stepsTxt;await save('proc',{...r,steps},id);});},
+  opsEditLoc:id=>{const x=S.d.loc.find(y=>y.id===id)||{};modal(id?'تعديل جهة':'جهة جديدة',[{k:'name',l:'اسم الجهة',req:1},{k:'type',l:'النوع',t:'sel',o:TYPES},{k:'governorate',l:'المحافظة'},{k:'area',l:'المنطقة'},{k:'address',l:'العنوان'},{k:'lat',l:'Latitude'},{k:'lng',l:'Longitude'},{k:'mapUrl',l:'رابط Google Maps (اختياري)'},{k:'phone',l:'الهاتف'},{k:'hours',l:'مواعيد العمل'},{k:'notes',l:'ملاحظات',t:'area',r:2}],x,r=>save('loc',r,id));},
+  opsEditMiss:id=>{const x=S.d.miss.find(y=>y.id===id)||{status:'جديدة',date:today()};modal(id?'تعديل مشوار':'مشوار جديد',[{k:'title',l:'المهمة/الإجراء',req:1},{k:'client',l:'الشركة/العميل'},{k:'employee',l:'إيميل الموظف'},{k:'locName',l:'الجهة',t:'sel',o:['',...S.d.loc.map(l=>l.name)]},{k:'date',l:'التاريخ',t:'date'},{k:'time',l:'الموعد',t:'time'},{k:'priority',l:'الأولوية',t:'sel',o:PR},{k:'status',l:'الحالة',t:'sel',o:ST},{k:'docs',l:'المستندات المطلوب اصطحابها',t:'area',r:2},{k:'notes',l:'تعليمات',t:'area',r:2}],x,r=>save('miss',r,id));},
+  opsSeed:async()=>{const L=[['فتح ملف ضريبي','مأمورية الضرائب'],['استخراج سجل تجاري','السجل التجاري'],['التسجيل في ضريبة القيمة المضافة','مأمورية الضرائب'],['تفعيل الفاتورة الإلكترونية','مصلحة الضرائب'],['فتح ملف تأميني','التأمينات الاجتماعية']];
+    for(const l of L)await col('opsProcedures').add({name:l[0],authority:l[1],desc:'',steps:[],notes:'أضف الخطوات والمستندات والرسوم الفعلية من زر تعديل',createdAt:Date.now(),createdBy:me()});await load();}
+});
+/* inject css + tab + panel */
+const css=document.createElement('style');css.textContent='.ops-tabs{display:flex;gap:6px;overflow-x:auto;margin-bottom:12px}.ops-tabs button{border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:8px 12px;font:inherit;white-space:nowrap;cursor:pointer}.ops-tabs .on{background:var(--bronze);color:#fff;border-color:var(--bronze)}.ops-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:14px}.ops-cards div{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;text-align:center;font-size:13px;color:var(--navy-dim)}.ops-cards b{display:block;font-size:26px;color:var(--navy)}.ops-cards .red b{color:var(--red)}.ops-item{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px;margin:8px 0}.ops-item.late{border-color:var(--red)}.ops-item summary{cursor:pointer}.ops-item em{font-size:11px;color:var(--bronze)}.ops-row{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--line)}.ops-bar{height:9px;background:var(--line);border-radius:9px;margin:8px 0;overflow:hidden}.ops-bar i{display:block;height:100%;background:var(--bronze)}.ops-st{border-inline-start:3px solid var(--line);padding:6px 12px;margin:10px 0}.ops-st.done{border-color:var(--bronze);opacity:.75}.ops-q{flex:1;min-width:140px;padding:8px;border:1px solid var(--line);border-radius:10px;font:inherit}.ops-ov{position:fixed;inset:0;background:rgba(13,27,42,.55);z-index:9999;display:grid;place-items:center;padding:12px}.ops-md{background:var(--panel);color:var(--navy);border-radius:14px;padding:16px;width:min(520px,100%);max-height:90vh;overflow:auto}.ops-md label{display:block;font-size:13px;margin:8px 0}.ops-md input,.ops-md select,.ops-md textarea{display:block;width:100%;box-sizing:border-box;padding:8px;margin-top:4px;border:1px solid var(--line);border-radius:8px;font:inherit;background:var(--paper);color:var(--navy)}.ops-md small{color:var(--navy-dim)}';
+document.head.appendChild(css);
+const nav=$('tabsNav'),setBtn=nav.querySelector('[data-tab="settings"]'),b=document.createElement('button');
+b.dataset.tab='ops';b.innerHTML='<span class="ic-wrap"><svg class="ic" viewBox="0 0 24 24"><path d="M3 7h18v13H3z"/><path d="M8 7V4h8v3M3 12h18"/></svg></span><span class="lbl">إجراءات المكتب</span>';
+nav.insertBefore(b,setBtn);
+const pn=document.createElement('div');pn.className='panel';pn.id='panel-ops';pn.innerHTML='<div id="opsRoot"></div>';$('panel-settings').parentNode.insertBefore(pn,$('panel-settings'));
+b.addEventListener('click',()=>setTimeout(window.opsOpen,0));
+})();
+
+</script>
 </body>
 </html>
