@@ -11145,7 +11145,8 @@ const nav=$('tabsNav'),setBtn=nav.querySelector('[data-tab="settings"]'),b=docum
 b.dataset.tab='ops';b.innerHTML='<span class="ic-wrap"><svg class="ic" viewBox="0 0 24 24"><path d="M3 7h18v13H3z"/><path d="M8 7V4h8v3M3 12h18"/></svg></span><span class="lbl">إجراءات المكتب</span>';
 nav.insertBefore(b,setBtn);
 const pn=document.createElement('div');pn.className='panel';pn.id='panel-ops';pn.innerHTML='<div id="opsRoot"></div>';$('panel-settings').parentNode.insertBefore(pn,$('panel-settings'));
-b.addEventListener('click',()=>setTimeout(window.opsOpen,0));
+const _at=window.activateTab;
+window.activateTab=function(t){const r=_at.apply(this,arguments);if(t==='ops'){try{window.opsOpen();}catch(e){$('opsRoot').innerHTML='<p class="empty">خطأ: '+E(e.message)+'</p>';}}return r;};
 })();
 
 </script>
