@@ -11055,7 +11055,8 @@ async function load(){
   if(!oid()){$('opsRoot').innerHTML='<p class="empty">جاري تحميل بيانات المكتب… أعد المحاولة بعد لحظات</p>';return;}
   try{const m=await col('members').doc(auth.currentUser.uid).get();S.owner=!!(m.exists&&m.data().role==='owner');}catch(e){}
   const map={proc:'opsProcedures',loc:'opsLocations',cases:'opsCases',miss:'opsMissions'};
-  await Promise.all(Object.keys(map).map(async k=>{const sn=await col(map[k]).get();S.d[k]=sn.docs.map(d=>({id:d.id,...d.data()}));}));
+  S.err=[];
+  await Promise.all(Object.keys(map).map(async k=>{try{const sn=await col(map[k]).get();S.d[k]=sn.docs.map(d=>({id:d.id,...d.data()}));}catch(e){S.d[k]=[];S.err.push(map[k]+': '+(e.code||e.message));}}));
   S.loaded=true;draw();
 }
 window.opsOpen=()=>{S.open=null;$('opsRoot').innerHTML='<p class="empty">جاري التحميل…</p>';load().catch(e=>$('opsRoot').innerHTML='<p class="empty">تعذّر التحميل: '+E(e.message)+'</p>');};
@@ -11086,7 +11087,7 @@ const prog=c=>{const st=c.steps||[],dn=st.filter(s=>s.done).length;return{n:st.l
 
 function draw(){
   const tabs=[['dash','📊 اللوحة'],['cases','🧭 المتابعة'],['miss','🚶 المشاوير'],['proc','📚 الإجراءات'],['loc','📍 الجهات']];
-  let h='<div class="ops-tabs">'+tabs.map(t=>'<button class="'+(S.tab===t[0]?'on':'')+'" data-ot="'+t[0]+'">'+t[1]+'</button>').join('')+'</div>';
+  let h='<div class="ops-item" style="font-size:12px">الصلاحية: <b>'+(S.owner?'صاحب مكتب (تعديل كامل)':'موظف (عرض وتحديث حالة فقط)')+'</b>'+(S.err&&S.err.length?'<br><span style="color:var(--red)">⚠️ تعذّر تحميل: '+E(S.err.join(' | '))+'<br>غالبًا قواعد Firestore لسه ما اتنشرتش.</span>':'')+'</div><div class="ops-tabs">'+tabs.map(t=>'<button class="'+(S.tab===t[0]?'on':'')+'" data-ot="'+t[0]+'">'+t[1]+'</button>').join('')+'</div>';
   h+=({dash:vDash,cases:vCases,miss:vMiss,proc:vProc,loc:vLoc})[S.tab]();
   $('opsRoot').innerHTML=h;
   $('opsRoot').querySelectorAll('[data-ot]').forEach(b=>b.onclick=()=>{S.tab=b.dataset.ot;S.open=null;S.q='';S.ft='';draw();});
