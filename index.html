@@ -1165,6 +1165,83 @@ a.sx-wa svg{width:26px;height:26px;flex:0 0 26px}a.sx-wa:active{transform:scale(
 #avModal button.av-opt{appearance:none;-webkit-appearance:none;border:3px solid transparent;border-radius:50%;padding:0;aspect-ratio:1;overflow:hidden;cursor:pointer;background:#e2e8f0;display:flex;align-items:center;justify-content:center;box-shadow:none}
 #avModal button.av-opt.on{border-color:#0EA5A4;box-shadow:0 0 0 3px rgba(14,165,164,.3)}
 #avModal .av-opt svg{width:100%;height:100%;display:block}#avModal .av-opt.ini span{font-size:30px;font-weight:900;color:#334155}
+/* ===== موديول الإجراءات والمشاوير الحكومية ===== */
+#panel-ops .op-hero{border-radius:20px;padding:18px 18px 16px;color:#fff;background:linear-gradient(135deg,#0D1B2A 0%,#0F766E 60%,#0EA5A4 100%);margin-bottom:12px;position:relative;overflow:hidden}
+#panel-ops .op-hero:after{content:"";position:absolute;left:-30px;top:-40px;width:150px;height:150px;border-radius:50%;background:rgba(255,255,255,.08)}
+#panel-ops .op-hero h2{margin:0 0 4px;font-size:19px;font-weight:900;color:#fff}
+#panel-ops .op-hero p{margin:0;font-size:12.5px;opacity:.85;line-height:1.7;color:#fff}
+.op-tabs{display:flex;gap:7px;overflow-x:auto;padding:2px 2px 10px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.op-tabs::-webkit-scrollbar{display:none}
+.op-tab{flex:none;appearance:none;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;padding:8px 14px;font:inherit;font-size:13px;font-weight:800;cursor:pointer;display:flex;align-items:center;gap:6px;white-space:nowrap}
+.op-tab.on{background:linear-gradient(135deg,#0F766E,#0EA5A4);color:#fff;border-color:transparent;box-shadow:0 6px 14px rgba(14,165,164,.3)}
+.op-tab i{font-style:normal;background:#ef4444;color:#fff;border-radius:999px;font-size:11px;padding:1px 6px;margin-inline-start:2px}
+.op-bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 12px}
+.op-bar input,.op-bar select{flex:1 1 140px;min-width:0;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:inherit;font-size:14px}
+.op-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:14px}
+.op-stat{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px 12px;position:relative;overflow:hidden}
+.op-stat b{display:block;font-size:26px;font-weight:900;line-height:1.2}
+.op-stat span{font-size:12px;color:var(--navy-dim);font-weight:700}
+.op-stat:before{content:"";position:absolute;top:0;right:0;width:4px;height:100%;background:var(--c,#0EA5A4)}
+.op-card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:10px;cursor:pointer;transition:.15s}
+.op-card:hover{transform:translateY(-1px);box-shadow:0 8px 20px rgba(13,27,42,.08)}
+.op-card h4{margin:0 0 4px;font-size:15px;font-weight:900;color:var(--ink)}
+.op-row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:12.5px;color:var(--navy-dim);margin-top:5px}
+.op-chip{display:inline-flex;align-items:center;gap:4px;padding:2px 10px;border-radius:999px;font-size:11.5px;font-weight:800;color:#fff;background:var(--c,#64748b)}
+.op-chip.soft{background:color-mix(in srgb,var(--c,#64748b) 14%,transparent);color:var(--c,#64748b)}
+.op-prog{height:9px;background:var(--line);border-radius:99px;overflow:hidden;margin:8px 0 4px}
+.op-prog i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#0F766E,#34d399);transition:width .3s}
+.op-empty{text-align:center;color:var(--navy-dim);padding:34px 10px;font-size:14px;line-height:1.9}
+.op-sec{font-size:15px;font-weight:900;margin:18px 0 10px;display:flex;align-items:center;gap:8px;color:var(--ink)}
+.op-sec:before{content:"";width:4px;height:16px;border-radius:4px;background:#0EA5A4}
+.op-ov{position:fixed;inset:0;z-index:99990;background:rgba(8,15,26,.62);display:flex;align-items:flex-end;justify-content:center;backdrop-filter:blur(2px)}
+.op-md{background:var(--panel);color:var(--ink);width:100%;max-width:640px;max-height:94vh;overflow:auto;border-radius:22px 22px 0 0;padding:18px 16px 22px;animation:opUp .22s ease}
+@media(min-width:700px){.op-ov{align-items:center}.op-md{border-radius:22px}.op-md.wide{max-width:820px}}
+@keyframes opUp{from{transform:translateY(30px);opacity:0}to{transform:none;opacity:1}}
+.op-mh{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.op-mh h3{margin:0;font-size:17px;font-weight:900}
+.op-x{appearance:none;border:none;background:var(--line);color:var(--ink);width:34px;height:34px;border-radius:50%;font-size:18px;cursor:pointer;flex:none}
+.op-form{display:flex;flex-wrap:wrap;gap:10px}
+.op-f{display:flex;flex-direction:column;gap:4px;flex:1 1 100%;font-size:12.5px;font-weight:800;color:var(--navy-dim)}
+.op-f.half{flex:1 1 calc(50% - 6px)}
+.op-f input,.op-f select,.op-f textarea{width:100%;box-sizing:border-box;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font:inherit;font-size:14px;font-weight:500}
+.op-f textarea{resize:vertical}
+.op-acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.op-acts .act{flex:1 1 auto}
+.op-btn-red{background:#fee2e2!important;color:#b91c1c!important}
+.op-tl{position:relative;margin:6px 0;padding-right:0}
+.op-st{position:relative;padding:0 38px 16px 0}
+.op-st:before{content:"";position:absolute;right:13px;top:28px;bottom:0;width:2px;background:var(--line)}
+.op-st:last-child:before{display:none}
+.op-dot{position:absolute;right:0;top:0;width:28px;height:28px;border-radius:50%;background:var(--line);color:var(--ink);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:900;cursor:default}
+.op-st.done .op-dot{background:#16a34a;color:#fff}
+.op-stb{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:11px 12px}
+.op-stb h5{margin:0 0 3px;font-size:14.5px;font-weight:900}
+.op-stb p{margin:3px 0;font-size:13px;line-height:1.8;color:var(--navy-dim)}
+.op-ck{display:flex;align-items:flex-start;gap:8px;padding:5px 0;font-size:13.5px;cursor:pointer}
+.op-ck input{width:19px;height:19px;margin:1px 0 0;flex:none;accent-color:#0EA5A4}
+.op-ck.on span{text-decoration:line-through;opacity:.55}
+.op-link{color:#0F766E;font-weight:800;text-decoration:none;font-size:13px}
+.op-mapwrap{display:grid;grid-template-columns:1fr;gap:12px}
+@media(min-width:900px){.op-mapwrap{grid-template-columns:340px 1fr}.op-mapwrap .op-list{max-height:560px;overflow:auto}}
+#opMap{height:340px;border-radius:16px;border:1px solid var(--line);overflow:hidden;z-index:1}
+@media(min-width:900px){#opMap{height:560px}}
+.op-pin{width:30px;height:30px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);display:flex;align-items:center;justify-content:center;border:2px solid #fff;box-shadow:0 3px 8px rgba(0,0,0,.35)}
+.op-pin span{transform:rotate(45deg);font-size:14px}
+.op-bars{display:flex;flex-direction:column;gap:8px}
+.op-bar1{display:flex;align-items:center;gap:8px;font-size:13px}
+.op-bar1 em{flex:none;width:34%;font-style:normal;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.op-bar1 u{flex:1;height:10px;background:var(--line);border-radius:99px;overflow:hidden;text-decoration:none}
+.op-bar1 u i{display:block;height:100%;background:linear-gradient(90deg,#0F766E,#0EA5A4);border-radius:99px}
+.op-bar1 b{flex:none;min-width:28px;text-align:left}
+.op-stepedit{border:1px solid var(--line);border-radius:14px;padding:10px;margin-bottom:10px;background:var(--paper)}
+.op-stepedit>header{display:flex;align-items:center;gap:6px;margin-bottom:8px;font-weight:900;font-size:13.5px}
+.op-stepedit>header span{flex:1}
+.op-mini{appearance:none;border:none;background:var(--line);color:var(--ink);border-radius:9px;width:30px;height:30px;cursor:pointer;font-size:14px}
+.op-imgv{max-width:100%;max-height:70vh;border-radius:12px;display:block;margin:0 auto}
+.op-pick{background:#fef3c7;color:#92400e;border-radius:12px;padding:10px 12px;font-size:13px;font-weight:800;margin-bottom:8px}
+
+nav.tabs button[data-tab=ops]{--c1:#f59e0b;--c2:#ea580c}
+
 .wa-col{display:flex;flex-direction:column;min-width:0;max-width:100%}
 .wa-r{align-items:flex-end;gap:6px}.wa-r.hasrx{margin-bottom:10px}
 .wa-b{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
@@ -1546,6 +1623,7 @@ a.sx-wa svg{width:26px;height:26px;flex:0 0 26px}a.sx-wa:active{transform:scale(
     <button data-tab="chat"><span class="ic-wrap"><svg class="ic" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.4A8 8 0 1 1 21 12z"/></svg></span><span class="lbl">الشات <span id="chatUnreadDot" style="display:none;"></span></span></button>
     <button data-tab="owner" id="ownerTabBtn" style="display:none;"><span class="ic-wrap"><svg class="ic" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg></span><span class="lbl">لوحة صاحب المكتب</span></button>
     <button data-tab="ownerclients" id="ownerClientsTabBtn" style="display:none;"><span class="ic-wrap"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M3 13h18"/></svg></span><span class="lbl">حساب عميل</span></button>
+    <button data-tab="ops"><span class="ic-wrap"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/><path d="M12 11v4M10 13h4"/></svg></span><span class="lbl">الإجراءات الحكومية</span></button>
     <button data-tab="settings"><span class="ic-wrap"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></span><span class="lbl">الإعدادات</span></button>
   </nav>
 </header>
@@ -1572,6 +1650,11 @@ a.sx-wa svg{width:26px;height:26px;flex:0 0 26px}a.sx-wa:active{transform:scale(
   </div>
 
   <!-- SETTINGS -->
+  <div class="panel" id="panel-ops">
+    <div class="op-hero"><h2>🏛️ الإجراءات والمشاوير الحكومية</h2><p>دليل المكتب الكامل: الجهات والخريطة، خطوات الإجراءات والمستندات المطلوبة، تأسيس الشركات، والمشاوير اليومية للموظفين.</p></div>
+    <div class="op-tabs" id="opTabs"></div>
+    <div id="opBody"></div>
+  </div>
   <div class="panel" id="panel-settings">
     <section id="subSection" style="display:none;">
       <h2>الاشتراك</h2>
@@ -4550,6 +4633,7 @@ function activateTab(tabName){
   if(tabName === 'owner') renderOwnerTab();
   if(tabName === 'ownerclients') renderOwnerClientsTab();
   if(tabName === 'settings'){ renderAccountSection(); paintSubSection(); }
+  if(tabName === 'ops') opOpen();
 }
 document.getElementById('tabsNav').addEventListener('click', (e)=>{
   const btn = e.target.closest('button[data-tab]');
@@ -6888,6 +6972,7 @@ function watchOwnRole(){
     if(officeChanged){
       watchOfficeClients();
       watchOfficePoas();
+      try{ opWatch(); }catch(_){}
     }
   };
   chatUnsubOwnRole = db.collection('users').doc(user.uid).onSnapshot(us=>{
@@ -7114,6 +7199,486 @@ function openChatThread(partnerUid, label){
       // arrives while it's open counts as read on their side too.
       renderChatMessagesBox();
     }, ()=>{});
+}
+
+/* ================= موديول الإجراءات والمشاوير الحكومية ================= */
+const OP_PLACE_TYPES={tax:['مأمورية ضرائب','🏛️','#0EA5A4'],reg:['سجل تجاري','📒','#7c3aed'],chamber:['غرفة تجارية','🏢','#d97706'],social:['تأمينات اجتماعية','🛡️','#2563eb'],labor:['مكتب عمل','👷','#ea580c'],gafi:['الهيئة العامة للاستثمار','💼','#0891b2'],notary:['الشهر العقاري','⚖️','#be185d'],bank:['بنك','🏦','#16a34a'],other:['جهة أخرى','📍','#64748b']};
+const OP_STATUS={new:['جديدة','#64748b'],todo:['لم تبدأ','#94a3b8'],doing:['جاري التنفيذ','#0EA5A4'],docs:['في انتظار مستندات','#d97706'],gov:['في انتظار جهة حكومية','#7c3aed'],done:['مكتملة','#16a34a'],paused:['متوقفة','#f59e0b'],cancel:['ملغاة','#dc2626']};
+const OP_PRIO={high:['عالية','#dc2626'],mid:['متوسطة','#d97706'],low:['عادية','#16a34a']};
+const OP_COMPANY_KINDS=['منشأة فردية','شركة شخص واحد','شركة ذات مسؤولية محدودة','شركة تضامن','شركة توصية بسيطة','شركة مساهمة'];
+const OP_SECS=[['today','اليوم','📅'],['missions','المشاوير','🚶'],['lib','الإجراءات','📚'],['cases','المتابعة','📊'],['map','الجهات والخريطة','🗺️'],['docs','المستندات','🗂️'],['dash','لوحة الإدارة','📈',1],['log','سجل التعديلات','🧾',1]];
+const OP={sec:'today',lib:'proc',oid:null,places:[],procs:[],cases:[],missions:[],docs:[],members:[],unsubs:[],map:null,markers:[],f:{},draft:null,pick:false,tm:0};
+const $o=id=>document.getElementById(id);
+const opEsc=s=>escapeHtml(s==null?'':String(s));
+function opCol(n){ return currentOfficeId?db.collection('offices').doc(currentOfficeId).collection(n):null; }
+function opOwner(){ return currentUserRole==='owner'; }
+function opMe(){ const u=auth.currentUser; return u?{uid:u.uid,email:u.email||''}:{uid:'',email:''}; }
+function opName(email){ return (typeof displayNameFromEmail==='function')?displayNameFromEmail(email||''):(email||''); }
+function opMemberName(uid){ const m=OP.members.find(x=>x.uid===uid); return m?opName(m.email):'—'; }
+function opToday(){ const d=new Date(); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
+function opFmtDate(ms){ if(!ms) return ''; const d=new Date(ms); return d.toLocaleDateString('ar-EG',{day:'numeric',month:'short',year:'numeric'}); }
+function opTs(v){ return v&&v.toMillis?v.toMillis():(typeof v==='number'?v:0); }
+function opLog(action,target){ try{ const c=opCol('oplogs'); if(!c) return; const m=opMe(); c.add({at:firebase.firestore.FieldValue.serverTimestamp(),uid:m.uid,email:m.email,action:action,target:target||''}).catch(()=>{}); }catch(_){} }
+function opErr(e){ console.error(e); alert('تعذّر تنفيذ العملية، حاول مرة أخرى.'); }
+function opMapsLink(o){ if(o.mapsUrl) return o.mapsUrl; if(o.lat!=null&&o.lat!==''&&o.lng!=null&&o.lng!=='') return 'https://www.google.com/maps/search/?api=1&query='+o.lat+','+o.lng; if(o.address||o.name) return 'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent((o.name||'')+' '+(o.address||'')); return ''; }
+function opDirLink(o){ if(o.lat!=null&&o.lat!==''&&o.lng!=null&&o.lng!=='') return 'https://www.google.com/maps/dir/?api=1&destination='+o.lat+','+o.lng; return opMapsLink(o); }
+
+/* ---------- الاشتراك في البيانات ---------- */
+function opStop(){ OP.unsubs.forEach(u=>{ try{u();}catch(_){} }); OP.unsubs=[]; }
+function opWatch(){
+  opStop(); OP.oid=currentOfficeId; if(!currentOfficeId) return;
+  [['opplaces','places'],['opprocs','procs'],['opcases','cases'],['opmissions','missions'],['opdocs','docs']].forEach(p=>{
+    OP.unsubs.push(opCol(p[0]).onSnapshot(s=>{ OP[p[1]]=s.docs.map(d=>Object.assign({id:d.id},d.data())); opRefresh(p[1]); },()=>{}));
+  });
+  opCol('members').where('status','==','active').get().then(s=>{ OP.members=s.docs.map(d=>({uid:d.id,email:d.data().email||'',role:d.data().role})); opRefresh('members'); }).catch(()=>{});
+}
+function opRefresh(){ clearTimeout(OP.tm); OP.tm=setTimeout(()=>{ opDot(); const p=$o('panel-ops'); if(p&&p.classList.contains('active')&&!OP.noRender) opRenderSec(); },80); }
+function opDot(){
+  const me=opMe().uid, t=opToday();
+  const n=OP.missions.filter(m=>(opOwner()||m.assigneeUid===me)&&!['done','cancel'].includes(m.status)&&m.date&&m.date<=t).length;
+  const l=document.querySelector('#tabsNav button[data-tab="ops"] .lbl'); if(!l) return;
+  let b=l.querySelector('.op-nbadge'); if(!n){ if(b) b.remove(); return; }
+  if(!b){ b=document.createElement('span'); b.className='op-nbadge'; b.style.cssText='background:#ef4444;color:#fff;border-radius:99px;font-size:10px;padding:1px 6px;margin-inline-start:4px'; l.appendChild(b); }
+  b.textContent=n;
+}
+function opOpen(){
+  if(OP.oid!==currentOfficeId) opWatch();
+  const own=opOwner();
+  if((OP.sec==='dash'||OP.sec==='log')&&!own) OP.sec='today';
+  $o('opTabs').innerHTML=OP_SECS.filter(s=>!s[3]||own).map(s=>'<button type="button" class="op-tab'+(OP.sec===s[0]?' on':'')+'" onclick="opGo(\''+s[0]+'\')">'+s[2]+' '+s[1]+'</button>').join('');
+  opRenderSec();
+}
+function opGo(s){ OP.sec=s; OP.f={}; opOpen(); }
+
+/* ---------- نوافذ ونماذج ---------- */
+function opModal(html,wide,keep){ const old=$o('opModal'); const top=(keep&&old&&old.firstChild)?old.firstChild.scrollTop:0; if(old) old.remove(); const w=document.createElement('div'); w.id='opModal'; w.className='op-ov'; w.innerHTML='<div class="op-md'+(wide?' wide':'')+'">'+html+'</div>'; document.body.appendChild(w); w.addEventListener('mousedown',e=>{ if(e.target===w) opModalClose(); }); document.body.style.overflow='hidden'; OP.noRender=true; if(top) w.firstChild.scrollTop=top; }
+function opModalClose(){ const w=$o('opModal'); if(w) w.remove(); const v=$o('opViewer'); if(v) v.remove(); document.body.style.overflow=''; OP.noRender=false; opRefresh(); }
+function opMh(t){ return '<div class="op-mh"><h3>'+t+'</h3><button type="button" class="op-x" onclick="opModalClose()">✕</button></div>'; }
+function opFormHtml(fields,v){
+  return '<div class="op-form">'+fields.map(f=>{
+    const val=v[f.k]==null?'':v[f.k]; let inp;
+    if(f.t==='textarea') inp='<textarea id="of_'+f.k+'" rows="'+(f.r||3)+'" placeholder="'+opEsc(f.ph||'')+'">'+opEsc(val)+'</textarea>';
+    else if(f.t==='select') inp='<select id="of_'+f.k+'">'+f.o.map(o=>'<option value="'+opEsc(o[0])+'"'+(String(o[0])===String(val)?' selected':'')+'>'+opEsc(o[1])+'</option>').join('')+'</select>';
+    else inp='<input id="of_'+f.k+'" type="'+(f.t||'text')+'" value="'+opEsc(val)+'" placeholder="'+opEsc(f.ph||'')+'"'+(f.list?' list="'+f.list+'"':'')+(f.dir?' dir="'+f.dir+'"':'')+(f.t==='number'?' inputmode="decimal" step="any"':'')+'>';
+    return '<label class="op-f'+(f.half?' half':'')+'"><span>'+opEsc(f.l)+'</span>'+inp+'</label>';
+  }).join('')+'</div>';
+}
+function opFormVals(fields){ const o={}; fields.forEach(f=>{ const e=$o('of_'+f.k); o[f.k]=e?(f.t==='number'?(e.value===''?'':Number(e.value)):e.value.trim()):''; }); return o; }
+function opConfirm(msg){ return confirm(msg); }
+
+/* ---------- رفع الملفات ---------- */
+function opReadFile(f){
+  return new Promise((ok,no)=>{
+    if(/^image\//.test(f.type)){
+      const img=new Image(), u=URL.createObjectURL(f);
+      img.onload=()=>{ try{
+        let max=1400, q=.72, out='';
+        for(let i=0;i<4;i++){ const r=Math.min(1,max/Math.max(img.width,img.height)), c=document.createElement('canvas'); c.width=Math.round(img.width*r); c.height=Math.round(img.height*r); c.getContext('2d').drawImage(img,0,0,c.width,c.height); out=c.toDataURL('image/jpeg',q); if(out.length<880000) break; max=Math.round(max*.75); q=Math.max(.5,q-.08); }
+        URL.revokeObjectURL(u); if(out.length>=950000) no(new Error('big')); else ok({data:out,mime:'image/jpeg'});
+      }catch(e){ no(e); } };
+      img.onerror=()=>no(new Error('img')); img.src=u;
+    } else {
+      if(f.size>700*1024) return no(new Error('big'));
+      const r=new FileReader(); r.onload=()=>ok({data:r.result,mime:f.type||'application/octet-stream'}); r.onerror=()=>no(new Error('read')); r.readAsDataURL(f);
+    }
+  });
+}
+function opUpload(link){
+  const i=document.createElement('input'); i.type='file'; i.accept='image/*,.pdf,.doc,.docx'; if(/Android|iPhone/i.test(navigator.userAgent)) i.accept='image/*,.pdf,.doc,.docx';
+  i.onchange=async()=>{
+    const f=i.files[0]; if(!f) return;
+    try{
+      const r=await opReadFile(f), m=opMe(), ref=opCol('opdocs').doc(), b=db.batch();
+      b.set(ref,Object.assign({name:f.name,mime:r.mime,size:Math.round(r.data.length*0.75),by:m.uid,byEmail:m.email,at:firebase.firestore.FieldValue.serverTimestamp()},link||{}));
+      b.set(ref.collection('blob').doc('data'),{data:r.data});
+      await b.commit(); opLog('رفع مستند',f.name); if(typeof opAfterUpload==='function') opAfterUpload();
+    }catch(e){ if(e&&e.message==='big') alert('الملف كبير. صوّره كصورة أو قلّل حجمه (الحد الأقصى حوالي 700 ك.ب للـ PDF وWord).'); else opErr(e); }
+  };
+  i.click();
+}
+async function opDocOpen(id){
+  try{
+    const s=await opCol('opdocs').doc(id).collection('blob').doc('data').get(); const d=OP.docs.find(x=>x.id===id)||{};
+    if(!s.exists){ alert('الملف غير متاح.'); return; }
+    const data=s.data().data;
+    if(/^data:image\//.test(data)){
+      const v=document.createElement('div'); v.id='opViewer'; v.className='op-ov'; v.style.zIndex=99999; v.style.alignItems='center';
+      v.innerHTML='<div class="op-md wide" style="border-radius:22px"><div class="op-mh"><h3>'+opEsc(d.name||'')+'</h3><button class="op-x" type="button" onclick="document.getElementById(\'opViewer\').remove()">✕</button></div><img class="op-imgv" src="'+data+'"><div class="op-acts"><button class="act btn-primary" type="button" onclick="opDocSave(\''+id+'\')">تحميل</button></div></div>';
+      document.body.appendChild(v); v.addEventListener('mousedown',e=>{ if(e.target===v) v.remove(); });
+    } else opDocSave(id,data);
+  }catch(e){ opErr(e); }
+}
+async function opDocSave(id,data){
+  try{ if(!data){ const s=await opCol('opdocs').doc(id).collection('blob').doc('data').get(); data=s.data().data; }
+    const d=OP.docs.find(x=>x.id===id)||{}, blob=await (await fetch(data)).blob(), a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=d.name||'file'; document.body.appendChild(a); a.click(); setTimeout(()=>{ URL.revokeObjectURL(a.href); a.remove(); },1500);
+  }catch(e){ opErr(e); }
+}
+async function opDocDel(id){
+  if(!opOwner()||!opConfirm('حذف هذا المستند؟')) return;
+  try{ const d=OP.docs.find(x=>x.id===id)||{}; const r=opCol('opdocs').doc(id), b=db.batch(); b.delete(r.collection('blob').doc('data')); b.delete(r); await b.commit(); opLog('حذف مستند',d.name||''); }catch(e){ opErr(e); }
+}
+function opDocList(filter,withUpload,link){
+  const l=OP.docs.filter(filter).sort((a,b)=>opTs(b.at)-opTs(a.at));
+  return (l.length?l.map(d=>'<div class="op-card" style="cursor:default"><div style="display:flex;gap:8px;align-items:center"><span style="font-size:22px">'+(/image/.test(d.mime)?'🖼️':/pdf/.test(d.mime)?'📕':'📄')+'</span><div style="flex:1;min-width:0"><b style="font-size:13.5px;word-break:break-all">'+opEsc(d.name)+'</b><div class="op-row">'+opEsc(opName(d.byEmail))+' · '+opFmtDate(opTs(d.at))+(d.clientName?' · '+opEsc(d.clientName):'')+'</div></div><button class="act btn-ghost btn-small" type="button" onclick="opDocOpen(\''+d.id+'\')">عرض</button>'+(opOwner()?'<button class="act btn-small op-btn-red" type="button" onclick="opDocDel(\''+d.id+'\')">🗑</button>':'')+'</div></div>').join(''):'<div class="op-empty" style="padding:14px">لا توجد مستندات</div>')
+   +(withUpload?'<button class="act btn-ghost" type="button" onclick=\'opUpload('+JSON.stringify(link||{}).replace(/'/g,"&#39;")+')\'>📎 رفع مستند أو صورة</button>':'');
+}
+
+/* ---------- مكتبة الإجراءات وتأسيس الشركات ---------- */
+function opStepNew(){ return {id:uid(),title:'',desc:'',entity:'',address:'',mapsUrl:'',docs:[],fees:'',duration:'',notes:'',mandatory:true}; }
+function opDocsToText(a){ return (a||[]).map(d=>d.n+(d.c>1?' | '+d.c:'')).join('\n'); }
+function opTextToDocs(t){ return String(t||'').split('\n').map(x=>x.trim()).filter(Boolean).map(x=>{ const p=x.split('|'); return {n:p[0].trim(),c:Math.max(1,parseInt((p[1]||'1').replace(/[^\d]/g,''))||1)}; }); }
+function opFeesTotal(steps){ return (steps||[]).reduce((s,x)=>s+(Number(x.fees)||0),0); }
+function renderLib(){
+  const own=opOwner(), kind=OP.lib, q=(OP.f.q||'').trim().toLowerCase();
+  const list=OP.procs.filter(p=>(p.kind||'proc')===kind&&(!q||(p.name+' '+(p.entity||'')).toLowerCase().includes(q))).sort((a,b)=>(a.name||'').localeCompare(b.name||'','ar'));
+  let h='<div class="op-bar"><button type="button" class="op-tab'+(kind==='proc'?' on':'')+'" onclick="OP.lib=\'proc\';opRenderSec()">📚 الإجراءات الحكومية</button><button type="button" class="op-tab'+(kind==='company'?' on':'')+'" onclick="OP.lib=\'company\';opRenderSec()">🏭 تأسيس الشركات</button></div>';
+  h+='<div class="op-bar"><input id="opQ" placeholder="🔍 ابحث..." value="'+opEsc(OP.f.q||'')+'" oninput="OP.f.q=this.value;opLibList()">'+(own?'<button class="act btn-primary btn-small" type="button" onclick="opProcEdit(\'\',\''+kind+'\')">＋ إضافة '+(kind==='company'?'نوع شركة':'إجراء')+'</button>':'')+'</div><div id="opLibList"></div>';
+  if(own&&!OP.procs.length) h+='<div class="op-card" style="cursor:default;text-align:center"><b>ابدأ بنماذج جاهزة</b><p style="font-size:13px;color:var(--navy-dim);line-height:1.8">نحمّل لك قائمة مبدئية بأشهر الإجراءات وأنواع الشركات بخطوات ومستندات عامة، وتعدّلها بعد كده على حسب إجراءات مكتبك والرسوم الحالية.</p><button class="act btn-primary" type="button" onclick="opSeed()">تحميل النماذج الجاهزة</button></div>';
+  $o('opBody').innerHTML=h; opLibList();
+}
+function opLibList(){
+  const kind=OP.lib, q=(OP.f.q||'').trim().toLowerCase(), el=$o('opLibList'); if(!el) return;
+  const list=OP.procs.filter(p=>(p.kind||'proc')===kind&&(!q||(p.name+' '+(p.entity||'')).toLowerCase().includes(q))).sort((a,b)=>(a.name||'').localeCompare(b.name||'','ar'));
+  el.innerHTML=list.length?list.map(p=>{ const f=opFeesTotal(p.steps); return '<div class="op-card" onclick="opProcView(\''+p.id+'\')"><h4>'+(kind==='company'?'🏭 ':'📄 ')+opEsc(p.name)+'</h4><div class="op-row">'+(p.entity?'<span>🏛 '+opEsc(p.entity)+'</span>':'')+'<span>'+(p.steps||[]).length+' خطوات</span>'+(f?'<span>💰 '+f+' ج.م</span>':'')+'</div></div>'; }).join(''):'<div class="op-empty">لا توجد نتائج</div>';
+}
+function opProcView(id){
+  const p=OP.procs.find(x=>x.id===id); if(!p) return; const own=opOwner();
+  let h=opMh(opEsc(p.name));
+  if(p.desc) h+='<p style="font-size:13.5px;line-height:1.9;margin:0 0 8px">'+opEsc(p.desc)+'</p>';
+  h+='<div class="op-row" style="margin-bottom:10px">'+(p.entity?'<span class="op-chip soft" style="--c:#0F766E">🏛 '+opEsc(p.entity)+'</span>':'')+(opFeesTotal(p.steps)?'<span class="op-chip soft" style="--c:#d97706">💰 رسوم متوقعة: '+opFeesTotal(p.steps)+' ج.م</span>':'')+'</div>';
+  h+='<div class="op-tl">'+(p.steps||[]).map((s,i)=>opStepView(s,i)).join('')+'</div>';
+  if(p.links) h+='<div class="op-sec">روابط رسمية</div>'+p.links.split('\n').filter(Boolean).map(l=>'<div><a class="op-link" target="_blank" rel="noopener" href="'+opEsc(l.trim())+'">🔗 '+opEsc(l.trim())+'</a></div>').join('');
+  if(p.notes) h+='<div class="op-sec">ملاحظات عملية</div><p style="font-size:13.5px;line-height:1.9;margin:0">'+opEsc(p.notes)+'</p>';
+  h+='<div class="op-sec">ملفات ونماذج مرفقة</div>'+opDocList(d=>d.procId===id,own,{procId:id,clientName:''});
+  h+='<div class="op-acts"><button class="act btn-primary" type="button" onclick="opCaseNew(\''+id+'\')">▶ ابدأ متابعة لعميل</button>'+(own?'<button class="act btn-ghost" type="button" onclick="opProcEdit(\''+id+'\')">✏️ تعديل</button><button class="act btn-ghost" type="button" onclick="opProcDup(\''+id+'\')">⧉ نسخ</button><button class="act op-btn-red" type="button" onclick="opProcDel(\''+id+'\')">حذف</button>':'')+'</div>';
+  window.opAfterUpload=()=>{ if($o('opModal')&&OP.viewProc===id) opProcView(id); }; OP.viewProc=id;
+  opModal(h,true);
+}
+function opStepView(s,i,extra){
+  const link=(s.mapsUrl||s.address||s.entity)?opMapsLink({mapsUrl:s.mapsUrl,address:s.address,name:s.entity}):'';
+  return '<div class="op-st'+(s.done?' done':'')+'"><div class="op-dot">'+(s.done?'✓':(i+1))+'</div><div class="op-stb"><h5>'+opEsc(s.title)+(s.mandatory===false?' <span class="op-chip soft" style="--c:#64748b">اختيارية</span>':'')+'</h5>'
+   +(s.desc?'<p>'+opEsc(s.desc)+'</p>':'')+(s.entity?'<p>🏛 '+opEsc(s.entity)+(s.address?' — '+opEsc(s.address):'')+(link?' · <a class="op-link" target="_blank" rel="noopener" href="'+opEsc(link)+'">الموقع</a>':'')+'</p>':'')
+   +((extra&&extra.docs)||((s.docs||[]).length?'<p><b>المستندات:</b></p>'+s.docs.map(d=>'<div style="font-size:13px">• '+opEsc(d.n)+(d.c>1?' <span class="op-chip soft" style="--c:#0F766E">'+d.c+' نسخ</span>':'')+'</div>').join(''):''))
+   +'<div class="op-row">'+(s.fees!==''&&s.fees!=null?'<span>💰 '+opEsc(s.fees)+' ج.م</span>':'')+(s.duration?'<span>⏱ '+opEsc(s.duration)+'</span>':'')+'</div>'
+   +(s.notes?'<p style="color:#b45309">⚠️ '+opEsc(s.notes)+'</p>':'')+((extra&&extra.foot)||'')+'</div></div>';
+}
+/* محرر الإجراء */
+let OPE=null;
+function opProcEdit(id,kind){
+  const p=id?OP.procs.find(x=>x.id===id):null;
+  OPE=p?JSON.parse(JSON.stringify(p)):{kind:kind||OP.lib,name:'',desc:'',entity:'',links:'',notes:'',steps:[opStepNew()]};
+  if(!OPE.steps) OPE.steps=[];
+  OPE.id=id||''; opProcEditRender();
+}
+function opProcEditRender(){
+  const e=OPE, isC=e.kind==='company';
+  const dl='<datalist id="opPlaceNames">'+OP.places.map(p=>'<option value="'+opEsc(p.name)+'">').join('')+'</datalist>'+(isC?'<datalist id="opCk">'+OP_COMPANY_KINDS.map(k=>'<option value="'+k+'">').join('')+'</datalist>':'');
+  let h=opMh(e.id?'تعديل':'إضافة')+dl+'<div class="op-form">'
+   +'<label class="op-f"><span>'+(isC?'نوع الشركة':'اسم الإجراء')+'</span><input value="'+opEsc(e.name)+'" '+(isC?'list="opCk" ':'')+'oninput="OPE.name=this.value"></label>'
+   +'<label class="op-f"><span>وصف</span><textarea rows="2" oninput="OPE.desc=this.value">'+opEsc(e.desc)+'</textarea></label>'
+   +'<label class="op-f"><span>الجهة المسؤولة</span><input value="'+opEsc(e.entity)+'" list="opPlaceNames" oninput="OPE.entity=this.value"></label>'
+   +'<label class="op-f"><span>روابط رسمية (كل رابط في سطر)</span><textarea rows="2" dir="ltr" oninput="OPE.links=this.value">'+opEsc(e.links)+'</textarea></label>'
+   +'<label class="op-f"><span>ملاحظات عملية</span><textarea rows="2" oninput="OPE.notes=this.value">'+opEsc(e.notes)+'</textarea></label></div>'
+   +'<div class="op-sec">الخطوات / المراحل</div>'
+   +e.steps.map((s,i)=>'<div class="op-stepedit"><header><span>خطوة '+(i+1)+'</span><button class="op-mini" type="button" onclick="opStepMove('+i+',-1)">↑</button><button class="op-mini" type="button" onclick="opStepMove('+i+',1)">↓</button><button class="op-mini" type="button" onclick="opStepDel('+i+')">🗑</button></header><div class="op-form">'
+    +'<label class="op-f"><span>اسم الخطوة</span><input value="'+opEsc(s.title)+'" oninput="OPE.steps['+i+'].title=this.value"></label>'
+    +'<label class="op-f"><span>وصف تفصيلي</span><textarea rows="2" oninput="OPE.steps['+i+'].desc=this.value">'+opEsc(s.desc)+'</textarea></label>'
+    +'<label class="op-f half"><span>الجهة</span><input value="'+opEsc(s.entity)+'" list="opPlaceNames" oninput="OPE.steps['+i+'].entity=this.value"></label>'
+    +'<label class="op-f half"><span>العنوان</span><input value="'+opEsc(s.address)+'" oninput="OPE.steps['+i+'].address=this.value"></label>'
+    +'<label class="op-f"><span>رابط الموقع (Google Maps)</span><input dir="ltr" value="'+opEsc(s.mapsUrl)+'" oninput="OPE.steps['+i+'].mapsUrl=this.value"></label>'
+    +'<label class="op-f"><span>المستندات المطلوبة (سطر لكل مستند، وبعده | عدد النسخ)</span><textarea rows="3" placeholder="صورة البطاقة | 2" oninput="OPE.steps['+i+'].docs=opTextToDocs(this.value)">'+opEsc(opDocsToText(s.docs))+'</textarea></label>'
+    +'<label class="op-f half"><span>الرسوم (ج.م)</span><input inputmode="decimal" value="'+opEsc(s.fees)+'" oninput="OPE.steps['+i+'].fees=this.value"></label>'
+    +'<label class="op-f half"><span>المدة التقديرية</span><input value="'+opEsc(s.duration)+'" placeholder="مثال: يومين" oninput="OPE.steps['+i+'].duration=this.value"></label>'
+    +'<label class="op-f"><span>ملاحظات وتنبيهات</span><input value="'+opEsc(s.notes)+'" oninput="OPE.steps['+i+'].notes=this.value"></label>'
+    +'<label class="op-ck"><input type="checkbox" '+(s.mandatory!==false?'checked':'')+' onchange="OPE.steps['+i+'].mandatory=this.checked"><span>خطوة إلزامية</span></label></div></div>').join('')
+   +'<button class="act btn-ghost" type="button" onclick="OPE.steps.push(opStepNew());opProcEditRender()">＋ إضافة خطوة</button>'
+   +'<div class="op-acts"><button class="act btn-primary" type="button" onclick="opProcSave()">حفظ</button><button class="act btn-ghost" type="button" onclick="opModalClose()">إلغاء</button></div>';
+  const sc=document.querySelector('#opModal .op-md'); const top=sc?sc.scrollTop:0;
+  opModal(h,true); const n=document.querySelector('#opModal .op-md'); if(n) n.scrollTop=top;
+}
+function opStepMove(i,d){ const j=i+d, a=OPE.steps; if(j<0||j>=a.length) return; const t=a[i]; a[i]=a[j]; a[j]=t; opProcEditRender(); }
+function opStepDel(i){ if(OPE.steps.length>1&&!opConfirm('حذف هذه الخطوة؟')) return; OPE.steps.splice(i,1); opProcEditRender(); }
+async function opProcSave(){
+  const e=OPE; if(!e.name.trim()){ alert('اكتب الاسم أولًا.'); return; }
+  const steps=e.steps.filter(s=>s.title.trim()).map(s=>({id:s.id||uid(),title:s.title.trim(),desc:s.desc||'',entity:s.entity||'',address:s.address||'',mapsUrl:s.mapsUrl||'',docs:s.docs||[],fees:s.fees===''?'':(isNaN(Number(s.fees))?'':Number(s.fees)),duration:s.duration||'',notes:s.notes||'',mandatory:s.mandatory!==false}));
+  if(!steps.length){ alert('أضف خطوة واحدة على الأقل.'); return; }
+  const data={kind:e.kind||'proc',name:e.name.trim(),desc:e.desc||'',entity:e.entity||'',links:e.links||'',notes:e.notes||'',steps:steps,updatedAt:firebase.firestore.FieldValue.serverTimestamp(),updatedBy:opMe().email};
+  try{ if(e.id) await opCol('opprocs').doc(e.id).set(data,{merge:true}); else await opCol('opprocs').add(data); opLog(e.id?'تعديل إجراء':'إضافة إجراء',data.name); opModalClose(); }catch(x){ opErr(x); }
+}
+async function opProcDup(id){ const p=OP.procs.find(x=>x.id===id); if(!p) return; const d=JSON.parse(JSON.stringify(p)); delete d.id; d.name+=' (نسخة)'; d.updatedAt=firebase.firestore.FieldValue.serverTimestamp(); try{ await opCol('opprocs').add(d); opLog('نسخ إجراء',p.name); opModalClose(); }catch(e){ opErr(e); } }
+async function opProcDel(id){ const p=OP.procs.find(x=>x.id===id); if(!p||!opConfirm('حذف "'+p.name+'" نهائيًا؟ (المتابعات الجارية لن تتأثر)')) return; try{ await opCol('opprocs').doc(id).delete(); opLog('حذف إجراء',p.name); opModalClose(); }catch(e){ opErr(e); } }
+
+/* نماذج جاهزة */
+function opSeedData(){
+  const S=(t,e,docs,mand)=>({id:uid(),title:t,desc:'',entity:e||'',address:'',mapsUrl:'',docs:(docs||[]).map(d=>({n:d,c:1})),fees:'',duration:'',notes:'',mandatory:mand!==false});
+  const ID='صورة بطاقة الرقم القومي';
+  const co=(name,steps)=>({kind:'company',name:name,desc:'نموذج مبدئي — راجع الخطوات والمستندات والرسوم وعدّلها حسب الإجراءات الحالية.',entity:'الهيئة العامة للاستثمار / السجل التجاري',links:'',notes:'',steps:steps});
+  const base=[S('حجز الاسم التجاري','السجل التجاري / الهيئة العامة للاستثمار',[ID+' للمؤسسين','الاسم أو الأسماء المقترحة']),S('إعداد عقد التأسيس والنظام الأساسي','مكتب المحاسبة',['بيانات الشركاء','النشاط ورأس المال','عنوان المقر'])];
+  const tail=[S('استخراج السجل التجاري','مكتب السجل التجاري',['عقد التأسيس','عقد إيجار أو ملكية المقر',ID]),S('استخراج البطاقة الضريبية','مأمورية الضرائب المختصة',['السجل التجاري','عقد المقر',ID]),S('التسجيل في ضريبة القيمة المضافة','مأمورية الضرائب المختصة',['البطاقة الضريبية'],false),S('فتح الملف التأميني','مكتب التأمينات الاجتماعية',['السجل التجاري','البطاقة الضريبية']),S('تفعيل الفاتورة الإلكترونية / الإيصال الإلكتروني','مصلحة الضرائب (بوابة الفاتورة الإلكترونية)',['البطاقة الضريبية','التوقيع الإلكتروني'],false),S('الاشتراك في الغرفة التجارية','الغرفة التجارية',['السجل التجاري'],false)];
+  const proc=(name,entity,steps)=>({kind:'proc',name:name,desc:'نموذج مبدئي — عدّله حسب الإجراءات الحالية في مكتبك.',entity:entity,links:'',notes:'',steps:steps});
+  const list=[
+    co('منشأة فردية',[S('حجز الاسم التجاري','السجل التجاري',[ID,'الاسم المقترح'])].concat(tail)),
+    co('شركة شخص واحد',base.concat([S('إيداع رأس المال بالبنك','البنك',['شهادة إيداع رأس المال'])],tail)),
+    co('شركة ذات مسؤولية محدودة',base.concat([S('إيداع رأس المال بالبنك','البنك',['شهادة إيداع رأس المال']),S('توثيق العقد واعتماده','الهيئة العامة للاستثمار / الشهر العقاري',['العقد بعد المراجعة'])],tail)),
+    co('شركة تضامن',base.concat([S('توثيق العقد','الشهر العقاري',['العقد'])],tail)),
+    co('شركة توصية بسيطة',base.concat([S('توثيق العقد','الشهر العقاري',['العقد'])],tail)),
+    co('شركة مساهمة',base.concat([S('إيداع رأس المال بالبنك','البنك',['شهادة إيداع رأس المال']),S('الموافقات اللازمة وتقديم الطلب','الهيئة العامة للاستثمار',['النظام الأساسي','قائمة المؤسسين']),S('النشر في الجريدة الرسمية','الجهة المختصة',['إيصال سداد رسوم النشر'])],tail)),
+    proc('فتح ملف ضريبي','مصلحة الضرائب المصرية',[S('تجهيز المستندات','مكتب المحاسبة',['السجل التجاري',ID,'عقد المقر']),S('تقديم الطلب بالمأمورية','مأمورية الضرائب المختصة',[]),S('استلام البطاقة الضريبية','مأمورية الضرائب المختصة',[])]),
+    proc('استخراج بطاقة ضريبية','مأمورية الضرائب',[S('تقديم الطلب والمستندات','مأمورية الضرائب المختصة',['السجل التجاري',ID]),S('استلام البطاقة','مأمورية الضرائب المختصة',[])]),
+    proc('التسجيل في ضريبة القيمة المضافة','مصلحة الضرائب',[S('تقديم طلب التسجيل','مأمورية القيمة المضافة',['البطاقة الضريبية','السجل التجاري']),S('استلام شهادة التسجيل','مأمورية القيمة المضافة',[])]),
+    proc('تفعيل الفاتورة الإلكترونية','مصلحة الضرائب',[S('التسجيل على بوابة الفاتورة الإلكترونية','بوابة الفاتورة الإلكترونية',['البطاقة الضريبية']),S('ربط التوقيع الإلكتروني','مكتب المحاسبة',['التوقيع الإلكتروني']),S('التجربة وبدء الإصدار','مكتب المحاسبة',[])]),
+    proc('التسجيل في الإيصال الإلكتروني','مصلحة الضرائب',[S('التسجيل على بوابة الإيصال الإلكتروني','بوابة الإيصال الإلكتروني',['البطاقة الضريبية']),S('تفعيل نقطة البيع','مكتب المحاسبة',[])]),
+    proc('استخراج سجل تجاري','مكتب السجل التجاري',[S('تجهيز المستندات','مكتب المحاسبة',[ID,'عقد المقر','البطاقة الضريبية']),S('تقديم الطلب وسداد الرسوم','مكتب السجل التجاري',[]),S('استلام السجل','مكتب السجل التجاري',[])]),
+    proc('تجديد السجل التجاري','مكتب السجل التجاري',[S('تجهيز السجل القديم والمستندات','مكتب المحاسبة',['السجل القديم','البطاقة الضريبية']),S('سداد الرسوم والتجديد','مكتب السجل التجاري',[])]),
+    proc('تعديل بيانات الشركة','السجل التجاري / الهيئة العامة للاستثمار',[S('إعداد محضر أو عقد التعديل','مكتب المحاسبة',['السجل التجاري']),S('اعتماد التعديل','الجهة المختصة',[]),S('تحديث السجل والبطاقة الضريبية','السجل التجاري / الضرائب',[])]),
+    proc('تعديل النشاط','السجل التجاري / الضرائب',[S('تقديم طلب التعديل','السجل التجاري',['السجل التجاري','قرار التعديل']),S('تحديث البطاقة الضريبية','مأمورية الضرائب',[])]),
+    proc('تعديل المقر','السجل التجاري / الضرائب',[S('تجهيز عقد المقر الجديد','مكتب المحاسبة',['عقد المقر الجديد']),S('تحديث السجل التجاري','السجل التجاري',[]),S('تحديث البطاقة الضريبية والتأمينات','الضرائب / التأمينات',[])]),
+    proc('استخراج شهادة بيانات','الجهة المختصة',[S('تقديم الطلب وسداد الرسوم','الجهة المختصة',['طلب رسمي']),S('استلام الشهادة','الجهة المختصة',[])]),
+    proc('فتح ملف تأميني','هيئة التأمينات الاجتماعية',[S('تجهيز المستندات','مكتب المحاسبة',['السجل التجاري','البطاقة الضريبية']),S('تقديم الطلب بمكتب التأمينات','مكتب التأمينات الاجتماعية',[]),S('استلام رقم المنشأة','مكتب التأمينات الاجتماعية',[])]),
+    proc('إلغاء بطاقة استيرادية','الهيئة العامة للرقابة على الصادرات والواردات',[S('تقديم طلب الإلغاء','الجهة المختصة',['البطاقة الاستيرادية']),S('استلام ما يفيد الإلغاء','الجهة المختصة',[])]),
+    proc('إغلاق ملف ضريبي','مصلحة الضرائب',[S('تقديم الإقرارات الأخيرة','مأمورية الضرائب',[]),S('طلب إغلاق الملف والفحص','مأمورية الضرائب',['شهادة شطب السجل']),S('استلام ما يفيد الإغلاق','مأمورية الضرائب',[])]),
+    proc('تصفية شركة','الهيئة العامة للاستثمار / السجل التجاري',[S('قرار التصفية وتعيين المصفي','مكتب المحاسبة',['محضر قرار التصفية']),S('التصفية وسداد الالتزامات','مكتب المحاسبة',[]),S('شطب السجل التجاري','السجل التجاري',[])])
+  ];
+  return list;
+}
+async function opSeed(){
+  if(!opOwner()) return; try{ const b=db.batch(); opSeedData().forEach(p=>{ p.updatedAt=firebase.firestore.FieldValue.serverTimestamp(); b.set(opCol('opprocs').doc(),p); }); await b.commit(); opLog('تحميل نماذج جاهزة',''); }catch(e){ opErr(e); }
+}
+
+/* ---------- المشاوير اليومية ---------- */
+function opChip(txt,c,soft){ return '<span class="op-chip'+(soft?' soft':'')+'" style="--c:'+c+'">'+opEsc(txt)+'</span>'; }
+function opLate(m,t){ return m.date&&m.date<(t||opToday())&&!['done','cancel'].includes(m.status); }
+function opMCard(m){
+  const st=OP_STATUS[m.status]||OP_STATUS.new, pr=OP_PRIO[m.prio]||OP_PRIO.mid, late=opLate(m);
+  return '<div class="op-card" onclick="opMissionView(\''+m.id+'\')"'+(late?' style="border-color:#fca5a5"':'')+'><div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start"><h4>'+opEsc(m.procedureName||m.client||'مهمة')+'</h4>'+opChip(st[0],st[1])+'</div>'
+   +'<div class="op-row">'+(m.client?'<span>👤 '+opEsc(m.client)+'</span>':'')+(m.placeName?'<span>🏛 '+opEsc(m.placeName)+'</span>':'')+'</div>'
+   +'<div class="op-row"><span>📅 '+opEsc(m.date||'')+(m.time?' · '+opEsc(m.time):'')+'</span>'+(opOwner()?'<span>🧑‍💼 '+opEsc(opName(m.assigneeEmail))+'</span>':'')+opChip(pr[0],pr[1],1)+(late?opChip('متأخرة','#dc2626'):'')+'</div></div>';
+}
+function renderToday(){
+  const me=opMe().uid, own=opOwner(), t=opToday(), mine=OP.missions.filter(m=>own||m.assigneeUid===me);
+  const today=mine.filter(m=>m.date===t&&m.status!=='cancel').sort((a,b)=>(a.time||'').localeCompare(b.time||''));
+  const late=mine.filter(m=>opLate(m,t)).sort((a,b)=>a.date.localeCompare(b.date));
+  const doing=mine.filter(m=>m.status==='doing').length, cases=OP.cases.filter(c=>c.status==='active').length;
+  let h='<div class="op-stats"><div class="op-stat" style="--c:#0EA5A4"><b>'+today.length+'</b><span>'+(own?'مشاوير اليوم':'مهامي اليوم')+'</span></div><div class="op-stat" style="--c:#dc2626"><b>'+late.length+'</b><span>متأخرة</span></div><div class="op-stat" style="--c:#7c3aed"><b>'+doing+'</b><span>جاري تنفيذها</span></div><div class="op-stat" style="--c:#d97706"><b>'+cases+'</b><span>إجراءات جارية</span></div></div>';
+  if(own) h+='<div class="op-bar"><button class="act btn-primary" type="button" onclick="opMissionEdit(\'\')">＋ مهمة جديدة</button></div>';
+  if(late.length) h+='<div class="op-sec" style="color:#dc2626">⚠️ مهام متأخرة</div>'+late.map(opMCard).join('');
+  h+='<div class="op-sec">'+(own?'مشاوير اليوم':'جدول مهامي اليوم')+'</div>'+(today.length?today.map(opMCard).join(''):'<div class="op-empty">لا توجد مهام لليوم 🎉</div>');
+  $o('opBody').innerHTML=h;
+}
+function renderMissions(){
+  const own=opOwner(), me=opMe().uid, f=OP.f;
+  let l=OP.missions.filter(m=>own||m.assigneeUid===me);
+  if(f.st) l=l.filter(m=>m.status===f.st); if(f.emp) l=l.filter(m=>m.assigneeUid===f.emp); if(f.d) l=l.filter(m=>m.date===f.d);
+  if(f.q) l=l.filter(m=>((m.client||'')+' '+(m.procedureName||'')+' '+(m.placeName||'')).toLowerCase().includes(f.q.toLowerCase()));
+  l.sort((a,b)=>(b.date||'').localeCompare(a.date||'')||(a.time||'').localeCompare(b.time||''));
+  let h='<div class="op-bar"><input placeholder="🔍 بحث..." value="'+opEsc(f.q||'')+'" oninput="OP.f.q=this.value;opMissionsList()"><select onchange="OP.f.st=this.value;opMissionsList()"><option value="">كل الحالات</option>'+Object.keys(OP_STATUS).map(k=>'<option value="'+k+'"'+(f.st===k?' selected':'')+'>'+OP_STATUS[k][0]+'</option>').join('')+'</select>'
+   +(own?'<select onchange="OP.f.emp=this.value;opMissionsList()"><option value="">كل الموظفين</option>'+OP.members.map(m=>'<option value="'+m.uid+'"'+(f.emp===m.uid?' selected':'')+'>'+opEsc(opName(m.email))+'</option>').join('')+'</select>':'')
+   +'<input type="date" value="'+opEsc(f.d||'')+'" onchange="OP.f.d=this.value;opMissionsList()">'+(own?'<button class="act btn-primary btn-small" type="button" onclick="opMissionEdit(\'\')">＋ مهمة جديدة</button>':'')+'</div><div id="opMList"></div>';
+  $o('opBody').innerHTML=h; opMissionsList();
+}
+function opMissionsList(){
+  const own=opOwner(), me=opMe().uid, f=OP.f, el=$o('opMList'); if(!el) return;
+  let l=OP.missions.filter(m=>own||m.assigneeUid===me);
+  if(f.st) l=l.filter(m=>m.status===f.st); if(f.emp) l=l.filter(m=>m.assigneeUid===f.emp); if(f.d) l=l.filter(m=>m.date===f.d);
+  if(f.q) l=l.filter(m=>((m.client||'')+' '+(m.procedureName||'')+' '+(m.placeName||'')).toLowerCase().includes(f.q.toLowerCase()));
+  l.sort((a,b)=>(b.date||'').localeCompare(a.date||'')||(a.time||'').localeCompare(b.time||''));
+  el.innerHTML=l.length?l.map(opMCard).join(''):'<div class="op-empty">لا توجد مشاوير</div>';
+}
+function opMissionEdit(id){
+  if(!opOwner()) return; const m=id?OP.missions.find(x=>x.id===id):null;
+  const v=m?Object.assign({},m,{docsText:(m.docs||[]).join('\n')}):{date:opToday(),prio:'mid',assigneeUid:opMe().uid,docsText:''};
+  const F=[{k:'assigneeUid',l:'الموظف المسؤول',t:'select',o:OP.members.map(x=>[x.uid,opName(x.email)])},{k:'client',l:'اسم الشركة / العميل',t:'text'},{k:'procedureName',l:'نوع الإجراء',t:'text',list:'opProcNames'},
+    {k:'placeId',l:'الجهة المطلوب الذهاب إليها',t:'select',o:[['','— اختر —']].concat(OP.places.map(p=>[p.id,p.name]))},{k:'date',l:'التاريخ',t:'date',half:1},{k:'time',l:'الموعد',t:'time',half:1},
+    {k:'prio',l:'الأولوية',t:'select',o:Object.keys(OP_PRIO).map(k=>[k,OP_PRIO[k][0]])},{k:'docsText',l:'المستندات التي يجب اصطحابها (سطر لكل مستند)',t:'textarea',r:3},{k:'instructions',l:'تعليمات خاصة',t:'textarea',r:3}];
+  OP.mf=F;
+  opModal(opMh(id?'تعديل مهمة':'مهمة جديدة')+'<datalist id="opProcNames">'+OP.procs.map(p=>'<option value="'+opEsc(p.name)+'">').join('')+'</datalist>'+opFormHtml(F,v)+'<div class="op-acts"><button class="act btn-primary" type="button" onclick="opMissionSave(\''+(id||'')+'\')">حفظ</button><button class="act btn-ghost" type="button" onclick="opModalClose()">إلغاء</button></div>');
+}
+async function opMissionSave(id){
+  const v=opFormVals(OP.mf); if(!v.assigneeUid){ alert('اختر الموظف.'); return; } if(!v.client&&!v.procedureName){ alert('اكتب اسم العميل أو نوع الإجراء.'); return; } if(!v.date){ alert('حدد التاريخ.'); return; }
+  const pl=OP.places.find(p=>p.id===v.placeId)||{}, as=OP.members.find(x=>x.uid===v.assigneeUid)||{}, ts=firebase.firestore.FieldValue.serverTimestamp();
+  const data={assigneeUid:v.assigneeUid,assigneeEmail:as.email||'',client:v.client,procedureName:v.procedureName,placeId:v.placeId||'',placeName:pl.name||'',lat:pl.lat==null?'':pl.lat,lng:pl.lng==null?'':pl.lng,mapsUrl:pl.mapsUrl||'',placeAddress:pl.address||'',date:v.date,time:v.time,prio:v.prio,docs:v.docsText.split('\n').map(x=>x.trim()).filter(Boolean),instructions:v.instructions,updatedAt:ts};
+  try{
+    if(id){ const old=OP.missions.find(x=>x.id===id)||{}; if((old.docs||[]).join('|')!==data.docs.join('|')) data.docsChecked=[]; await opCol('opmissions').doc(id).update(data); }
+    else { const m=opMe(); Object.assign(data,{status:'new',docsChecked:[],notes:[],expenses:[],result:'',createdBy:m.uid,createdByEmail:m.email,createdAt:ts}); await opCol('opmissions').add(data); }
+    opLog(id?'تعديل مهمة':'إنشاء مهمة',(data.client||data.procedureName)+' → '+opName(data.assigneeEmail)); opModalClose();
+  }catch(e){ opErr(e); }
+}
+async function opMissionDel(id){ const m=OP.missions.find(x=>x.id===id); if(!m||!opOwner()||!opConfirm('حذف هذه المهمة؟')) return; try{ await opCol('opmissions').doc(id).delete(); opLog('حذف مهمة',m.client||m.procedureName||''); opModalClose(); }catch(e){ opErr(e); } }
+async function opMUpdate(id,obj){
+  const m=OP.missions.find(x=>x.id===id); if(!m) return;
+  try{ await opCol('opmissions').doc(id).update(Object.assign({updatedAt:firebase.firestore.FieldValue.serverTimestamp()},obj)); Object.keys(obj).forEach(k=>{ m[k]=obj[k]; }); opMissionView(id,true); }catch(e){ opErr(e); }
+}
+function opMissionView(id,keep){
+  const m=OP.missions.find(x=>x.id===id); if(!m) return; const own=opOwner(), st=OP_STATUS[m.status]||OP_STATUS.new, pr=OP_PRIO[m.prio]||OP_PRIO.mid;
+  const ck=m.docsChecked||[], ex=m.expenses||[], tot=ex.reduce((s,x)=>s+(Number(x.amt)||0),0), link=opMapsLink({mapsUrl:m.mapsUrl,lat:m.lat,lng:m.lng,name:m.placeName,address:m.placeAddress});
+  let h=opMh(opEsc(m.procedureName||m.client||'مهمة'));
+  h+='<div class="op-row" style="margin:0 0 8px">'+opChip(st[0],st[1])+opChip('أولوية '+pr[0],pr[1],1)+(opLate(m)?opChip('متأخرة','#dc2626'):'')+'</div>';
+  h+='<div style="font-size:14px;line-height:2">'+(m.client?'👤 <b>'+opEsc(m.client)+'</b><br>':'')+'🧑‍💼 '+opEsc(opName(m.assigneeEmail))+'<br>📅 '+opEsc(m.date||'')+(m.time?' · '+opEsc(m.time):'')+(m.placeName?'<br>🏛 '+opEsc(m.placeName)+(m.placeAddress?' — '+opEsc(m.placeAddress):''):'')+'</div>';
+  if(link) h+='<div class="op-acts" style="margin-top:8px"><a class="act btn-ghost" style="text-decoration:none;text-align:center" target="_blank" rel="noopener" href="'+opEsc(opDirLink({mapsUrl:m.mapsUrl,lat:m.lat,lng:m.lng,name:m.placeName,address:m.placeAddress}))+'">🧭 اتجاهات Google Maps</a><a class="act btn-ghost" style="text-decoration:none;text-align:center" target="_blank" rel="noopener" href="'+opEsc(link)+'">📍 فتح الموقع</a></div>';
+  if(m.instructions) h+='<div class="op-sec">تعليمات خاصة</div><p style="margin:0;font-size:13.5px;line-height:1.9;background:#fef3c7;color:#78350f;padding:10px;border-radius:12px">'+opEsc(m.instructions)+'</p>';
+  if((m.docs||[]).length) h+='<div class="op-sec">الأوراق المطلوبة ('+ck.filter(Boolean).length+'/'+m.docs.length+')</div>'+m.docs.map((d,i)=>'<label class="op-ck'+(ck[i]?' on':'')+'"><input type="checkbox" '+(ck[i]?'checked':'')+' onchange="opMDoc(\''+id+'\','+i+',this.checked)"><span>'+opEsc(d)+'</span></label>').join('');
+  h+='<div class="op-sec">حالة المهمة</div><div class="op-bar"><select onchange="opMStatus(\''+id+'\',this.value)">'+Object.keys(OP_STATUS).map(k=>'<option value="'+k+'"'+(m.status===k?' selected':'')+'>'+OP_STATUS[k][0]+'</option>').join('')+'</select>'+(['new','todo'].includes(m.status)?'<button class="act btn-primary btn-small" type="button" onclick="opMStatus(\''+id+'\',\'doing\')">▶ بدء التنفيذ</button>':'')+(m.status!=='done'?'<button class="act btn-small" style="background:#16a34a;color:#fff" type="button" onclick="opMFinish(\''+id+'\')">✔ إنهاء المهمة</button>':'')+'</div>';
+  h+='<div class="op-sec">نتيجة الزيارة</div><div class="op-form"><label class="op-f"><textarea id="opMRes" rows="2" placeholder="مثال: تم الاستلام / ناقص ورقة..." onblur="opMResult(\''+id+'\')">'+opEsc(m.result||'')+'</textarea></label></div>';
+  h+='<div class="op-sec">ملاحظات</div>'+((m.notes||[]).map(n=>'<div class="op-card" style="cursor:default;padding:9px 12px"><div style="font-size:13.5px">'+opEsc(n.t)+'</div><div class="op-row">'+opEsc(opName(n.by))+' · '+opFmtDate(n.at)+'</div></div>').join(''))+'<div class="op-bar"><input id="opMNote" placeholder="أضف ملاحظة..."><button class="act btn-ghost btn-small" type="button" onclick="opMNote(\''+id+'\')">إضافة</button></div>';
+  h+='<div class="op-sec">المصروفات'+(tot?' — '+tot+' ج.م':'')+'</div>'+ex.map(x=>'<div class="op-row" style="justify-content:space-between;color:var(--ink);font-size:13.5px"><span>'+opEsc(x.desc||'مصروف')+'</span><b>'+opEsc(x.amt)+' ج.م</b></div>').join('')+'<div class="op-bar"><input id="opMExD" placeholder="البيان"><input id="opMExA" type="number" inputmode="decimal" placeholder="المبلغ" style="flex:0 1 100px"><button class="act btn-ghost btn-small" type="button" onclick="opMExp(\''+id+'\')">إضافة</button></div>';
+  h+='<div class="op-sec">صور المستندات والإيصالات</div>'+opDocList(d=>d.missionId===id,true,{missionId:id,clientName:m.client||''});
+  if(own) h+='<div class="op-acts"><button class="act btn-ghost" type="button" onclick="opMissionEdit(\''+id+'\')">✏️ تعديل</button><button class="act op-btn-red" type="button" onclick="opMissionDel(\''+id+'\')">حذف</button></div>';
+  window.opAfterUpload=()=>{ if($o('opModal')&&OP.viewM===id) opMissionView(id,true); }; OP.viewM=id;
+  opModal(h,false,keep);
+}
+function opMDoc(id,i,v){ const m=OP.missions.find(x=>x.id===id), a=(m.docsChecked||[]).slice(); for(let k=0;k<(m.docs||[]).length;k++) a[k]=!!a[k]; a[i]=v; opMUpdate(id,{docsChecked:a}); }
+function opMStatus(id,s){ const o={status:s}; if(s==='doing') o.startedAt=Date.now(); if(s==='done') o.completedAt=Date.now(); opMUpdate(id,o); opLog('تغيير حالة مهمة',(OP.missions.find(x=>x.id===id)||{}).client+' → '+OP_STATUS[s][0]); }
+function opMResult(id){ const e=$o('opMRes'), m=OP.missions.find(x=>x.id===id); if(!e||!m||e.value.trim()===(m.result||'')) return; opCol('opmissions').doc(id).update({result:e.value.trim(),updatedAt:firebase.firestore.FieldValue.serverTimestamp()}).then(()=>{ m.result=e.value.trim(); }).catch(opErr); }
+function opMFinish(id){ const m=OP.missions.find(x=>x.id===id), e=$o('opMRes'); if(e&&e.value.trim()&&e.value.trim()!==(m.result||'')) m.result=e.value.trim(); if((m.docs||[]).length&&(m.docsChecked||[]).filter(Boolean).length<m.docs.length&&!opConfirm('فيه أوراق لسه مش متعلّم عليها. تنهي المهمة؟')) return; opMUpdate(id,{status:'done',completedAt:Date.now(),result:m.result||''}); opLog('إنهاء مهمة',m.client||m.procedureName||''); }
+function opMNote(id){ const e=$o('opMNote'); if(!e||!e.value.trim()) return; const m=OP.missions.find(x=>x.id===id); opMUpdate(id,{notes:(m.notes||[]).concat([{t:e.value.trim(),by:opMe().email,at:Date.now()}])}); }
+function opMExp(id){ const d=$o('opMExD').value.trim(), a=Number($o('opMExA').value); if(!a||a<=0){ alert('اكتب مبلغًا صحيحًا.'); return; } const m=OP.missions.find(x=>x.id===id); opMUpdate(id,{expenses:(m.expenses||[]).concat([{desc:d,amt:a,by:opMe().email,at:Date.now()}])}); }
+
+/* ---------- متابعة تقدم الإجراءات ---------- */
+function opCasePct(c){ const s=c.steps||[]; return s.length?Math.round(s.filter(x=>x.done).length/s.length*100):0; }
+function opCaseReady(c){ return (c.steps||[]).every(s=>s.done||s.mandatory===false); }
+function opCaseNew(procId){
+  const p=OP.procs.find(x=>x.id===procId); if(!p) return;
+  opModal(opMh('متابعة جديدة — '+opEsc(p.name))+'<div class="op-form"><label class="op-f"><span>اسم الشركة / العميل</span><input id="opCN" placeholder="اكتب اسم العميل"></label></div><div class="op-acts"><button class="act btn-primary" type="button" onclick="opCaseCreate(\''+procId+'\')">ابدأ المتابعة</button><button class="act btn-ghost" type="button" onclick="opModalClose()">إلغاء</button></div>');
+}
+async function opCaseCreate(procId){
+  const p=OP.procs.find(x=>x.id===procId), n=($o('opCN').value||'').trim(); if(!n){ alert('اكتب اسم العميل.'); return; }
+  const m=opMe(), steps=(p.steps||[]).map(s=>Object.assign({},s,{done:false,docsOk:[],note:'',doneBy:'',doneAt:0}));
+  try{ const r=await opCol('opcases').add({procId:procId,procName:p.name,kind:p.kind||'proc',clientName:n,steps:steps,status:'active',createdBy:m.uid,createdByEmail:m.email,createdAt:firebase.firestore.FieldValue.serverTimestamp(),createdMs:Date.now(),completedMs:0}); opLog('بدء متابعة',p.name+' — '+n); OP.sec='cases'; opOpen(); setTimeout(()=>opCaseView(r.id),250); }catch(e){ opErr(e); }
+}
+function renderCases(){
+  const f=OP.f; const l=OP.cases.filter(c=>(!f.st||c.status===f.st)&&(!f.q||((c.clientName||'')+' '+(c.procName||'')).toLowerCase().includes(f.q.toLowerCase()))).sort((a,b)=>(b.createdMs||0)-(a.createdMs||0));
+  $o('opBody').innerHTML='<div class="op-bar"><input placeholder="🔍 ابحث باسم العميل أو الإجراء" value="'+opEsc(f.q||'')+'" oninput="OP.f.q=this.value;renderCases()"><select onchange="OP.f.st=this.value;renderCases()"><option value="">كل الحالات</option><option value="active"'+(f.st==='active'?' selected':'')+'>جارية</option><option value="done"'+(f.st==='done'?' selected':'')+'>مكتملة</option><option value="stopped"'+(f.st==='stopped'?' selected':'')+'>متوقفة</option></select></div>'
+   +(l.length?l.map(c=>{ const p=opCasePct(c), st=c.status==='done'?['مكتملة','#16a34a']:c.status==='stopped'?['متوقفة','#f59e0b']:['جارية','#0EA5A4']; return '<div class="op-card" onclick="opCaseView(\''+c.id+'\')"><div style="display:flex;justify-content:space-between;gap:8px"><h4>'+(c.kind==='company'?'🏭 ':'📄 ')+opEsc(c.procName)+'</h4>'+opChip(st[0],st[1])+'</div><div class="op-row"><span>👤 '+opEsc(c.clientName)+'</span><span>'+(c.steps||[]).filter(s=>s.done).length+' من '+(c.steps||[]).length+' خطوات</span></div><div class="op-prog"><i style="width:'+p+'%"></i></div><div class="op-row"><b style="color:var(--ink)">'+p+'%</b><span>بدأت '+opFmtDate(c.createdMs)+'</span></div></div>'; }).join(''):'<div class="op-empty">لا توجد متابعات. ابدأ من تاب "الإجراءات" بالضغط على "ابدأ متابعة لعميل".</div>');
+}
+function opCaseView(id,keep){
+  const c=OP.cases.find(x=>x.id===id); if(!c) return; const own=opOwner(), pct=opCasePct(c), ready=opCaseReady(c), left=(c.steps||[]).filter(s=>!s.done&&s.mandatory!==false).length;
+  let h=opMh('📊 '+opEsc(c.procName)+' — '+opEsc(c.clientName));
+  h+='<div class="op-prog"><i style="width:'+pct+'%"></i></div><div class="op-row" style="justify-content:space-between;margin-bottom:10px"><b style="color:var(--ink);font-size:15px">'+pct+'% ('+(c.steps||[]).filter(s=>s.done).length+' من '+(c.steps||[]).length+' خطوات)</b><span>'+(c.status==='done'?'✅ مكتملة':left?'متبقي '+left+' خطوة إلزامية':'جاهزة للإنهاء')+'</span></div>';
+  h+='<div class="op-tl">'+(c.steps||[]).map((s,i)=>{
+    const ok=s.docsOk||[], docs=(s.docs||[]).length?'<p><b>المستندات:</b></p>'+s.docs.map((d,j)=>'<label class="op-ck'+(ok[j]?' on':'')+'"><input type="checkbox" '+(ok[j]?'checked':'')+' onchange="opCaseDoc(\''+id+'\','+i+','+j+',this.checked)"><span>'+opEsc(d.n)+(d.c>1?' ('+d.c+' نسخ)':'')+'</span></label>').join(''):'';
+    const foot='<div class="op-form" style="margin-top:6px"><label class="op-f"><input placeholder="ملاحظة على الخطوة..." value="'+opEsc(s.note||'')+'" onchange="opCaseNote(\''+id+'\','+i+',this.value)"></label></div>'
+      +(s.done?'<div class="op-row">✓ أنجزها '+opEsc(opName(s.doneBy))+' · '+opFmtDate(s.doneAt)+'</div>':'')
+      +'<div class="op-acts" style="margin-top:6px"><button class="act btn-small '+(s.done?'btn-ghost':'btn-primary')+'" type="button" onclick="opCaseStep(\''+id+'\','+i+')">'+(s.done?'↩ إلغاء الإنجاز':'✔ تمّت هذه الخطوة')+'</button><button class="act btn-ghost btn-small" type="button" onclick=\'opUpload({caseId:"'+id+'",stepIdx:'+i+',clientName:'+JSON.stringify(c.clientName||'').replace(/'/g,"&#39;")+'})\'>📎 إرفاق</button></div>'
+      +(OP.docs.filter(d=>d.caseId===id&&d.stepIdx===i).map(d=>'<div class="op-row"><a class="op-link" href="javascript:void(0)" onclick="opDocOpen(\''+d.id+'\')">📎 '+opEsc(d.name)+'</a></div>').join(''));
+    return opStepView(s,i,{docs:docs,foot:foot});
+  }).join('')+'</div>';
+  h+='<div class="op-acts">'+(c.status==='active'?'<button class="act" style="background:#16a34a;color:#fff'+(ready?'':';opacity:.45')+'" type="button" onclick="opCaseFinish(\''+id+'\')">✔ إنهاء الإجراء</button><button class="act btn-ghost" type="button" onclick="opCaseSet(\''+id+'\',\'stopped\')">⏸ إيقاف</button>':'<button class="act btn-primary" type="button" onclick="opCaseSet(\''+id+'\',\'active\')">▶ إعادة فتح</button>')+(own?'<button class="act op-btn-red" type="button" onclick="opCaseDel(\''+id+'\')">حذف</button>':'')+'</div>';
+  window.opAfterUpload=()=>{ if($o('opModal')&&OP.viewC===id) opCaseView(id,true); }; OP.viewC=id;
+  opModal(h,true,keep);
+}
+async function opCSave(id,obj){ const c=OP.cases.find(x=>x.id===id); if(!c) return; try{ await opCol('opcases').doc(id).update(Object.assign({updatedAt:firebase.firestore.FieldValue.serverTimestamp()},obj)); Object.assign(c,obj); opCaseView(id,true); }catch(e){ opErr(e); } }
+function opCaseDoc(id,i,j,v){ const c=OP.cases.find(x=>x.id===id), st=c.steps.map(s=>Object.assign({},s)); const ok=(st[i].docsOk||[]).slice(); for(let k=0;k<(st[i].docs||[]).length;k++) ok[k]=!!ok[k]; ok[j]=v; st[i].docsOk=ok; opCSave(id,{steps:st}); }
+function opCaseNote(id,i,v){ const c=OP.cases.find(x=>x.id===id), st=c.steps.map(s=>Object.assign({},s)); st[i].note=v.trim(); opCSave(id,{steps:st}); }
+function opCaseStep(id,i){ const c=OP.cases.find(x=>x.id===id), st=c.steps.map(s=>Object.assign({},s)), s=st[i];
+  if(!s.done){ const ok=s.docsOk||[]; if((s.docs||[]).length&&(s.docs||[]).some((d,j)=>!ok[j])&&!opConfirm('فيه مستندات لسه مش متعلّم عليها في الخطوة دي. تكمل؟')) return; s.done=true; s.doneBy=opMe().email; s.doneAt=Date.now(); opLog('إنجاز خطوة',c.procName+' — '+c.clientName+': '+s.title); }
+  else { s.done=false; s.doneBy=''; s.doneAt=0; }
+  opCSave(id,{steps:st}); }
+function opCaseFinish(id){ const c=OP.cases.find(x=>x.id===id); if(!opCaseReady(c)){ alert('لازم تخلّص كل الخطوات الإلزامية الأول.'); return; } opLog('إنهاء إجراء',c.procName+' — '+c.clientName); opCSave(id,{status:'done',completedMs:Date.now()}); }
+function opCaseSet(id,s){ opCSave(id,{status:s,completedMs:s==='active'?0:(OP.cases.find(x=>x.id===id).completedMs||0)}); }
+async function opCaseDel(id){ const c=OP.cases.find(x=>x.id===id); if(!c||!opOwner()||!opConfirm('حذف هذه المتابعة؟')) return; try{ await opCol('opcases').doc(id).delete(); opLog('حذف متابعة',c.procName+' — '+c.clientName); opModalClose(); }catch(e){ opErr(e); } }
+
+/* ---------- الجهات والخريطة ---------- */
+function opLoadLeaflet(){ return new Promise((ok,no)=>{ if(window.L) return ok(); const l=document.createElement('link'); l.rel='stylesheet'; l.href='https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css'; document.head.appendChild(l); const s=document.createElement('script'); s.src='https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js'; s.onload=ok; s.onerror=no; document.head.appendChild(s); }); }
+function opHasPos(p){ return typeof p.lat==='number'&&typeof p.lng==='number'&&isFinite(p.lat)&&isFinite(p.lng); }
+function opDist(a,b){ const R=6371,r=x=>x*Math.PI/180,dl=r(b.lat-a.lat),dg=r(b.lng-a.lng),x=Math.sin(dl/2)**2+Math.cos(r(a.lat))*Math.cos(r(b.lat))*Math.sin(dg/2)**2; return 2*R*Math.asin(Math.sqrt(x)); }
+function opPlacesFiltered(){ const f=OP.f; return OP.places.filter(p=>(!f.type||p.type===f.type)&&(!f.gov||p.gov===f.gov)&&(!f.q||((p.name||'')+' '+(p.area||'')+' '+(p.address||'')).toLowerCase().includes(f.q.toLowerCase()))).sort((a,b)=>(a.name||'').localeCompare(b.name||'','ar')); }
+function renderMapSec(){
+  const own=opOwner(), govs=Array.from(new Set(OP.places.map(p=>p.gov).filter(Boolean))).sort();
+  $o('opBody').innerHTML=(OP.pick?'<div class="op-pick">📍 اضغط على الخريطة لتحديد موقع الجهة <button class="act btn-small btn-ghost" type="button" onclick="opPickCancel()">إلغاء</button></div>':'')
+   +'<div class="op-bar"><input placeholder="🔍 ابحث باسم الجهة أو المنطقة" value="'+opEsc(OP.f.q||'')+'" oninput="OP.f.q=this.value;opMapUpdate()"><select onchange="OP.f.type=this.value;opMapUpdate()"><option value="">كل الأنواع</option>'+Object.keys(OP_PLACE_TYPES).map(k=>'<option value="'+k+'"'+(OP.f.type===k?' selected':'')+'>'+OP_PLACE_TYPES[k][1]+' '+OP_PLACE_TYPES[k][0]+'</option>').join('')+'</select><select onchange="OP.f.gov=this.value;opMapUpdate()"><option value="">كل المحافظات</option>'+govs.map(g=>'<option'+(OP.f.gov===g?' selected':'')+'>'+opEsc(g)+'</option>').join('')+'</select>'+(own?'<button class="act btn-primary btn-small" type="button" onclick="opPlaceEdit(\'\')">＋ جهة جديدة</button>':'')+'</div>'
+   +'<div class="op-mapwrap"><div class="op-list" id="opPList"></div><div id="opMap"></div></div>';
+  opMapUpdate(); opLoadLeaflet().then(opMapInit).catch(()=>{ const m=$o('opMap'); if(m) m.innerHTML='<div class="op-empty">تعذّر تحميل الخريطة الآن. قائمة الجهات متاحة وأزرار الاتجاهات تفتح Google Maps.</div>'; });
+}
+function opMapInit(){
+  const el=$o('opMap'); if(!el||!window.L) return;
+  if(OP.map){ try{ OP.view={c:OP.map.getCenter(),z:OP.map.getZoom()}; OP.map.remove(); }catch(_){} OP.map=null; }
+  const map=L.map(el,{zoomControl:true}).setView(OP.view?OP.view.c:[30.0444,31.2357],OP.view?OP.view.z:6); OP.map=map;
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'}).addTo(map);
+  map.on('click',e=>{ if(OP.pick&&OP.draft){ OP.draft.lat=Number(e.latlng.lat.toFixed(6)); OP.draft.lng=Number(e.latlng.lng.toFixed(6)); OP.pick=false; opPlaceForm(OP.draft); } });
+  OP.markers=[]; opMapMarkers(!OP.view); setTimeout(()=>{ try{ map.invalidateSize(); }catch(_){} },200);
+}
+function opMapMarkers(fit){
+  if(!OP.map||!window.L) return; OP.markers.forEach(m=>OP.map.removeLayer(m)); OP.markers=[]; const pts=[];
+  opPlacesFiltered().filter(opHasPos).forEach(p=>{ const t=OP_PLACE_TYPES[p.type]||OP_PLACE_TYPES.other;
+    const mk=L.marker([p.lat,p.lng],{icon:L.divIcon({className:'',html:'<div class="op-pin" style="background:'+t[2]+'"><span>'+t[1]+'</span></div>',iconSize:[30,30],iconAnchor:[15,30]})}).addTo(OP.map); mk.bindTooltip(p.name); mk.on('click',()=>opPlaceView(p.id)); OP.markers.push(mk); pts.push([p.lat,p.lng]); });
+  if(fit&&pts.length) try{ OP.map.fitBounds(pts,{padding:[30,30],maxZoom:14}); }catch(_){}
+}
+function opMapUpdate(){
+  const l=opPlacesFiltered(), el=$o('opPList'); if(!el) return;
+  el.innerHTML=l.length?l.map(p=>{ const t=OP_PLACE_TYPES[p.type]||OP_PLACE_TYPES.other; return '<div class="op-card" onclick="opPlaceFocus(\''+p.id+'\')"><div style="display:flex;gap:10px;align-items:center"><span class="op-pin" style="background:'+t[2]+';flex:none;width:34px;height:34px"><span>'+t[1]+'</span></span><div style="min-width:0;flex:1"><h4 style="margin:0">'+opEsc(p.name)+'</h4><div class="op-row" style="margin:2px 0 0">'+opEsc(t[0])+(p.gov?' · '+opEsc(p.gov):'')+(p.area?' · '+opEsc(p.area):'')+(opHasPos(p)?'':' · <span style="color:#d97706">بدون موقع</span>')+'</div></div></div></div>'; }).join(''):'<div class="op-empty">'+(OP.places.length?'لا توجد نتائج':'لم تُضف جهات بعد.'+(opOwner()?' اضغط "＋ جهة جديدة" لإضافة أول جهة.':''))+'</div>';
+  opMapMarkers(false);
+}
+function opPlaceFocus(id){ const p=OP.places.find(x=>x.id===id); if(p&&OP.map&&opHasPos(p)){ OP.map.setView([p.lat,p.lng],15); window.scrollTo({top:$o('opMap').getBoundingClientRect().top+window.scrollY-90,behavior:'smooth'}); } opPlaceView(id); }
+const OP_PF=[{k:'name',l:'اسم الجهة',t:'text'},{k:'type',l:'نوع الجهة',t:'select',o:Object.keys(OP_PLACE_TYPES).map(k=>[k,OP_PLACE_TYPES[k][0]])},{k:'gov',l:'المحافظة',t:'text',half:1},{k:'area',l:'المنطقة',t:'text',half:1},{k:'address',l:'العنوان التفصيلي',t:'text'},{k:'phone',l:'رقم الهاتف',t:'tel',half:1,dir:'ltr'},{k:'hours',l:'مواعيد العمل',t:'text',half:1,ph:'مثال: 8ص - 2م'},{k:'jurisdiction',l:'الاختصاص الجغرافي',t:'text'},{k:'services',l:'أنواع الخدمات التي تقدمها',t:'textarea',r:2},{k:'docsReq',l:'المستندات المطلوبة للخدمات',t:'textarea',r:3},{k:'fees',l:'الرسوم (إن توفرت)',t:'text'},{k:'notes',l:'ملاحظات الموظفين',t:'textarea',r:2},{k:'mapsUrl',l:'رابط Google Maps',t:'text',dir:'ltr'},{k:'lat',l:'خط العرض (Latitude)',t:'number',half:1,dir:'ltr'},{k:'lng',l:'خط الطول (Longitude)',t:'number',half:1,dir:'ltr'}];
+function opPlaceEdit(id){ if(!opOwner()) return; const p=id?OP.places.find(x=>x.id===id):null; OP.draft=p?Object.assign({},p):{type:'tax'}; OP.draft.id=id||''; opPlaceForm(OP.draft); }
+function opPlaceForm(v){
+  if(OP.sec!=='map'){ OP.sec='map'; opOpen(); }
+  opModal(opMh(v.id?'تعديل جهة':'جهة جديدة')+opFormHtml(OP_PF,v)+'<div class="op-acts"><button class="act btn-ghost btn-small" type="button" onclick="opPlaceGeo()">📡 موقعي الحالي</button><button class="act btn-ghost btn-small" type="button" onclick="opPlacePick()">🗺️ اختيار من الخريطة</button><button class="act btn-ghost btn-small" type="button" onclick="opPlaceParse()">🔗 استخراج من الرابط</button></div><div class="op-acts"><button class="act btn-primary" type="button" onclick="opPlaceSave()">حفظ</button><button class="act btn-ghost" type="button" onclick="opModalClose()">إلغاء</button></div>'+(v.id?'<div class="op-sec">صور وملفات توضيحية</div>'+opDocList(d=>d.placeId===v.id,true,{placeId:v.id}):''),true);
+  window.opAfterUpload=()=>{ if($o('opModal')&&OP.draft&&OP.draft.id) opPlaceForm(Object.assign(OP.draft,opFormVals(OP_PF))); };
+}
+function opPlaceGrab(){ const v=opFormVals(OP_PF); const id=OP.draft.id; OP.draft=Object.assign(OP.draft,v); OP.draft.id=id; }
+function opPlaceGeo(){ opPlaceGrab(); if(!navigator.geolocation){ alert('المتصفح لا يدعم تحديد الموقع.'); return; } navigator.geolocation.getCurrentPosition(p=>{ OP.draft.lat=Number(p.coords.latitude.toFixed(6)); OP.draft.lng=Number(p.coords.longitude.toFixed(6)); opPlaceForm(OP.draft); },()=>alert('لم نتمكن من تحديد موقعك. اسمح للموقع بالوصول لموقعك أو اختر من الخريطة.'),{enableHighAccuracy:true,timeout:15000}); }
+function opPlacePick(){ opPlaceGrab(); opModalClose(); OP.pick=true; renderMapSec(); window.scrollTo({top:0,behavior:'smooth'}); }
+function opPickCancel(){ OP.pick=false; opPlaceForm(OP.draft); }
+function opPlaceParse(){ opPlaceGrab(); const u=OP.draft.mapsUrl||''; let m=u.match(/@(-?\d+\.\d+),(-?\d+\.\d+)/)||u.match(/[?&](?:q|query|ll|destination|daddr)=(-?\d+\.\d+)[,+ ](-?\d+\.\d+)/)||u.match(/!3d(-?\d+\.\d+)!4d(-?\d+\.\d+)/); if(!m){ alert('مش قادرين نقرا الإحداثيات من الرابط ده (الروابط المختصرة لا تُقرأ). افتح الرابط في Google Maps وانسخ الرابط الطويل، أو استخدم "موقعي الحالي" أو "اختيار من الخريطة".'); return; } OP.draft.lat=Number(m[1]); OP.draft.lng=Number(m[2]); opPlaceForm(OP.draft); }
+async function opPlaceSave(){
+  const v=opFormVals(OP_PF); if(!v.name){ alert('اكتب اسم الجهة.'); return; }
+  if(v.lat!==''&&(v.lat<-90||v.lat>90)||v.lng!==''&&(v.lng<-180||v.lng>180)){ alert('الإحداثيات غير صحيحة.'); return; }
+  if((v.lat===''&&v.lng!=='')||(v.lng===''&&v.lat!=='')){ alert('أدخل خط العرض وخط الطول معًا.'); return; }
+  const id=OP.draft&&OP.draft.id; const data=Object.assign({},v,{updatedAt:firebase.firestore.FieldValue.serverTimestamp(),updatedBy:opMe().email}); data.lat=v.lat===''?'':v.lat; data.lng=v.lng===''?'':v.lng;
+  try{ if(id) await opCol('opplaces').doc(id).set(data,{merge:true}); else await opCol('opplaces').add(data); opLog(id?'تعديل جهة':'إضافة جهة',v.name); OP.draft=null; opModalClose(); }catch(e){ opErr(e); }
+}
+async function opPlaceDel(id){ const p=OP.places.find(x=>x.id===id); if(!p||!opOwner()||!opConfirm('حذف "'+p.name+'"؟')) return; try{ await opCol('opplaces').doc(id).delete(); opLog('حذف جهة',p.name); opModalClose(); }catch(e){ opErr(e); } }
+function opPlaceView(id){
+  const p=OP.places.find(x=>x.id===id); if(!p) return; const t=OP_PLACE_TYPES[p.type]||OP_PLACE_TYPES.other, own=opOwner();
+  const near=opHasPos(p)?OP.places.filter(x=>x.id!==id&&opHasPos(x)).map(x=>({p:x,d:opDist(p,x)})).filter(x=>x.d<=5).sort((a,b)=>a.d-b.d).slice(0,6):[];
+  const line=(i,l,v)=>v?'<div style="font-size:13.5px;line-height:1.9"><b>'+i+' '+l+':</b> '+opEsc(v)+'</div>':'';
+  let h=opMh(t[1]+' '+opEsc(p.name))+'<div class="op-row" style="margin:0 0 8px">'+opChip(t[0],t[2])+(p.gov?opChip(p.gov+(p.area?' — '+p.area:''),'#64748b',1):'')+'</div>'
+   +line('📍','العنوان',p.address)+(p.phone?'<div style="font-size:13.5px;line-height:1.9"><b>📞 الهاتف:</b> <a class="op-link" dir="ltr" href="tel:'+opEsc(p.phone)+'">'+opEsc(p.phone)+'</a></div>':'')+line('🕒','مواعيد العمل',p.hours)+line('🧭','الاختصاص الجغرافي',p.jurisdiction)+line('🧾','الخدمات',p.services)+line('📄','المستندات المطلوبة',p.docsReq)+line('💰','الرسوم',p.fees)+line('📝','ملاحظات',p.notes)
+   +'<div class="op-acts"><a class="act btn-primary" style="text-decoration:none;text-align:center" target="_blank" rel="noopener" href="'+opEsc(opDirLink(p))+'">🧭 اتجاهات Google Maps</a><a class="act btn-ghost" style="text-decoration:none;text-align:center" target="_blank" rel="noopener" href="'+opEsc(opMapsLink(p))+'">📍 فتح الموقع</a></div>';
+  if(near.length) h+='<div class="op-sec">أماكن قريبة (حتى 5 كم)</div>'+near.map(x=>'<div class="op-card" onclick="opPlaceView(\''+x.p.id+'\')" style="padding:10px 12px"><b style="font-size:13.5px">'+(OP_PLACE_TYPES[x.p.type]||OP_PLACE_TYPES.other)[1]+' '+opEsc(x.p.name)+'</b><div class="op-row">'+(x.d<1?Math.round(x.d*1000)+' م':x.d.toFixed(1)+' كم')+'</div></div>').join('');
+  h+='<div class="op-sec">صور وملفات</div>'+opDocList(d=>d.placeId===id,own,{placeId:id});
+  if(own) h+='<div class="op-acts"><button class="act btn-ghost" type="button" onclick="opPlaceEdit(\''+id+'\')">✏️ تعديل</button><button class="act op-btn-red" type="button" onclick="opPlaceDel(\''+id+'\')">حذف</button></div>';
+  window.opAfterUpload=()=>{ if($o('opModal')&&OP.viewP===id) opPlaceView(id); }; OP.viewP=id;
+  opModal(h,false,true);
+}
+
+/* ---------- المستندات ---------- */
+function renderDocs(){
+  const q=(OP.f.q||'').toLowerCase();
+  $o('opBody').innerHTML='<div class="op-bar"><input placeholder="🔍 ابحث باسم الملف أو العميل" value="'+opEsc(OP.f.q||'')+'" oninput="OP.f.q=this.value;opDocsList()"></div><div id="opDList"></div><button class="act btn-primary" type="button" onclick="opDocGeneral()">📎 رفع مستند</button>';
+  window.opAfterUpload=()=>{}; opDocsList();
+}
+function opDocsList(){ const q=(OP.f.q||'').toLowerCase(), el=$o('opDList'); if(!el) return; el.innerHTML=opDocList(d=>!q||((d.name||'')+' '+(d.clientName||'')).toLowerCase().includes(q),false); }
+function opDocGeneral(){ const c=prompt('اسم العميل أو الشركة (اختياري)')||''; opUpload({clientName:c.trim()}); }
+
+/* ---------- لوحة الإدارة ---------- */
+function opBars(rows,max){ max=max||Math.max(1,...rows.map(r=>r[1])); return rows.length?'<div class="op-bars">'+rows.map(r=>'<div class="op-bar1"><em>'+opEsc(r[0])+'</em><u><i style="width:'+Math.round(r[1]/max*100)+'%"></i></u><b>'+r[1]+'</b></div>').join('')+'</div>':'<div class="op-empty" style="padding:10px">لا توجد بيانات</div>'; }
+function opTop(map,n){ return Object.keys(map).map(k=>[k,map[k]]).sort((a,b)=>b[1]-a[1]).slice(0,n||6); }
+function renderDash(){
+  const t=opToday(), M=OP.missions, C=OP.cases, doneC=C.filter(c=>c.status==='done'&&c.completedMs&&c.createdMs);
+  const avg=doneC.length?(doneC.reduce((s,c)=>s+(c.completedMs-c.createdMs),0)/doneC.length/86400000):0;
+  const emp={}; M.forEach(m=>{ const n=opName(m.assigneeEmail)||'—'; const e=emp[n]||(emp[n]={all:0,done:0,late:0}); e.all++; if(m.status==='done') e.done++; if(opLate(m,t)) e.late++; });
+  const pl={}; M.forEach(m=>{ if(m.placeName) pl[m.placeName]=(pl[m.placeName]||0)+1; }); C.forEach(c=>(c.steps||[]).forEach(s=>{ if(s.entity) pl[s.entity]=(pl[s.entity]||0)+1; }));
+  const pr={}; C.forEach(c=>{ pr[c.procName]=(pr[c.procName]||0)+1; });
+  const stt={}; M.forEach(m=>{ const k=(OP_STATUS[m.status]||OP_STATUS.new)[0]; stt[k]=(stt[k]||0)+1; });
+  const S=(n,l,c)=>'<div class="op-stat" style="--c:'+c+'"><b>'+n+'</b><span>'+l+'</span></div>';
+  $o('opBody').innerHTML='<div class="op-stats">'+S(C.filter(c=>c.status==='active').length,'إجراءات جارية','#0EA5A4')+S(C.filter(c=>c.status==='done').length,'إجراءات مكتملة','#16a34a')+S(M.filter(m=>m.date===t).length,'مشاوير اليوم','#2563eb')+S(M.filter(m=>opLate(m,t)).length,'مهام متأخرة','#dc2626')+S(avg?avg.toFixed(1)+' يوم':'—','متوسط مدة الإنجاز','#7c3aed')+'</div>'
+   +'<div class="op-sec">أداء الموظفين</div>'+(Object.keys(emp).length?'<div style="overflow:auto"><table style="width:100%;border-collapse:collapse;font-size:13.5px"><tr style="color:var(--navy-dim);text-align:right"><th style="padding:6px">الموظف</th><th>المهام</th><th>المكتملة</th><th>المتأخرة</th></tr>'+Object.keys(emp).map(n=>'<tr style="border-top:1px solid var(--line)"><td style="padding:8px 6px;font-weight:800">'+opEsc(n)+'</td><td>'+emp[n].all+'</td><td style="color:#16a34a;font-weight:800">'+emp[n].done+'</td><td style="color:'+(emp[n].late?'#dc2626':'inherit')+';font-weight:800">'+emp[n].late+'</td></tr>').join('')+'</table></div>':'<div class="op-empty" style="padding:10px">لا توجد مهام بعد</div>')
+   +'<div class="op-sec">توزيع المهام حسب الحالة</div>'+opBars(opTop(stt,8))+'<div class="op-sec">أكثر الجهات التي نتعامل معها</div>'+opBars(opTop(pl))+'<div class="op-sec">أكثر الإجراءات تكرارًا</div>'+opBars(opTop(pr));
+}
+/* ---------- سجل التعديلات ---------- */
+async function renderLog(){
+  $o('opBody').innerHTML='<div class="op-empty">جارٍ التحميل...</div>';
+  try{ const s=await opCol('oplogs').orderBy('at','desc').limit(120).get(); if(OP.sec!=='log') return;
+    $o('opBody').innerHTML=s.docs.length?s.docs.map(d=>{ const x=d.data(); return '<div class="op-card" style="cursor:default;padding:10px 12px"><b style="font-size:13.5px">'+opEsc(x.action)+'</b>'+(x.target?' — <span style="font-size:13px">'+opEsc(x.target)+'</span>':'')+'<div class="op-row">'+opEsc(opName(x.email))+' · '+(x.at&&x.at.toMillis?new Date(x.at.toMillis()).toLocaleString('ar-EG'):'')+'</div></div>'; }).join(''):'<div class="op-empty">لا توجد سجلات</div>';
+  }catch(e){ $o('opBody').innerHTML='<div class="op-empty">تعذّر تحميل السجل.</div>'; }
+}
+function opRenderSec(){
+  const b=$o('opBody'); if(!b) return;
+  if(!currentOfficeId){ b.innerHTML='<div class="op-empty">انضم لمكتب أولًا لاستخدام هذا القسم.</div>'; return; }
+  if(OP.map&&OP.sec!=='map'){ try{ OP.view={c:OP.map.getCenter(),z:OP.map.getZoom()}; OP.map.remove(); }catch(_){} OP.map=null; }
+  ({today:renderToday,missions:renderMissions,lib:renderLib,cases:renderCases,map:renderMapSec,docs:renderDocs,dash:renderDash,log:renderLog}[OP.sec]||renderToday)();
 }
 
 /* ================= الأفاتار (شخصيات قطنية فروية) ================= */
@@ -11038,117 +11603,6 @@ document.addEventListener('keydown',e=>{const v=$('clientsItemCardView');if(e.ke
   document.addEventListener('DOMContentLoaded', () => { setTimeout(refresh, 1500); });
   setInterval(() => { refresh(false); }, 5000);
 })();
-</script>
-<script>
-/* ===== Office Operations & Government Procedures (module) ===== */
-(function(){
-const $=id=>document.getElementById(id), E=s=>escapeHtml(String(s==null?'':s));
-const ST=['جديدة','لم تبدأ','جاري التنفيذ','في انتظار مستندات','في انتظار جهة حكومية','مكتملة','متوقفة','ملغاة'];
-const TYPES=['مأمورية ضرائب','سجل تجاري','غرفة تجارية','تأمينات اجتماعية','مكتب عمل','هيئة الاستثمار','شهر عقاري','بنك','أخرى'];
-const PR=['عادية','مهمة','عاجلة'];
-let S={tab:'dash',d:{proc:[],loc:[],cases:[],miss:[]},owner:false,q:'',ft:'',open:null,loaded:false};
-const oid=()=>officeIdNow(), col=n=>db.collection('offices').doc(oid()).collection(n);
-const me=()=>(auth.currentUser||{}).email||'';
-const today=()=>new Date().toISOString().slice(0,10);
-async function audit(a,r){try{await col('opsAudit').add({ts:Date.now(),by:me(),action:a,ref:r||''});}catch(e){}}
-async function load(){
-  if(!oid()){$('opsRoot').innerHTML='<p class="empty">جاري تحميل بيانات المكتب… أعد المحاولة بعد لحظات</p>';return;}
-  try{const m=await col('members').doc(auth.currentUser.uid).get();S.owner=!!(m.exists&&m.data().role==='owner');}catch(e){}
-  const map={proc:'opsProcedures',loc:'opsLocations',cases:'opsCases',miss:'opsMissions'};
-  S.err=[];
-  await Promise.all(Object.keys(map).map(async k=>{try{const sn=await col(map[k]).get();S.d[k]=sn.docs.map(d=>({id:d.id,...d.data()}));}catch(e){S.d[k]=[];S.err.push(map[k]+': '+(e.code||e.message));}}));
-  S.loaded=true;draw();
-}
-window.opsOpen=()=>{S.open=null;$('opsRoot').innerHTML='<p class="empty">جاري التحميل…</p>';load().catch(e=>$('opsRoot').innerHTML='<p class="empty">تعذّر التحميل: '+E(e.message)+'</p>');};
-const C={proc:'opsProcedures',loc:'opsLocations',cases:'opsCases',miss:'opsMissions'};
-async function save(k,obj,id){obj.updatedAt=Date.now();obj.updatedBy=me();
-  if(id){await col(C[k]).doc(id).set(obj,{merge:true});}else{obj.createdAt=Date.now();obj.createdBy=me();await col(C[k]).add(obj);}
-  audit((id?'تعديل ':'إضافة ')+C[k],obj.name||obj.title||obj.client||'');await load();}
-async function del(k,id,nm){if(!S.owner||!confirm('تأكيد الحذف؟'))return;await col(C[k]).doc(id).delete();audit('حذف '+C[k],nm);S.open=null;await load();}
-function modal(title,fields,vals,onSave){
-  const o=document.createElement('div');o.className='ops-ov';
-  o.innerHTML='<div class="ops-md"><h3>'+E(title)+'</h3>'+fields.map(f=>{const v=vals[f.k]==null?'':vals[f.k];let i;
-    if(f.t==='area')i='<textarea id="of_'+f.k+'" rows="'+(f.r||4)+'">'+E(v)+'</textarea>';
-    else if(f.t==='sel')i='<select id="of_'+f.k+'">'+f.o.map(x=>'<option'+(x===v?' selected':'')+'>'+E(x)+'</option>').join('')+'</select>';
-    else i='<input id="of_'+f.k+'" type="'+(f.t||'text')+'" value="'+E(v)+'">';
-    return '<label>'+E(f.l)+i+(f.h?'<small>'+E(f.h)+'</small>':'')+'</label>';}).join('')+
-    '<div class="row-actions"><button class="act btn-primary" id="ofSave">حفظ</button><button class="act btn-ghost" id="ofX">إلغاء</button></div></div>';
-  document.body.appendChild(o);$('ofX').onclick=()=>o.remove();
-  $('ofSave').onclick=async()=>{const r={};fields.forEach(f=>r[f.k]=$('of_'+f.k).value.trim());
-    if(fields[0].req&&!r[fields[0].k]){alert('الحقل الأول مطلوب');return;}
-    try{await onSave(r);o.remove();}catch(e){alert('تعذّر الحفظ: '+e.message);}};
-}
-/* steps text format: title | doc:copies, doc:copies | fee | duration | 1=mandatory */
-const stepsToText=s=>(s||[]).map(x=>[x.title,(x.docs||[]).map(d=>d.name+(d.copies?':'+d.copies:'')).join(', '),x.fee||'',x.duration||'',x.mandatory===false?0:1].join(' | ')).join('\n');
-const textToSteps=t=>t.split('\n').map(l=>l.trim()).filter(Boolean).map(l=>{const p=l.split('|').map(x=>x.trim());
-  return{title:p[0],docs:(p[1]||'').split(',').map(x=>x.trim()).filter(Boolean).map(x=>{const q=x.split(':');return{name:q[0].trim(),copies:q[1]?q[1].trim():''};}),fee:p[2]||'',duration:p[3]||'',mandatory:p[4]!=='0'};});
-const mapUrl=l=>l.mapUrl||(l.lat&&l.lng?'https://www.google.com/maps/dir/?api=1&destination='+l.lat+','+l.lng:'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent((l.name||'')+' '+(l.address||'')));
-const prog=c=>{const st=c.steps||[],dn=st.filter(s=>s.done).length;return{n:st.length,d:dn,p:st.length?Math.round(dn/st.length*100):0,ok:st.filter(s=>s.mandatory!==false).every(s=>s.done)&&st.length>0};};
-
-function draw(){
-  const tabs=[['dash','📊 اللوحة'],['cases','🧭 المتابعة'],['miss','🚶 المشاوير'],['proc','📚 الإجراءات'],['loc','📍 الجهات']];
-  let h='<div class="ops-item" style="font-size:12px">الصلاحية: <b>'+(S.owner?'صاحب مكتب (تعديل كامل)':'موظف (عرض وتحديث حالة فقط)')+'</b>'+(S.err&&S.err.length?'<br><span style="color:var(--red)">⚠️ تعذّر تحميل: '+E(S.err.join(' | '))+'<br>غالبًا قواعد Firestore لسه ما اتنشرتش.</span>':'')+'</div><div class="ops-tabs">'+tabs.map(t=>'<button class="'+(S.tab===t[0]?'on':'')+'" data-ot="'+t[0]+'">'+t[1]+'</button>').join('')+'</div>';
-  h+=({dash:vDash,cases:vCases,miss:vMiss,proc:vProc,loc:vLoc})[S.tab]();
-  $('opsRoot').innerHTML=h;
-  $('opsRoot').querySelectorAll('[data-ot]').forEach(b=>b.onclick=()=>{S.tab=b.dataset.ot;S.open=null;S.q='';S.ft='';draw();});
-}
-function vDash(){const c=S.d.cases,m=S.d.miss,pg=c.map(prog),run=c.filter((x,i)=>!pg[i].ok).length,tm=m.filter(x=>x.date===today()).length,
-  late=m.filter(x=>x.date&&x.date<today()&&!['مكتملة','ملغاة'].includes(x.status)).length,cnt={};
-  m.forEach(x=>{if(x.locName)cnt[x.locName]=(cnt[x.locName]||0)+1;});
-  const top=Object.entries(cnt).sort((a,b)=>b[1]-a[1]).slice(0,5);
-  return '<div class="ops-cards"><div><b>'+run+'</b>إجراءات جارية</div><div><b>'+(c.length-run)+'</b>إجراءات مكتملة</div><div><b>'+tm+'</b>مشاوير اليوم</div><div class="'+(late?'red':'')+'"><b>'+late+'</b>مهام متأخرة</div></div>'+
-  '<section><h2>أكثر الجهات تعاملاً</h2>'+(top.map(t=>'<div class="ops-row"><span>'+E(t[0])+'</span><b>'+t[1]+'</b></div>').join('')||'<p class="empty">لا توجد بيانات بعد</p>')+'</section>';}
-function vCases(){
-  if(S.open){const c=S.d.cases.find(x=>x.id===S.open);if(c)return caseDetail(c);}
-  return '<div class="row-actions"><button class="act btn-primary" onclick="opsNewCase()">➕ فتح إجراء لشركة</button></div>'+
-  (S.d.cases.map(c=>{const p=prog(c);return '<div class="ops-item" onclick="opsOpenCase(\''+c.id+'\')"><div><b>'+E(c.client)+'</b> — '+E(c.procName)+'</div><div class="ops-bar"><i style="width:'+p.p+'%"></i></div><small>'+p.d+' من '+p.n+' • '+p.p+'%'+(p.ok?' • ✅ مكتمل':'')+'</small></div>';}).join('')||'<p class="empty">لا توجد إجراءات جارية</p>');}
-function caseDetail(c){const p=prog(c);
-  return '<button class="act btn-ghost btn-small" onclick="opsBack()">← رجوع</button><h2>'+E(c.client)+' — '+E(c.procName)+'</h2><div class="ops-bar"><i style="width:'+p.p+'%"></i></div><small>'+p.d+' من '+p.n+' خطوات • '+p.p+'%'+(p.ok?' • ✅ كل الخطوات الإلزامية تمت':'')+'</small>'+
-  '<div class="ops-tl">'+(c.steps||[]).map((s,i)=>'<div class="ops-st'+(s.done?' done':'')+'"><label><input type="checkbox" '+(s.done?'checked':'')+' onchange="opsTick(\''+c.id+'\','+i+',this.checked)"> <b>'+(i+1)+'. '+E(s.title)+'</b>'+(s.mandatory===false?' <em>(اختيارية)</em>':'')+'</label>'+
-  ((s.docs||[]).length?'<ul>'+s.docs.map((d,j)=>'<li><label><input type="checkbox" '+(d.ready?'checked':'')+' onchange="opsTickDoc(\''+c.id+'\','+i+','+j+',this.checked)"> '+E(d.name)+(d.copies?' ('+E(d.copies)+' نسخ)':'')+'</label></li>').join('')+'</ul>':'')+
-  '<small>'+(s.fee?'💰 '+E(s.fee)+' ':'')+(s.duration?'⏱ '+E(s.duration):'')+'</small></div>').join('')+'</div>'+(S.owner?'<button class="act btn-ghost btn-small" onclick="opsDel(\'cases\',\''+c.id+'\')">🗑 حذف</button>':'');}
-function vProc(){const q=S.q;let l=S.d.proc.filter(p=>!q||(p.name+p.authority+p.category).includes(q));
-  return '<div class="row-actions"><input class="ops-q" placeholder="بحث…" value="'+E(q)+'" oninput="opsQ(this.value)">'+(S.owner?'<button class="act btn-primary" onclick="opsEditProc()">➕ إجراء جديد</button>'+(S.d.proc.length?'':'<button class="act btn-ghost" onclick="opsSeed()">تحميل إجراءات مبدئية</button>'):'')+'</div>'+
-  (l.map(p=>'<details class="ops-item"><summary><b>'+E(p.name)+'</b> <small>'+E(p.authority)+'</small></summary><p>'+E(p.desc)+'</p><ol>'+(p.steps||[]).map(s=>'<li>'+E(s.title)+((s.docs||[]).length?'<br><small>📄 '+s.docs.map(d=>E(d.name)+(d.copies?' ×'+E(d.copies):'')).join('، ')+'</small>':'')+(s.fee?'<br><small>💰 '+E(s.fee)+'</small>':'')+(s.duration?' <small>⏱ '+E(s.duration)+'</small>':'')+'</li>').join('')+'</ol>'+
-  (p.notes?'<p><small>📝 '+E(p.notes)+'</small></p>':'')+(S.owner?'<div class="row-actions"><button class="act btn-ghost btn-small" onclick="opsEditProc(\''+p.id+'\')">✏️ تعديل</button><button class="act btn-ghost btn-small" onclick="opsDel(\'proc\',\''+p.id+'\',\''+E(p.name)+'\')">🗑</button></div>':'')+'</details>').join('')||'<p class="empty">لا توجد إجراءات</p>');}
-function vLoc(){const q=S.q,ft=S.ft;let l=S.d.loc.filter(x=>(!q||(x.name+x.area+x.governorate+x.address).includes(q))&&(!ft||x.type===ft));
-  return '<div class="row-actions"><input class="ops-q" placeholder="بحث باسم الجهة/المنطقة…" value="'+E(q)+'" oninput="opsQ(this.value)"><select onchange="opsFt(this.value)"><option value="">كل الأنواع</option>'+TYPES.map(t=>'<option'+(t===ft?' selected':'')+'>'+t+'</option>').join('')+'</select>'+(S.owner?'<button class="act btn-primary" onclick="opsEditLoc()">➕ جهة جديدة</button>':'')+'</div>'+
-  (l.map(x=>'<div class="ops-item"><b>'+E(x.name)+'</b> <em>'+E(x.type)+'</em><br><small>'+E(x.governorate)+' • '+E(x.area)+' • '+E(x.address)+'</small><br><small>'+(x.phone?'📞 '+E(x.phone)+' ':'')+(x.hours?'🕘 '+E(x.hours):'')+'</small>'+(x.notes?'<br><small>📝 '+E(x.notes)+'</small>':'')+
-  '<div class="row-actions"><a class="act btn-primary btn-small" target="_blank" rel="noopener" href="'+E(mapUrl(x))+'">🧭 الاتجاهات</a>'+(S.owner?'<button class="act btn-ghost btn-small" onclick="opsEditLoc(\''+x.id+'\')">✏️</button><button class="act btn-ghost btn-small" onclick="opsDel(\'loc\',\''+x.id+'\',\''+E(x.name)+'\')">🗑</button>':'')+'</div></div>').join('')||'<p class="empty">لا توجد جهات</p>');}
-function vMiss(){const l=S.d.miss.filter(m=>S.owner||m.employee===me()).sort((a,b)=>(a.date||'').localeCompare(b.date||''));
-  return '<div class="row-actions">'+(S.owner?'<button class="act btn-primary" onclick="opsEditMiss()">➕ مشوار جديد</button>':'')+'</div>'+
-  (l.map(m=>{const late=m.date&&m.date<today()&&!['مكتملة','ملغاة'].includes(m.status);return '<div class="ops-item'+(late?' late':'')+'"><b>'+E(m.title)+'</b> — '+E(m.client)+'<br><small>📅 '+E(m.date)+' '+E(m.time)+' • 👤 '+E(m.employee)+' • 📍 '+E(m.locName)+' • ⚡ '+E(m.priority)+'</small>'+(m.docs?'<br><small>📄 '+E(m.docs)+'</small>':'')+(m.notes?'<br><small>📝 '+E(m.notes)+'</small>':'')+
-  '<div class="row-actions"><select onchange="opsMissSt(\''+m.id+'\',this.value)">'+ST.map(s=>'<option'+(s===m.status?' selected':'')+'>'+s+'</option>').join('')+'</select>'+(S.owner?'<button class="act btn-ghost btn-small" onclick="opsEditMiss(\''+m.id+'\')">✏️</button><button class="act btn-ghost btn-small" onclick="opsDel(\'miss\',\''+m.id+'\',\''+E(m.title)+'\')">🗑</button>':'')+'</div></div>';}).join('')||'<p class="empty">لا توجد مشاوير</p>');}
-
-Object.assign(window,{
-  opsQ:v=>{S.q=v;draw();const i=document.querySelector('.ops-q');if(i){i.focus();i.setSelectionRange(v.length,v.length);}},
-  opsFt:v=>{S.ft=v;draw();}, opsBack:()=>{S.open=null;draw();}, opsOpenCase:id=>{S.open=id;draw();},
-  opsDel:(k,id,n)=>del(k,id,n),
-  opsTick:async(id,i,v)=>{const c=S.d.cases.find(x=>x.id===id);c.steps[i].done=v;await save('cases',{steps:c.steps},id);S.open=id;draw();},
-  opsTickDoc:async(id,i,j,v)=>{const c=S.d.cases.find(x=>x.id===id);c.steps[i].docs[j].ready=v;await save('cases',{steps:c.steps},id);S.open=id;draw();},
-  opsMissSt:async(id,v)=>{await save('miss',{status:v},id);},
-  opsNewCase:()=>{if(!S.d.proc.length){alert('أضف إجراءً أولاً من تاب الإجراءات');return;}
-    modal('فتح إجراء لشركة',[{k:'client',l:'اسم الشركة/العميل',req:1},{k:'procName',l:'الإجراء',t:'sel',o:S.d.proc.map(p=>p.name)}],{},async r=>{
-      const p=S.d.proc.find(x=>x.name===r.procName);await save('cases',{client:r.client,procName:p.name,procId:p.id,steps:(p.steps||[]).map(s=>({...s,done:false,docs:(s.docs||[]).map(d=>({...d,ready:false}))}))});});},
-  opsEditProc:id=>{const p=S.d.proc.find(x=>x.id===id)||{};modal(id?'تعديل إجراء':'إجراء جديد',[{k:'name',l:'اسم الإجراء',req:1},{k:'category',l:'التصنيف'},{k:'authority',l:'الجهة المسؤولة'},{k:'desc',l:'الوصف',t:'area',r:2},
-    {k:'stepsTxt',l:'الخطوات (سطر لكل خطوة)',t:'area',r:7,h:'الصيغة: العنوان | مستند:عدد نسخ، مستند:عدد | الرسوم | المدة | 1 إلزامي أو 0 اختياري'},{k:'notes',l:'ملاحظات عملية',t:'area',r:2}],
-    {...p,stepsTxt:stepsToText(p.steps)},async r=>{const steps=textToSteps(r.stepsTxt);delete r.stepsTxt;await save('proc',{...r,steps},id);});},
-  opsEditLoc:id=>{const x=S.d.loc.find(y=>y.id===id)||{};modal(id?'تعديل جهة':'جهة جديدة',[{k:'name',l:'اسم الجهة',req:1},{k:'type',l:'النوع',t:'sel',o:TYPES},{k:'governorate',l:'المحافظة'},{k:'area',l:'المنطقة'},{k:'address',l:'العنوان'},{k:'lat',l:'Latitude'},{k:'lng',l:'Longitude'},{k:'mapUrl',l:'رابط Google Maps (اختياري)'},{k:'phone',l:'الهاتف'},{k:'hours',l:'مواعيد العمل'},{k:'notes',l:'ملاحظات',t:'area',r:2}],x,r=>save('loc',r,id));},
-  opsEditMiss:id=>{const x=S.d.miss.find(y=>y.id===id)||{status:'جديدة',date:today()};modal(id?'تعديل مشوار':'مشوار جديد',[{k:'title',l:'المهمة/الإجراء',req:1},{k:'client',l:'الشركة/العميل'},{k:'employee',l:'إيميل الموظف'},{k:'locName',l:'الجهة',t:'sel',o:['',...S.d.loc.map(l=>l.name)]},{k:'date',l:'التاريخ',t:'date'},{k:'time',l:'الموعد',t:'time'},{k:'priority',l:'الأولوية',t:'sel',o:PR},{k:'status',l:'الحالة',t:'sel',o:ST},{k:'docs',l:'المستندات المطلوب اصطحابها',t:'area',r:2},{k:'notes',l:'تعليمات',t:'area',r:2}],x,r=>save('miss',r,id));},
-  opsSeed:async()=>{const L=[['فتح ملف ضريبي','مأمورية الضرائب'],['استخراج سجل تجاري','السجل التجاري'],['التسجيل في ضريبة القيمة المضافة','مأمورية الضرائب'],['تفعيل الفاتورة الإلكترونية','مصلحة الضرائب'],['فتح ملف تأميني','التأمينات الاجتماعية']];
-    for(const l of L)await col('opsProcedures').add({name:l[0],authority:l[1],desc:'',steps:[],notes:'أضف الخطوات والمستندات والرسوم الفعلية من زر تعديل',createdAt:Date.now(),createdBy:me()});await load();}
-});
-/* inject css + tab + panel */
-const css=document.createElement('style');css.textContent='.ops-tabs{display:flex;gap:6px;overflow-x:auto;margin-bottom:12px}.ops-tabs button{border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:8px 12px;font:inherit;white-space:nowrap;cursor:pointer}.ops-tabs .on{background:var(--bronze);color:#fff;border-color:var(--bronze)}.ops-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:14px}.ops-cards div{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;text-align:center;font-size:13px;color:var(--navy-dim)}.ops-cards b{display:block;font-size:26px;color:var(--navy)}.ops-cards .red b{color:var(--red)}.ops-item{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px;margin:8px 0}.ops-item.late{border-color:var(--red)}.ops-item summary{cursor:pointer}.ops-item em{font-size:11px;color:var(--bronze)}.ops-row{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--line)}.ops-bar{height:9px;background:var(--line);border-radius:9px;margin:8px 0;overflow:hidden}.ops-bar i{display:block;height:100%;background:var(--bronze)}.ops-st{border-inline-start:3px solid var(--line);padding:6px 12px;margin:10px 0}.ops-st.done{border-color:var(--bronze);opacity:.75}.ops-q{flex:1;min-width:140px;padding:8px;border:1px solid var(--line);border-radius:10px;font:inherit}.ops-ov{position:fixed;inset:0;background:rgba(13,27,42,.55);z-index:9999;display:grid;place-items:center;padding:12px}.ops-md{background:var(--panel);color:var(--navy);border-radius:14px;padding:16px;width:min(520px,100%);max-height:90vh;overflow:auto}.ops-md label{display:block;font-size:13px;margin:8px 0}.ops-md input,.ops-md select,.ops-md textarea{display:block;width:100%;box-sizing:border-box;padding:8px;margin-top:4px;border:1px solid var(--line);border-radius:8px;font:inherit;background:var(--paper);color:var(--navy)}.ops-md small{color:var(--navy-dim)}';
-document.head.appendChild(css);
-const nav=$('tabsNav'),setBtn=nav.querySelector('[data-tab="settings"]'),b=document.createElement('button');
-b.dataset.tab='ops';b.innerHTML='<span class="ic-wrap"><svg class="ic" viewBox="0 0 24 24"><path d="M3 7h18v13H3z"/><path d="M8 7V4h8v3M3 12h18"/></svg></span><span class="lbl">إجراءات المكتب</span>';
-nav.insertBefore(b,setBtn);
-const pn=document.createElement('div');pn.className='panel';pn.id='panel-ops';pn.innerHTML='<div id="opsRoot"></div>';$('panel-settings').parentNode.insertBefore(pn,$('panel-settings'));
-const _at=window.activateTab;
-window.activateTab=function(t){const r=_at.apply(this,arguments);if(t==='ops'){try{window.opsOpen();}catch(e){$('opsRoot').innerHTML='<p class="empty">خطأ: '+E(e.message)+'</p>';}}return r;};
-})();
-
 </script>
 </body>
 </html>
