@@ -7206,7 +7206,7 @@ const OP_PLACE_TYPES={tax:['مأمورية ضرائب','🏛️','#0EA5A4'],reg:
 const OP_STATUS={new:['جديدة','#64748b'],todo:['لم تبدأ','#94a3b8'],doing:['جاري التنفيذ','#0EA5A4'],docs:['في انتظار مستندات','#d97706'],gov:['في انتظار جهة حكومية','#7c3aed'],done:['مكتملة','#16a34a'],paused:['متوقفة','#f59e0b'],cancel:['ملغاة','#dc2626']};
 const OP_PRIO={high:['عالية','#dc2626'],mid:['متوسطة','#d97706'],low:['عادية','#16a34a']};
 const OP_COMPANY_KINDS=['منشأة فردية','شركة شخص واحد','شركة ذات مسؤولية محدودة','شركة تضامن','شركة توصية بسيطة','شركة مساهمة'];
-const OP_SECS=[['today','اليوم','📅'],['missions','المشاوير','🚶'],['lib','الإجراءات','📚'],['cases','المتابعة','📊'],['map','الجهات والخريطة','🗺️'],['docs','المستندات','🗂️'],['dash','لوحة الإدارة','📈',1],['log','سجل التعديلات','🧾',1]];
+const OP_SECS=[['today','اليوم','📅'],['missions','المشاوير','🚶'],['lib','الإجراءات','📚'],['cases','المتابعة','📊'],['map','الجهات والخريطة','🗺️'],['docs','المستندات','🗂️'],['custody','العهد','🔐'],['dash','لوحة الإدارة','📈',1],['log','سجل التعديلات','🧾',1]];
 const OP={sec:'today',lib:'proc',oid:null,places:[],procs:[],cases:[],missions:[],docs:[],members:[],unsubs:[],map:null,markers:[],f:{},draft:null,pick:false,tm:0};
 const $o=id=>document.getElementById(id);
 const opEsc=s=>escapeHtml(s==null?'':String(s));
@@ -7230,6 +7230,7 @@ function opWatch(){
   [['opplaces','places'],['opprocs','procs'],['opcases','cases'],['opmissions','missions'],['opdocs','docs']].forEach(p=>{
     OP.unsubs.push(opCol(p[0]).onSnapshot(s=>{ OP[p[1]]=s.docs.map(d=>Object.assign({id:d.id},d.data())); opRefresh(p[1]); },()=>{}));
   });
+  opCuWatch();
   opCol('members').where('status','==','active').get().then(s=>{ OP.members=s.docs.map(d=>({uid:d.id,email:d.data().email||'',role:d.data().role})); opRefresh('members'); }).catch(()=>{});
 }
 function opRefresh(){ clearTimeout(OP.tm); OP.tm=setTimeout(()=>{ opDot(); const p=$o('panel-ops'); if(p&&p.classList.contains('active')&&!OP.noRender) opRenderSec(); },80); }
@@ -7463,7 +7464,7 @@ function renderToday(){
   if(own) h+='<div class="op-bar"><button class="act btn-primary" type="button" onclick="opMissionEdit(\'\')">＋ مهمة جديدة</button></div>';
   if(late.length) h+='<div class="op-sec" style="color:#dc2626">⚠️ مهام متأخرة</div>'+late.map(opMCard).join('');
   h+='<div class="op-sec">'+(own?'مشاوير اليوم':'جدول مهامي اليوم')+'</div>'+(today.length?today.map(opMCard).join(''):'<div class="op-empty">لا توجد مهام لليوم 🎉</div>');
-  $o('opBody').innerHTML=h;
+  $o('opBody').innerHTML=opCuAlertsHtml()+h;
 }
 function renderMissions(){
   const own=opOwner(), me=opMe().uid, f=OP.f;
@@ -7506,6 +7507,7 @@ async function opMissionSave(id){
 async function opMissionDel(id){ const m=OP.missions.find(x=>x.id===id); if(!m||!opOwner()||!opConfirm('حذف هذه المهمة؟')) return; try{ await opCol('opmissions').doc(id).delete(); opLog('حذف مهمة',m.client||m.procedureName||''); opModalClose(); }catch(e){ opErr(e); } }
 async function opMUpdate(id,obj){
   const m=OP.missions.find(x=>x.id===id); if(!m) return;
+  if(obj.status==='done'){ const out=opCuOutFor(id); if(out.length){ alert('لا يمكن إغلاق المهمة: مستندات لم تعد للمكتب:\n'+out.map(d=>'• '+d.name+' — '+(d.holderEmail?'المسؤول: '+opName(d.holderEmail):OP_CU_ST[d.status][0])).join('\n')); opMissionView(id,true); return; } }
   try{ await opCol('opmissions').doc(id).update(Object.assign({updatedAt:firebase.firestore.FieldValue.serverTimestamp()},obj)); Object.keys(obj).forEach(k=>{ m[k]=obj[k]; }); opMissionView(id,true); }catch(e){ opErr(e); }
 }
 function opMissionView(id,keep){
@@ -7522,6 +7524,7 @@ function opMissionView(id,keep){
   h+='<div class="op-sec">ملاحظات</div>'+((m.notes||[]).map(n=>'<div class="op-card" style="cursor:default;padding:9px 12px"><div style="font-size:13.5px">'+opEsc(n.t)+'</div><div class="op-row">'+opEsc(opName(n.by))+' · '+opFmtDate(n.at)+'</div></div>').join(''))+'<div class="op-bar"><input id="opMNote" placeholder="أضف ملاحظة..."><button class="act btn-ghost btn-small" type="button" onclick="opMNote(\''+id+'\')">إضافة</button></div>';
   h+='<div class="op-sec">المصروفات'+(tot?' — '+tot+' ج.م':'')+'</div>'+ex.map(x=>'<div class="op-row" style="justify-content:space-between;color:var(--ink);font-size:13.5px"><span>'+opEsc(x.desc||'مصروف')+'</span><b>'+opEsc(x.amt)+' ج.م</b></div>').join('')+'<div class="op-bar"><input id="opMExD" placeholder="البيان"><input id="opMExA" type="number" inputmode="decimal" placeholder="المبلغ" style="flex:0 1 100px"><button class="act btn-ghost btn-small" type="button" onclick="opMExp(\''+id+'\')">إضافة</button></div>';
   h+='<div class="op-sec">صور المستندات والإيصالات</div>'+opDocList(d=>d.missionId===id,true,{missionId:id,clientName:m.client||''});
+  h+=opCuMissionHtml(m);
   if(own) h+='<div class="op-acts"><button class="act btn-ghost" type="button" onclick="opMissionEdit(\''+id+'\')">✏️ تعديل</button><button class="act op-btn-red" type="button" onclick="opMissionDel(\''+id+'\')">حذف</button></div>';
   window.opAfterUpload=()=>{ if($o('opModal')&&OP.viewM===id) opMissionView(id,true); }; OP.viewM=id;
   opModal(h,false,keep);
@@ -7678,7 +7681,158 @@ function opRenderSec(){
   const b=$o('opBody'); if(!b) return;
   if(!currentOfficeId){ b.innerHTML='<div class="op-empty">انضم لمكتب أولًا لاستخدام هذا القسم.</div>'; return; }
   if(OP.map&&OP.sec!=='map'){ try{ OP.view={c:OP.map.getCenter(),z:OP.map.getZoom()}; OP.map.remove(); }catch(_){} OP.map=null; }
-  ({today:renderToday,missions:renderMissions,lib:renderLib,cases:renderCases,map:renderMapSec,docs:renderDocs,dash:renderDash,log:renderLog}[OP.sec]||renderToday)();
+  ({today:renderToday,missions:renderMissions,lib:renderLib,cases:renderCases,map:renderMapSec,docs:renderDocs,custody:renderCustody,dash:renderDash,log:renderLog}[OP.sec]||renderToday)();
+}
+
+
+/* ================= العهدة وتتبع المستندات (opcustody + moves) ================= */
+const OP_CU_ST={office:['داخل المكتب','#16a34a'],pend:['بانتظار تأكيد الاستلام','#d97706'],emp:['بعهدة موظف','#2563eb'],ret:['بانتظار تأكيد عودته للمكتب','#7c3aed'],gov:['لدى جهة حكومية','#0891b2'],lost:['مفقود / به مشكلة','#dc2626'],client:['سُلّم للعميل','#64748b'],arch:['مؤرشف','#94a3b8']};
+const OP_CU_OUT=['pend','emp','ret','gov','lost'];
+OP.custody=[]; OP.cuSrc={};
+function opCuTs(){ return firebase.firestore.FieldValue.serverTimestamp(); }
+function opCuWatch(){
+  OP.custody=[]; OP.cuSrc={}; const c=opCol('opcustody'); if(!c) return; const me=opMe().uid;
+  const upd=(k,s)=>{ OP.cuSrc[k]=s.docs.map(d=>Object.assign({id:d.id},d.data())); const m={}; Object.keys(OP.cuSrc).forEach(x=>OP.cuSrc[x].forEach(r=>{ m[r.id]=r; })); OP.custody=Object.keys(m).map(i=>m[i]); opRefresh('custody'); };
+  if(opOwner()) OP.unsubs.push(c.onSnapshot(s=>upd('all',s),e=>console.error(e)));
+  else { OP.unsubs.push(c.where('holderUid','==',me).onSnapshot(s=>upd('h',s),e=>console.error(e))); OP.unsubs.push(c.where('pendToUid','==',me).onSnapshot(s=>upd('p',s),e=>console.error(e))); }
+}
+/* حركة آمنة داخل Transaction: تتحقق من الحالة الحالية على الخادم وتكتب الحركة في سجل لا يُعدَّل */
+async function opCuMove(id,check,patch,mv){
+  const me=opMe(), ref=opCol('opcustody').doc(id), mref=ref.collection('moves').doc(), ts=opCuTs(); let act='';
+  try{
+    await db.runTransaction(async t=>{
+      const s=await t.get(ref); if(!s.exists) throw new Error('E:المستند غير موجود.');
+      const d=s.data(), e=check(d,me); if(e) throw new Error('E:'+e);
+      const p=patch(d,me), v=mv(d,me); act=v.action;
+      t.update(ref,Object.assign({updatedAt:ts},p));
+      t.set(mref,Object.assign({at:ts,byUid:me.uid,byEmail:me.email,status:p.status,fromUid:d.holderUid||'',missionId:d.missionId||''},v));
+    });
+    opLog(act,(OP.custody.find(x=>x.id===id)||{}).name||'');
+    setTimeout(()=>{ if($o('opModal')&&OP.viewC===id) opCuView(id,true); if($o('opModal')&&OP.viewM) opMissionView(OP.viewM,true); },400);
+  }catch(e){
+    if(e&&/^E:/.test(e.message||'')) alert(e.message.slice(2));
+    else if(e&&(e.code==='unavailable'||!navigator.onLine)) alert('لا يوجد اتصال بالإنترنت. لم يتم الحفظ، أعد المحاولة عند عودة الاتصال.');
+    else opErr(e);
+  }
+}
+function opCuSendTo(id,to,mis,note){
+  const mem=OP.members.find(x=>x.uid===to)||{};
+  opCuMove(id,(d,u)=>{
+    if(d.status==='office'){ if(!opOwner()) return 'تسليم المستند من المكتب يتم عن طريق المسؤول.'; }
+    else if(d.status==='emp'){ if(d.holderUid!==u.uid&&!opOwner()) return 'المستند ليس في عهدتك.'; }
+    else return 'لا يمكن تسليم المستند الآن، حالته: '+OP_CU_ST[d.status][0]+(d.holderEmail?' (عند '+opName(d.holderEmail)+')':'')+'.';
+    if(d.holderUid===to) return 'المستند بالفعل بعهدة هذا الموظف.';
+    return '';
+  },(d)=>({status:'pend',pendToUid:to,pendToEmail:mem.email||'',pendFromUid:d.holderUid||'',missionId:mis||d.missionId||''}),
+  (d)=>({action:d.status==='office'?'تسليم من المكتب (بانتظار تأكيد الاستلام)':'محضر تسليم بين موظفين (بانتظار التأكيد)',toUid:to,toEmail:mem.email||'',note:note||''}));
+}
+function opCuSend(id){ const to=$o('opCuTo').value; if(!to){ alert('اختر الموظف المستلم.'); return; } opCuSendTo(id,to,($o('opCuMis')||{}).value||'',(($o('opCuNote')||{}).value||'').trim()); }
+function opCuAct(id,k){
+  let note=''; if(k==='gov'||k==='lost'){ const r=prompt(k==='gov'?'اسم الجهة الحكومية التي سُلّم لها المستند:':'اكتب سبب الفقد أو المشكلة:'); if(r===null) return; if(!r.trim()){ alert('هذا الحقل مطلوب.'); return; } note=r.trim(); }
+  if(k==='confirm'&&!opConfirm('تأكيد أن المستند عاد فعليًا إلى المكتب؟')) return;
+  const hold=(d,u,st)=>st.indexOf(d.status)<0?'تغيّرت حالة المستند: '+OP_CU_ST[d.status][0]+'.':(d.holderUid!==u.uid?'المستند ليس في عهدتك.':'');
+  const pendChk=(d,u,strict)=>d.status!=='pend'?'لم يعد المستند بانتظار تأكيد.':((d.pendToUid!==u.uid&&(strict||!opOwner()))?'هذا التسليم ليس موجّهًا لك.':'');
+  const clr={pendToUid:'',pendToEmail:'',pendFromUid:''};
+  const A={
+    accept:[(d,u)=>pendChk(d,u,1),(d,u)=>Object.assign({status:'emp',holderUid:u.uid,holderEmail:u.email,heldSince:Date.now()},clr),'تأكيد استلام الموظف للمستند',d=>({toUid:d.pendToUid})],
+    reject:[(d,u)=>pendChk(d,u),(d)=>Object.assign({status:d.pendFromUid?'emp':'office'},clr),'رفض/إلغاء التسليم قبل الاستلام',d=>({toUid:d.pendToUid})],
+    ret:[(d,u)=>hold(d,u,['emp','gov']),()=>({status:'ret'}),'الموظف أعاد المستند للمكتب (بانتظار التأكيد)',()=>({})],
+    confirm:[(d)=>['emp','ret','gov'].indexOf(d.status)<0?'حالة المستند لا تسمح بالتأكيد.':'',()=>({status:'office',holderUid:'',holderEmail:'',heldSince:0,govName:''}),'تأكيد عودة المستند للمكتب',d=>({fromUid:d.holderUid||''})],
+    gov:[(d,u)=>hold(d,u,['emp']),()=>({status:'gov',govName:note}),'تسليم لجهة حكومية',()=>({note:note})],
+    backgov:[(d,u)=>hold(d,u,['gov']),()=>({status:'emp',govName:''}),'استلام المستند من الجهة الحكومية',()=>({})],
+    lost:[(d,u)=>(d.holderUid!==u.uid&&!opOwner())?'ليس لديك صلاحية.':(['arch','client'].indexOf(d.status)>=0?'المستند خارج العهدة.':''),()=>({status:'lost',lostNote:note}),'تسجيله كمفقود / به مشكلة',()=>({note:note})],
+    found:[(d)=>d.status!=='lost'?'المستند ليس مسجلًا كمفقود.':'',(d)=>({status:d.holderUid?'emp':'office'}),'تم العثور على المستند',()=>({})],
+    client:[(d)=>d.status!=='office'?'المستند ليس داخل المكتب.':'',()=>({status:'client'}),'تسليم المستند للعميل',()=>({})],
+    arch:[(d)=>['office','client'].indexOf(d.status)<0?'يُؤرشف المستند فقط وهو داخل المكتب أو بعد تسليمه للعميل.':'',()=>({status:'arch'}),'أرشفة المستند',()=>({})]
+  }[k]; if(!A) return;
+  opCuMove(id,A[0],A[1],(d,u)=>Object.assign({action:A[2]},A[3](d,u)));
+}
+const OP_CU_F=[{k:'name',l:'اسم المستند',t:'text',ph:'مثال: أصل السجل التجاري'},{k:'client',l:'اسم الشركة / العميل',t:'text'},{k:'kind',l:'النوع',t:'select',o:[['original','أصل'],['copy','صورة']],half:1},{k:'copies',l:'العدد',t:'number',half:1},{k:'number',l:'رقم المستند (إن وجد)',t:'text',half:1},{k:'recvDate',l:'تاريخ الاستلام',t:'date',half:1},{k:'location',l:'مكان الحفظ بالمكتب',t:'text'},{k:'notes',l:'ملاحظات',t:'textarea',r:2}];
+function opCuEdit(mis){
+  if(!opOwner()) return; OP.cuMis=mis||''; const m=mis?OP.missions.find(x=>x.id===mis):null;
+  opModal(opMh('تسجيل مستند وارد للمكتب')+opFormHtml(OP_CU_F,{kind:'original',copies:1,recvDate:opToday(),client:m?(m.client||''):''})+'<div class="op-acts"><button class="act btn-primary" type="button" onclick="opCuSave()">حفظ</button><button class="act btn-ghost" type="button" onclick="opModalClose()">إلغاء</button></div>');
+}
+async function opCuSave(){
+  const v=opFormVals(OP_CU_F); if(!v.name){ alert('اكتب اسم المستند.'); return; }
+  const me=opMe(), ts=opCuTs(), ref=opCol('opcustody').doc(), mv=ref.collection('moves').doc(), b=db.batch(), mis=OP.cuMis||'';
+  b.set(ref,{name:v.name,client:v.client,kind:v.kind,copies:v.copies||1,number:v.number,recvDate:v.recvDate,location:v.location,notes:v.notes,status:'office',holderUid:'',holderEmail:'',heldSince:0,pendToUid:'',pendToEmail:'',pendFromUid:'',missionId:mis,createdBy:me.uid,createdByEmail:me.email,createdAt:ts,updatedAt:ts});
+  b.set(mv,{at:ts,byUid:me.uid,byEmail:me.email,action:'تسجيل دخول المستند للمكتب',status:'office',missionId:mis,note:v.location?'مكان الحفظ: '+v.location:''});
+  try{ await b.commit(); opLog('تسجيل مستند',v.name); opModalClose(); if(mis) opMissionView(mis); }catch(e){ opErr(e); }
+}
+function opCuCard(d){
+  const st=OP_CU_ST[d.status]||OP_CU_ST.office;
+  return '<div class="op-card" onclick="opCuView(\''+d.id+'\')"><div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start"><h4>'+opEsc(d.name)+'</h4>'+opChip(st[0],st[1])+'</div><div class="op-row">'+(d.client?'<span>👤 '+opEsc(d.client)+'</span>':'')+(d.holderEmail?'<span>🧑‍💼 '+opEsc(opName(d.holderEmail))+'</span>':'')+(d.pendToEmail?'<span>⏳ إلى '+opEsc(opName(d.pendToEmail))+'</span>':'')+'<span>'+(d.kind==='copy'?'صورة':'أصل')+' × '+opEsc(d.copies||1)+'</span></div></div>';
+}
+function renderCustody(){
+  const own=opOwner(), f=OP.f;
+  let h='<div class="op-bar"><input placeholder="🔍 بحث بالمستند أو العميل..." value="'+opEsc(f.q||'')+'" oninput="OP.f.q=this.value;opCuList()"><select onchange="OP.f.st=this.value;opCuList()"><option value="">كل الحالات</option>'+Object.keys(OP_CU_ST).map(k=>'<option value="'+k+'"'+(f.st===k?' selected':'')+'>'+OP_CU_ST[k][0]+'</option>').join('')+'</select>'
+   +(own?'<select onchange="OP.f.emp=this.value;opCuList()"><option value="">كل الموظفين</option>'+OP.members.map(m=>'<option value="'+m.uid+'"'+(f.emp===m.uid?' selected':'')+'>'+opEsc(opName(m.email))+'</option>').join('')+'</select><button class="act btn-primary btn-small" type="button" onclick="opCuEdit(\'\')">＋ تسجيل مستند</button>':'')+'</div><div id="opCuList"></div>';
+  $o('opBody').innerHTML=h; opCuList();
+}
+function opCuList(){
+  const el=$o('opCuList'); if(!el) return; const f=OP.f, q=(f.q||'').toLowerCase();
+  let l=OP.custody.filter(d=>(f.st?d.status===f.st:(f.showArch||d.status!=='arch'))&&(!f.emp||d.holderUid===f.emp)&&(!q||((d.name||'')+' '+(d.client||'')+' '+(d.number||'')).toLowerCase().includes(q)));
+  l.sort((a,b)=>opTs(b.updatedAt)-opTs(a.updatedAt));
+  el.innerHTML=l.length?l.map(opCuCard).join(''):'<div class="op-empty">'+(opOwner()?'لا توجد مستندات مسجلة':'لا توجد مستندات في عهدتك')+'</div>';
+}
+function opCuView(id,keep){
+  const d=OP.custody.find(x=>x.id===id); if(!d) return; OP.viewC=id; OP.viewM=null;
+  const own=opOwner(), me=opMe().uid, st=OP_CU_ST[d.status]||OP_CU_ST.office, mine=d.holderUid===me, rec=d.pendToUid===me;
+  const B=(k,t,c)=>'<button class="act '+(c||'btn-ghost')+'" type="button" onclick="opCuAct(\''+id+'\',\''+k+'\')">'+t+'</button>';
+  let h=opMh('🗂️ '+opEsc(d.name))+'<div class="op-row" style="margin:0 0 8px">'+opChip(st[0],st[1])+opChip(d.kind==='copy'?'صورة':'أصل','#0EA5A4',1)+'</div>';
+  h+='<div style="font-size:14px;line-height:2">'+(d.client?'👤 <b>'+opEsc(d.client)+'</b><br>':'')+(d.number?'🔢 '+opEsc(d.number)+'<br>':'')+'📥 '+opEsc(d.recvDate||'')+' · العدد '+opEsc(d.copies||1)+(d.location?'<br>📍 '+opEsc(d.location):'')+(d.holderEmail?'<br>🧑‍💼 بعهدة: <b>'+opEsc(opName(d.holderEmail))+'</b>':'')+(d.status==='pend'?'<br>⏳ بانتظار تأكيد: <b>'+opEsc(opName(d.pendToEmail))+'</b>':'')+(d.govName&&d.status==='gov'?'<br>🏛 '+opEsc(d.govName):'')+(d.status==='lost'&&d.lostNote?'<br>🚨 '+opEsc(d.lostNote):'')+(d.notes?'<br>📝 '+opEsc(d.notes):'')+'</div>';
+  const a=[];
+  if(d.status==='pend'&&rec) a.push(B('accept','✅ أؤكد استلامي للمستند','btn-primary'),B('reject','رفض'));
+  if(d.status==='pend'&&own&&!rec) a.push(B('reject','إلغاء التسليم'));
+  if(d.status==='emp'&&mine) a.push(B('ret','↩️ أعدته للمكتب'),B('gov','🏛 سلّمته لجهة'));
+  if(d.status==='gov'&&mine) a.push(B('backgov','📬 استلمته من الجهة'),B('ret','↩️ أعدته للمكتب'));
+  if(own&&['emp','ret','gov'].indexOf(d.status)>=0) a.push(B('confirm','✅ تأكيد عودته للمكتب','btn-primary'));
+  if(d.status==='lost'&&own) a.push(B('found','تم العثور عليه'));
+  if(own&&d.status==='office') a.push(B('client','تسليم للعميل'));
+  if(own&&['office','client'].indexOf(d.status)>=0) a.push(B('arch','📦 أرشفة'));
+  if(['office','emp','pend','gov','ret'].indexOf(d.status)>=0&&(own||mine)) a.push(B('lost','🚨 مفقود / مشكلة'));
+  if(a.length) h+='<div class="op-sec">الإجراءات</div><div class="op-acts" style="flex-wrap:wrap">'+a.join('')+'</div>';
+  if((d.status==='office'&&own)||(d.status==='emp'&&(mine||own))){
+    const ms=OP.missions.filter(m=>(own||m.assigneeUid===me)&&!['done','cancel'].includes(m.status));
+    h+='<div class="op-sec">'+(d.status==='office'?'تسليم لموظف':'محضر تسليم لموظف آخر')+'</div><div class="op-form"><label class="op-f"><span>الموظف المستلم</span><select id="opCuTo"><option value="">— اختر —</option>'+OP.members.filter(m=>m.uid!==d.holderUid).map(m=>'<option value="'+m.uid+'">'+opEsc(opName(m.email))+'</option>').join('')+'</select></label><label class="op-f"><span>المهمة المرتبطة</span><select id="opCuMis"><option value="">— بدون —</option>'+ms.map(m=>'<option value="'+m.id+'"'+(m.id===d.missionId?' selected':'')+'>'+opEsc((m.procedureName||'')+' — '+(m.client||''))+'</option>').join('')+'</select></label><label class="op-f"><span>ملاحظات</span><input id="opCuNote"></label></div><div class="op-acts"><button class="act btn-primary" type="button" onclick="opCuSend(\''+id+'\')">تسليم (لا تنتقل العهدة إلا بتأكيد المستلم)</button></div>';
+  }
+  h+='<div class="op-sec">سجل حركة المستند</div><div id="opCuMoves"><div class="op-empty">جارٍ التحميل...</div></div>';
+  h+='<div class="op-sec">الصورة الضوئية / PDF</div>'+opDocList(x=>x.custodyId===id,true,{custodyId:id,clientName:d.client||''});
+  window.opAfterUpload=()=>{ if($o('opModal')&&OP.viewC===id) opCuView(id,true); };
+  opModal(h,false,keep); opCuLoadMoves(id);
+}
+async function opCuLoadMoves(id){
+  try{ const s=await opCol('opcustody').doc(id).collection('moves').orderBy('at','desc').get(), el=$o('opCuMoves'); if(!el||OP.viewC!==id) return;
+    el.innerHTML=s.docs.length?s.docs.map(x=>{ const v=x.data(), ms=opTs(v.at); return '<div class="op-card" style="cursor:default;padding:9px 12px"><b style="font-size:13.5px">'+opEsc(v.action)+'</b><div class="op-row">'+(v.fromUid?'<span>من: '+opEsc(opMemberName(v.fromUid))+'</span>':'')+(v.toUid?'<span>إلى: '+opEsc(opMemberName(v.toUid))+'</span>':'')+'<span>بواسطة: '+opEsc(opName(v.byEmail))+'</span></div><div class="op-row"><span>'+(ms?new Date(ms).toLocaleString('ar-EG'):'الآن')+'</span>'+(v.missionId?'<span>🔗 مهمة مرتبطة</span>':'')+'</div>'+(v.note?'<div style="font-size:13px">'+opEsc(v.note)+'</div>':'')+'</div>'; }).join(''):'<div class="op-empty">لا توجد حركات</div>';
+  }catch(e){ const el=$o('opCuMoves'); if(el) el.innerHTML='<div class="op-empty">تعذّر تحميل السجل (تحقق من الاتصال).</div>'; }
+}
+/* ربط العهدة بالمهمة */
+function opCuOutFor(mid){ return OP.custody.filter(d=>d.missionId===mid&&OP_CU_OUT.indexOf(d.status)>=0); }
+function opCuMissionHtml(m){
+  const own=opOwner(), docs=OP.custody.filter(d=>d.missionId===m.id);
+  let h='<div class="op-sec">🗂️ عهدة مستندات المهمة ('+docs.length+')</div>';
+  if(own&&(m.docs||[]).length) h+=(m.docs||[]).map(n=>{ const hit=OP.custody.find(d=>d.status==='office'&&(!m.client||!d.client||d.client===m.client)&&((d.name||'').indexOf(n)>=0||n.indexOf(d.name||'\u0000')>=0)), lk=docs.find(d=>(d.name||'').indexOf(n)>=0||n.indexOf(d.name||'\u0000')>=0);
+    return '<div class="op-row" style="font-size:13.5px;color:var(--ink)">'+(lk?'✅ '+opEsc(n)+' — مرتبط بالمهمة':(hit?'🟢 '+opEsc(n)+' — داخل المكتب':'❌ '+opEsc(n)+' — غير موجود بالمكتب'))+'</div>'; }).join('');
+  h+=docs.map(opCuCard).join('')||'<div class="op-empty">لا توجد مستندات مربوطة</div>';
+  if(own){ const av=OP.custody.filter(d=>d.status==='office'&&d.missionId!==m.id);
+    h+='<div class="op-bar"><select id="opCuPick"><option value="">— مستند من المكتب —</option>'+av.map(d=>'<option value="'+d.id+'">'+opEsc(d.name+(d.client?' — '+d.client:''))+'</option>').join('')+'</select><button class="act btn-primary btn-small" type="button" onclick="opCuLink(\''+m.id+'\')">تسليم للموظف</button></div><div class="op-acts"><button class="act btn-ghost" type="button" onclick="opCuEdit(\''+m.id+'\')">＋ تسجيل مستند جديد مستلم</button></div>'; }
+  return h;
+}
+function opCuLink(mid){ const m=OP.missions.find(x=>x.id===mid), id=($o('opCuPick')||{}).value; if(!id){ alert('اختر المستند.'); return; } if(!m||!m.assigneeUid){ alert('المهمة بلا موظف مسؤول.'); return; } OP.viewM=mid; opCuSendTo(id,m.assigneeUid,mid,'لأجل المهمة: '+(m.procedureName||m.client||'')); }
+function opCuAlertsHtml(){
+  const me=opMe().uid, own=opOwner(), now=Date.now(), a=[];
+  OP.custody.forEach(d=>{
+    const n=opEsc(d.name||'مستند'), who=d.holderEmail?opEsc(opName(d.holderEmail)):'', old=d.heldSince&&now-d.heldSince>2*864e5;
+    if(d.status==='pend'&&d.pendToUid===me) a.push('📥 مستند بانتظار تأكيد استلامك: '+n);
+    if(!own){ if(d.status==='emp'&&d.holderUid===me&&old) a.push('⏰ "'+n+'" في عهدتك منذ أكثر من يومين'); return; }
+    if(d.status==='lost') a.push('🚨 مستند مفقود: '+n+(who?' (آخر عهدة: '+who+')':''));
+    if(d.status==='ret') a.push('📦 '+who+' أعاد "'+n+'" وينتظر تأكيدك');
+    if(d.status==='emp'&&old) a.push('⏰ "'+n+'" عند '+who+' منذ أكثر من يومين');
+    const m=d.missionId&&OP.missions.find(x=>x.id===d.missionId);
+    if(m&&['done','cancel'].indexOf(m.status)>=0&&['emp','gov','ret','pend'].indexOf(d.status)>=0) a.push('⚠️ مهمة منتهية ولم يعد المستند "'+n+'" — المسؤول: '+(who||'—'));
+    if(d.status==='emp'&&who&&OP.missions.some(x=>x.assigneeUid===d.holderUid&&x.id!==d.missionId&&!['done','cancel'].includes(x.status)&&x.date&&x.date<=opToday())) a.push('ℹ️ "'+n+'" بعهدة '+who+' ولديه مهام أخرى مستحقة');
+  });
+  return a.length?'<div class="op-sec" style="color:#dc2626">🔔 تنبيهات العهدة</div>'+a.map(x=>'<div class="op-card" style="border-color:#fca5a5;cursor:default;font-size:13.5px">'+x+'</div>').join(''):'';
 }
 
 /* ================= الأفاتار (شخصيات قطنية فروية) ================= */
